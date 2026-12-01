@@ -1,0 +1,126 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-01-county-finance",
+    "status": "published",
+    "preparedOn": "2026-12-01",
+    "publishedAt": "2026-12-01T06:19:09.333669+00:00",
+    "dataRevision": 27,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": []
+  },
+  "inputFingerprint": "6d0ae65b41dae97b0fe959eeac4b9876045d7d74b0187980dbd151db12e1aac2",
+  "counts": {
+    "entities": 397,
+    "relationships": 586,
+    "sources": 212,
+    "events": 244,
+    "leads": 7
+  },
+  "sourceChecksReperformed": false,
+  "sourceCheckScope": [],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 1837901,
+      "sha256": "c23b8fc52f0a8e53b4b3f87eee0a9c575d61103b32a15176f7338ccf07d101ed"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 236207,
+      "sha256": "043b75c6a290a04db22a3028d9d6f812afe15ba62030ea5c48227fd2a90dca3e"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 346475,
+      "sha256": "7b1f758fbd3e58ba528971c1b1bb2459b66ff4f07b35c4e1270b43a69be73b8e"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11452,
+      "sha256": "5261821c3fe483bcb93476bb5e817a9f42b7d5c08ee8cacd0dc87a5bfe79eb68"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 108253,
+      "sha256": "e1cd4b38a21a939d6f0089871e6528ad260c63d9a365b87ee611636c3cfb988f"
+    },
+    {
+      "path": "events.json",
+      "bytes": 199437,
+      "sha256": "1da93a869d70d483a009093a59adfb56a94c8db1bfa81e7b712ffe1ee8cfb11e"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11447,
+      "sha256": "a91890a4b6d0239239338187224f8b1339c74ee1b0322868ecca3fca0a43dfaf"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 4844,
+      "sha256": "33aa9dbcf28b62ea413ba774cd237782f503a4e3536e2bce5b8a872c2f67fbb1"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 6787,
+      "sha256": "74fee4035b5fcf192e95cd12063ae185371a7b7d9ce8d98eaea9737a3f2ce0f5"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11444,
+      "sha256": "7a12e42bbcaf464bd879e1b957f198a53e86b8535d105e442092cb319189ad2e"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20499,
+      "sha256": "05a6f3cfc7d14e60e40de5119a000504f896f17f659b1b65c478890fd06b54d8"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 13722,
+      "sha256": "3385fa07319f47d191f13ae55029844b6cb07f1d175f95ebdcaab17e9cac85cd"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8261,
+      "sha256": "296d0205ceda2935c648ad6ae4465eca13744726e84e98ef7c9dfe56b847fd04"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 758356,
+      "sha256": "66ac95d870f388da3ccd868e7a9293371280258e71db885ce2a8e3785a1706a9"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 986255,
+      "sha256": "efe9c73ec1f01b26c558620e949e4895e96a489bfd088e4e1d95858bf21225f6"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 11468,
+      "sha256": "a97f2ab1a6dec680d58b04bf1ab5b09a63295594c256d46ebb58f03ddcb48a0f"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12018,
+      "sha256": "c7210d6f42a50d5b52cd10af52e2de4cdf3a623c69bb1646a3921c051db00926"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 202451,
+      "sha256": "5617986f7bbf1df1544082246509f8c4f69c1066de116b8faf6c2a619d0d9ada"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 298328,
+      "sha256": "aaebd4c007b9b7e4b115ca86019105c73606dd869700aa7a38ffaab887980d93"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11450,
+      "sha256": "57ca6d29edcfc048047fcbaa1aa9cc0865a91fe9fbbe94c756b6c8d2696257b2"
+    }
+  ]
+}

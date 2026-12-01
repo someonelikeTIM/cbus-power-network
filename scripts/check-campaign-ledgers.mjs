@@ -82,7 +82,12 @@ assert.equal(stinzianoCounty.rowCount,59);
 assert.deepEqual(stinzianoCounty.metrics,{beginningCash:1902733,contributions:870000,otherReceipts:8000,disbursements:1366080,endingCash:1414653,inKind:9800},'County cash and in-kind categories retain their distinct cover amounts');
 assert.equal(sources.get(stinzianoCounty.sourceId).checkedAt,'2026-11-02');
 assert.equal(sources.get(stinzianoCounty.sourceId).sha256,'269560f683f22df27ae0565e71c990dfa1cfc31d3f0e9d8891448fc6c7280ca1');
-const priorCountySources=catalog.sources.filter(source=>source.id.startsWith('finance-franklin-')&&source.id!==stinzianoCounty.sourceId);
+const crawleyPreGeneral=reports.get('franklin-crawley-2026-pre-general');
+assert.equal(crawleyPreGeneral.filedAt,'2026-10-22');assert.equal(crawleyPreGeneral.rowCount,102,'Do not count event carry-over totals twice');
+assert.deepEqual(crawleyPreGeneral.metrics,{beginningCash:6452016,contributions:4000000,otherReceipts:0,disbursements:7475634,endingCash:2976382,inKind:null});
+assert.equal(sources.get(crawleyPreGeneral.sourceId).checkedAt,'2026-12-01');assert.equal(sources.get(crawleyPreGeneral.sourceId).sha256,'06118236a2dab1bb378cadd524851d517a399bf9987c77cc1056a679df9ed72e');
+const crawleyRows=JSON.parse(gunzipSync(await readFile(root+crawleyPreGeneral.path))).rows;const venueDeposit=crawleyRows.find(row=>row[3]==='Hyde Park Prime Steakhouse');assert.equal(venueDeposit[1],'2026-10-14','Expense date is not event date');assert.ok(venueDeposit[9].includes('2026-10-21'));
+const priorCountySources=catalog.sources.filter(source=>source.id.startsWith('finance-franklin-')&&![stinzianoCounty.sourceId,crawleyPreGeneral.sourceId].includes(source.id));
 assert.equal(priorCountySources.length,8);
 assert.ok(priorCountySources.every(source=>source.checkedAt==='2026-10-15'),'A county addition must not redate earlier source checks');
 for(const disclosure of catalog.supplementaryDisclosures){assert.ok(/^https:\/\/docquery.fec.gov\//.test(disclosure.url));assert.ok(!reports.has('fec-'+disclosure.file),'Supplementary disclosures were counted as financial reports');}

@@ -1,18 +1,15 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-11-23-hartman-farm",
+    "releaseId": "2026-12-01-county-finance",
     "status": "published",
-    "preparedOn": "2026-11-23",
-    "publishedAt": "2026-11-23T19:40:30Z",
-    "dataRevision": 26,
+    "preparedOn": "2026-12-01",
+    "publishedAt": "2026-12-01T06:19:09.333669+00:00",
+    "dataRevision": 27,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": [
-      "hartman-cra-2021",
-      "ohio-investment-survey-2023"
-    ]
+    "sourceCheckIds": []
   },
-  "inputFingerprint": "993a410807d215ad04bb94a1345009ddeb5c2b2d49eda830a76f07f7348d0d64",
-  "manifest": "downloads/2026-11-23-hartman-farm/manifest.json"
+  "inputFingerprint": "6d0ae65b41dae97b0fe959eeac4b9876045d7d74b0187980dbd151db12e1aac2",
+  "manifest": "downloads/2026-12-01-county-finance/manifest.json"
 }

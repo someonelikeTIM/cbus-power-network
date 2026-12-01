@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01 — Crawley pre-general financial report
+
+Added the non-amended Friends of Erica Crawley pre-general report received and signed October 22. All seven original page images were checked. The reduced transcription contains 49 contribution rows totaling $40,000 and 53 expenditure rows totaling $74,756.34. Beginning cash of $64,520.16 reconciles to ending cash of $29,763.82; the explicitly zero other-income field and blank in-kind field retain separate meanings.
+
+The two contribution-event carry-overs ($7,850 and $13,100), two expenditure-event carry-overs ($906.33 and $200), and printed subtotals are excluded as duplicate cash rows. Actual Date-column values are retained, with Event Date values in references. In particular, the $200 venue deposit is dated October 14 for an October 21 event. Reported names and entity text remain reported identities, with postal/contact fields omitted. The scan is checked evidence; no human checker identity is recorded.
+
+The ledger now has 173 indexed financial reports, 1,913,812 transaction/memo/balance rows, 101 indexed financial source records, 29 committees and the existing 104 supplementary disclosures. Earlier reports, identifiers, financial source-check dates and the three unparsed F3X periods are preserved. This is a targeted pre-general addition, not complete post-general or election-cycle coverage. Eight candidate finance gaps remain unknown. The official county election results, dated unofficial state/district snapshots, graph tables, investigations and interface are unchanged.
+
 ## 2026-11-23 — Homepage investigations
 
 The homepage lists the Hartman Farm and Flock stories in a dedicated Investigations section. The same headlines are directly accessible on phones in the collapsed Research projects panel.

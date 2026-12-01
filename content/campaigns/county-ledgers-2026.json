@@ -4928,5 +4928,828 @@
     "note": "Reduced transcription of the five-page original, checked against every page image. The cover is marked pre-general and not amended, received October 22. The scan includes 34 contribution rows, one other-income row, 23 expenditure rows and one in-kind row. Printed schedule totals and the cash balance reconcile to the cover. The $98 in-kind receipt stays separate from cash; the $80 other-income receipt is not a contribution. Reported names retain separate individual and entity text where both appear, without resolving their identities.",
     "checkedAt": "2026-11-02",
     "method": "Scanned original; every page image checked and manually transcribed; category totals and cash balance reconcile to the cover."
+  },
+  {
+    "candidate": "crawley",
+    "title": "2026 Pre-General",
+    "url": "https://campaignfinance.franklincountyohio.gov//TED/CampaignDocs/CampaignFinanceFiling//2026/Oct/DEBORAH_A._CURRY-2026-10-22-16-35-54.pdf",
+    "filedAt": "2026-10-22",
+    "sourceSha256": "06118236a2dab1bb378cadd524851d517a399bf9987c77cc1056a679df9ed72e",
+    "metrics": {
+      "beginningCash": 6452016,
+      "contributions": 4000000,
+      "otherReceipts": 0,
+      "disbursements": 7475634,
+      "endingCash": 2976382,
+      "inKind": null
+    },
+    "rows": [
+      {
+        "page": 2,
+        "date": "6/25/2026",
+        "name": "Pete Scantland Orange Barrel Media, LLC",
+        "amountCents": 1000000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "7/6/2026",
+        "name": "Ice Miller PAC",
+        "amountCents": 250000,
+        "form": "31A",
+        "reference": "PAC OH1755"
+      },
+      {
+        "page": 2,
+        "date": "7/24/2026",
+        "name": "Richard Crockett",
+        "amountCents": 250000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/4/2026",
+        "name": "Jessica Gurwin",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/6/2026",
+        "name": "Kristin Bryant",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/6/2026",
+        "name": "Tasha Booker",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/9/2026",
+        "name": "Mallory Donaldson",
+        "amountCents": 15000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/10/2026",
+        "name": "Seleshi Asfaw Ayalew",
+        "amountCents": 25000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/14/2026",
+        "name": "DLZ Corp Infrastructure Advocacy Ohio PAC",
+        "amountCents": 250000,
+        "form": "31A",
+        "reference": "PAC CP1884"
+      },
+      {
+        "page": 2,
+        "date": "8/14/2026",
+        "name": "Jeffrey Woda",
+        "amountCents": 50000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "8/29/2026",
+        "name": "Amy O'Grady",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "9/6/2026",
+        "name": "Tasha Booker",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "10/1/2026",
+        "name": "Carl Campbell",
+        "amountCents": 25000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "10/3/2026",
+        "name": "Erika Clark-Jones",
+        "amountCents": 10000,
+        "form": "31A"
+      },
+      {
+        "page": 2,
+        "date": "10/6/2026",
+        "name": "Tasha Booker",
+        "amountCents": 5000,
+        "form": "31A"
+      },
+      {
+        "page": 3,
+        "date": "7/16/2026",
+        "name": "Elizabeth Kessler",
+        "amountCents": 25000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "7/29/2026",
+        "name": "Shiloh Todorov",
+        "amountCents": 50000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "7/30/2026",
+        "name": "Laverne Fisher",
+        "amountCents": 2500,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/3/2026",
+        "name": "Andy Price",
+        "amountCents": 2500,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/4/2026",
+        "name": "Charles Gehring",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Keena Smith",
+        "amountCents": 25000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Jim Weiler",
+        "amountCents": 50000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Keith Key",
+        "amountCents": 100000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Maurice Womack",
+        "amountCents": 25000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "William Behrendt",
+        "amountCents": 5000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Curtiss Williams",
+        "amountCents": 50000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Elizabeth Powell Dadzie",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Patrick Gamble",
+        "amountCents": 5000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Michael Jones",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Anisa Liban",
+        "amountCents": 5000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Sheri Neale",
+        "amountCents": 5000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/6/2026",
+        "name": "Guadalupe Velasquez",
+        "amountCents": 7500,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/7/2026",
+        "name": "Reesie Wilson",
+        "amountCents": 20000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "OAPSE Making a Difference PCE",
+        "amountCents": 100000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "Larry Price",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "Mo Dioun",
+        "amountCents": 100000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "Mina Dioun",
+        "amountCents": 100000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "Michael Salvadore",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "Michael Silberstein",
+        "amountCents": 5000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/27/2026",
+        "name": "David Hetzler",
+        "amountCents": 25000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/28/2026",
+        "name": "Josh Davda",
+        "amountCents": 2500,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/28/2026",
+        "name": "Dez Bryant",
+        "amountCents": 25000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 3,
+        "date": "8/11/2026",
+        "name": "George McCue",
+        "amountCents": 250000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 3,
+        "date": "8/11/2026",
+        "name": "Gregory Davda",
+        "amountCents": 10000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 3,
+        "date": "8/13/2026",
+        "name": "Milroy Samuel",
+        "amountCents": 250000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 3,
+        "date": "8/13/2026",
+        "name": "Shobhana Davda",
+        "amountCents": 250000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 3,
+        "date": "8/13/2026",
+        "name": "Tarry Summers",
+        "amountCents": 250000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 3,
+        "date": "8/13/2026",
+        "name": "Lamar Ruffin",
+        "amountCents": 50000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 4,
+        "date": "8/27/2026",
+        "name": "Satish Albert",
+        "amountCents": 250000,
+        "form": "31E",
+        "reference": "Fund-raising event date as filed: 2026-08-13"
+      },
+      {
+        "page": 5,
+        "date": "6/8/2026",
+        "name": "Columbus Clippers",
+        "amountCents": 96487,
+        "form": "31B",
+        "reference": "Community Event Food"
+      },
+      {
+        "page": 5,
+        "date": "6/11/2026",
+        "name": "Blue Grass Organizing & Consulting",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting; item 2099"
+      },
+      {
+        "page": 5,
+        "date": "6/17/2026",
+        "name": "McTigue & Colombo LLC",
+        "amountCents": 50000,
+        "form": "31B",
+        "reference": "Legal Services"
+      },
+      {
+        "page": 5,
+        "date": "6/25/2026",
+        "name": "The Pearl",
+        "amountCents": 14818,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "6/29/2026",
+        "name": "Gen Murphy & Associates LLC",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting"
+      },
+      {
+        "page": 5,
+        "date": "7/6/2026",
+        "name": "BlueHost",
+        "amountCents": 2657,
+        "form": "31B",
+        "reference": "Web Hosting"
+      },
+      {
+        "page": 5,
+        "date": "7/6/2026",
+        "name": "Base44",
+        "amountCents": 5000,
+        "form": "31B",
+        "reference": "Campaign Software"
+      },
+      {
+        "page": 5,
+        "date": "7/8/2026",
+        "name": "ConneXio AI",
+        "amountCents": 200000,
+        "form": "31B",
+        "reference": "Campaign Software"
+      },
+      {
+        "page": 5,
+        "date": "7/13/2026",
+        "name": "McTigue & Colombo LLC",
+        "amountCents": 50000,
+        "form": "31B",
+        "reference": "Legal Services"
+      },
+      {
+        "page": 5,
+        "date": "7/20/2026",
+        "name": "Brennan's",
+        "amountCents": 153549,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "7/20/2026",
+        "name": "New Orleans Marriott",
+        "amountCents": 9492,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/21/2026",
+        "name": "Antoine's Restaurant",
+        "amountCents": 62572,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/22/2026",
+        "name": "Lyft",
+        "amountCents": 9422,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/22/2026",
+        "name": "New Orleans Marriott",
+        "amountCents": 6939,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/22/2026",
+        "name": "Vino Volo",
+        "amountCents": 3821,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/22/2026",
+        "name": "MoPho",
+        "amountCents": 2793,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/23/2026",
+        "name": "Blue Grass Organizing & Consulting",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting; item 2100"
+      },
+      {
+        "page": 5,
+        "date": "7/23/2026",
+        "name": "Lyft",
+        "amountCents": 4998,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 5,
+        "date": "7/28/2026",
+        "name": "Speck Italian",
+        "amountCents": 9104,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "8/4/2026",
+        "name": "Gen Murphy & Associates LLC",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting"
+      },
+      {
+        "page": 5,
+        "date": "8/4/2026",
+        "name": "Base44",
+        "amountCents": 5000,
+        "form": "31B",
+        "reference": "Campaign Software"
+      },
+      {
+        "page": 5,
+        "date": "8/6/2026",
+        "name": "Ohio Democratic Party",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Event Sponsorship; item 2101"
+      },
+      {
+        "page": 5,
+        "date": "8/17/2026",
+        "name": "Old Bag of Nails Pub",
+        "amountCents": 12030,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "8/17/2026",
+        "name": "McTigue & Colombo LLC",
+        "amountCents": 50000,
+        "form": "31B",
+        "reference": "Legal Services"
+      },
+      {
+        "page": 5,
+        "date": "8/21/2026",
+        "name": "Blue Grass Organizing & Consulting",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting; item 2102"
+      },
+      {
+        "page": 5,
+        "date": "8/24/2026",
+        "name": "Lindey's",
+        "amountCents": 6482,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "8/24/2026",
+        "name": "Butcher & Brewer",
+        "amountCents": 76807,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "8/26/2026",
+        "name": "Lindey's",
+        "amountCents": 6860,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 5,
+        "date": "8/31/2026",
+        "name": "Battiste LaFleur Galleria",
+        "amountCents": 10099,
+        "form": "31B",
+        "reference": "Event Host Gift"
+      },
+      {
+        "page": 5,
+        "date": "9/3/2026",
+        "name": "Gen Murphy & Associates LLC",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting"
+      },
+      {
+        "page": 6,
+        "date": "9/3/2026",
+        "name": "Lyft",
+        "amountCents": 5338,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/4/2026",
+        "name": "Base44",
+        "amountCents": 5000,
+        "form": "31B",
+        "reference": "Campaign Software"
+      },
+      {
+        "page": 6,
+        "date": "9/8/2026",
+        "name": "Lyft",
+        "amountCents": 6554,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/11/2026",
+        "name": "Bar Italia",
+        "amountCents": 5968,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 6,
+        "date": "9/14/2026",
+        "name": "Fireball Press",
+        "amountCents": 32755,
+        "form": "31B",
+        "reference": "Printing"
+      },
+      {
+        "page": 6,
+        "date": "9/14/2026",
+        "name": "Billy Lee's Chinese Cuisine",
+        "amountCents": 4994,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "STK Steakhouse",
+        "amountCents": 27040,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "Yardbird",
+        "amountCents": 21760,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "Lyft",
+        "amountCents": 15946,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "Lyft",
+        "amountCents": 11280,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "STK Steakhouse",
+        "amountCents": 2990,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "Lyft",
+        "amountCents": 800,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "McTigue & Colombo LLC",
+        "amountCents": 50000,
+        "form": "31B",
+        "reference": "Legal Services"
+      },
+      {
+        "page": 6,
+        "date": "9/21/2026",
+        "name": "Blue Grass Organizing & Consulting",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting; item 2103"
+      },
+      {
+        "page": 6,
+        "date": "9/24/2026",
+        "name": "Lyft",
+        "amountCents": 2391,
+        "form": "31B",
+        "reference": "Official Travel"
+      },
+      {
+        "page": 6,
+        "date": "9/28/2026",
+        "name": "Gen Murphy & Associates LLC",
+        "amountCents": 250000,
+        "form": "31B",
+        "reference": "Consulting"
+      },
+      {
+        "page": 6,
+        "date": "9/29/2026",
+        "name": "Del Mar Columbus",
+        "amountCents": 9289,
+        "form": "31B",
+        "reference": "Meeting Expense"
+      },
+      {
+        "page": 6,
+        "date": "10/5/2026",
+        "name": "Base44",
+        "amountCents": 5000,
+        "form": "31B",
+        "reference": "Campaign Software"
+      },
+      {
+        "page": 6,
+        "date": "10/13/2026",
+        "name": "Triumph Communications",
+        "amountCents": 4000000,
+        "form": "31B",
+        "reference": "Media Buy"
+      },
+      {
+        "page": 6,
+        "date": "10/14/2026",
+        "name": "Stripe",
+        "amountCents": 35377,
+        "form": "31B",
+        "reference": "Merchant Fees"
+      },
+      {
+        "page": 6,
+        "date": "10/14/2026",
+        "name": "ActBlue",
+        "amountCents": 23589,
+        "form": "31B",
+        "reference": "Merchant Fees"
+      },
+      {
+        "page": 7,
+        "date": "8/7/2026",
+        "name": "Dempsey's Food & Spirits",
+        "amountCents": 90633,
+        "form": "31F",
+        "reference": "Event Food & Beverage; Fund-raising event date as filed: 2026-08-06"
+      },
+      {
+        "page": 7,
+        "date": "10/14/2026",
+        "name": "Hyde Park Prime Steakhouse",
+        "amountCents": 20000,
+        "form": "31F",
+        "reference": "Event Venue Deposit; Fund-raising event date as filed: 2026-10-21"
+      }
+    ],
+    "checkedAt": "2026-12-01",
+    "method": "Original scan read in all seven page images; individual cash rows and event subtotals reconciled to the cover.",
+    "note": "Reduced page-image transcription of the non-amended pre-general report received and signed October 22. Includes 49 contribution rows and 53 expenditure rows. The two 31-E carry-over entries on 31-A ($7,850 and $13,100), the two 31-F carry-over entries on 31-B ($906.33 and $200), and printed event totals are accounting subtotals, excluded as duplicate cash rows. Receipt/expense dates remain the actual Date column as filed; fund-raising Event Date values are preserved separately in references, including the October 14 venue deposit for an October 21 event. The blank in-kind summary remains null. Individual/entity text is retained where both are printed; reported identities and descriptions are not independently resolved. No human checker identity is recorded."
   }
 ]
