@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Canvas settings and panel layout
+
+Canvases load with the record panel collapsed. Connection-type grouping uses round clusters, and visibility can be reduced from Show all without first selecting a record. Visibility, color and label settings stay within their exploration tab rather than becoming defaults for new canvases.
+
+Layout & selection contains the three-way Label Density control: Off, Normal and High. Removed Connection key and arranged the lower panel actions in separate rows. Other interface wording is retained.
+
+Edition `2026-12-04-canvas-settings` preserves all 551 entities, 839 connections, 229 sources, 298 event records and 13 open leads from the preceding edition. No source-content checks or data changes were performed for this interface release. Earlier downloadable editions remain available.
+
 ## 2026-12-04 — Map controls and homepage navigation
 
 Moved the existing Browse the network action beside homepage search and placed the more compact Investigations section below the hero, preserving its wording. Added consistent left/right dock, collapse and floating title-bar controls, fixed-label switches, context menus, floating record summaries and Start over. Desktop wheel and trackpad zoom respond faster. Mobile investigations scroll with the panel content, and the homepage demo stays outside that panel.

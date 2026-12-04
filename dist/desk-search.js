@@ -13,7 +13,6 @@ export const deskCommands = [
   {id:'record', label:'Open selected record', terms:'details inspector evidence sources selected', panel:'record'},
   {id:'settings', label:'Open map tools', terms:'settings controls display legend layout actions preferences', panel:'settings'},
   {id:'colors', label:'Change map colors', terms:'color colour colors party political affiliation legend', panel:'settings', target:'canvas-color-mode'},
-  {id:'legend', label:'Read the connection key', terms:'legend key lines types symbols arrows dashed', panel:'settings', target:'legend-summary'},
   {id:'distance', label:'Change connection distance', terms:'distance visibility steps degree radius neighbors', panel:'settings', target:'connection-distance'},
   {id:'labels', label:'Change map labels', terms:'labels names captions', panel:'settings', target:'label-toggle'},
   {id:'amounts', label:'Show dollar amounts', terms:'amounts money dollars financial labels', panel:'settings', target:'toggle-amounts'},

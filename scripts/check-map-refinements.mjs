@@ -4,12 +4,20 @@ import {filterGraph} from '../dist/core.js';
 import {normalizeIssues} from '../dist/record-issues.js';
 import {datasetFor,evidencePacket} from '../dist/contract.js';
 import {encodeState,decodeState} from '../dist/routing.js';
-import {wheelZoomFactor} from '../dist/map-actions.js';
+import {wheelZoomFactor,visibilityAnchor,bucketLayout} from '../dist/map-actions.js';
 import {appendWalk} from '../dist/desktop-network.js';
 import {validateView} from '../dist/saved-views.js';
 
 const defaults={view:'network',caseId:'all',categories:new Set(Object.keys(categories)),relationships:new Set(Object.keys(relationships)),tags:new Set(),history:true};
 const baseline=filterGraph(defaults);
+assert.equal(visibilityAnchor(baseline,['unavailable','city']),'city','Overview visibility can choose an existing starting entity without requiring a record selection');
+assert.equal(visibilityAnchor({nodes:[],edges:[]},['city']),'');
+const clustered=bucketLayout(baseline,{width:1800});
+assert.equal(clustered.positions.size,nodes.length,'Round grouping retains the full filtered network');
+for(const group of clustered.buckets){
+  for(const node of group.nodes){const point=clustered.positions.get(node.id);assert.ok(Math.hypot(point.x-group.cx,point.y-group.cy)<group.radius);}
+  for(const other of clustered.buckets)if(other!==group)assert.ok(Math.hypot(group.cx-other.cx,group.cy-other.cy)>=group.radius+other.radius);
+}
 assert.equal(Object.keys(relationships).length,22);
 const oldTypes=Object.keys(relationships).filter(id=>!['scandal-corruption','conflict-of-interest'].includes(id));
 assert.equal(decodeState('https://example.test/?relationships='+oldTypes.join(','),defaults).relationships.size,22,'Old all-types views include the newly classified records');

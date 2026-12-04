@@ -27,7 +27,7 @@ import {campaignRoster} from './campaigns-2026.js';
 import {campaignMoneyCard,mountCampaignMoney} from './campaign-finance-ui.js';
 import {campaignFinanceIndex} from './campaign-finance-index.js';
 import {connectionSummary,focusFlight,extendTrail} from './focused-explorer.js';
-import {bucketLayout,selectionGraph,segmentInBox,circleInBox,dollarLabel,wheelZoomFactor} from './map-actions.js';
+import {bucketLayout,selectionGraph,segmentInBox,circleInBox,dollarLabel,wheelZoomFactor,visibilityAnchor} from './map-actions.js';
 import {networkPositions,frameNetwork,entityFocusCamera,networkStyle,showNetworkLabel,connectedCanvas,directConnections,labelPlacements,appendWalk,walkConnection,orbitalBranch,explorationSpace,clearNodeCamera,resizeCamera} from './desktop-network.js';
 
 const $ = id => document.getElementById(id);
@@ -50,17 +50,12 @@ const markerEls = new Map();
 const caseNodes = new Set(edges.filter(e => e.caseId).flatMap(e => [e.source, e.target]));
 const svgNS = 'http://www.w3.org/2000/svg';
 const state = { view: 'network', caseId: 'all', categories: new Set(Object.keys(categories)), relationships: new Set(Object.keys(relationships)), history: true, query: '', selected: null, focus: false, path: null, labels: 'auto' };
-const distancePreferenceKey='columbus-network:reveal-distance-v2';
-let preferredConnectionDistance=1;
-try{preferredConnectionDistance=normalizeConnectionDistance(localStorage.getItem(distancePreferenceKey),1);}catch{}
-Object.assign(state,{connectionMode:'all',from:'',to:'',includeUncertain:true,mapMode:'explore',exploreRoot:'',exploredIds:new Set(),explorationSeeds:new Set(),openNodes:new Set(),startingIds:new Set(),customStart:true,detailsOpen:false,connectionDistance:preferredConnectionDistance});
+Object.assign(state,{connectionMode:'all',from:'',to:'',includeUncertain:true,mapMode:'explore',exploreRoot:'',exploredIds:new Set(),explorationSeeds:new Set(),openNodes:new Set(),startingIds:new Set(),customStart:true,detailsOpen:false,connectionDistance:1});
 state.pinnedIds=new Set();state.pinnedEdgeIds=new Set();state.research=emptyResearch();
 state.trailNodes=new Set();state.trailEdges=new Set();state.collapsedNodes=new Set();
 state.walk=[];state.pinOverview=false;state.pinFrame=null;state.showDirect=false;state.orbitIds=new Set();
 state.projectId='';state.projectStep='';state.projectPlace=null;
 state.colorMode='type';
-const colorPreferenceKey='cbus-power:canvas-colors';
-try{state.colorMode=normalizeColorMode(localStorage.getItem(colorPreferenceKey));}catch{}
 state.multiNodes=new Set();state.multiEdges=new Set();state.bucketMode=false;state.bucketIds=null;state.showAmounts=false;
 let boxSelectMode=false,spaceToPan=false;
 let networkReturn=null;
@@ -125,8 +120,6 @@ function applyUndoSnapshot(previous,keepFrame=false){
   entityScale=previous.entityScale||1;$('graph').style.setProperty('--entity-label-size',Math.max(11,13*entityScale)+'px');
   const currentPositions=keepFrame?new Map(positions):null,currentCamera={...camera};Object.assign(state,copyViewState(previous.state));focusDensity=previous.focusDensity||1;compactFocusNames=!!previous.compactFocusNames;focusPorts=new Map(previous.focusPorts||[]);focusMenuRect=previous.focusMenuRect;desk.restore(previous.desk,state.selected,previous.readingPlace);positions.clear();previous.positions.forEach((p,id)=>positions.set(id,{...(currentPositions?.get(id)||p)}));hoveredNode=null;hoveredEdge=null;edgeEls.forEach(({group})=>group.classList.remove('hovered'));connectionIcons.forEach(({group})=>group.classList.remove('hovered'));
   $('list-search').value=state.query;$('topic-select').value=state.caseId;syncReportingControls();$('history').checked=state.history;
-  defaults.connectionDistance=state.connectionDistance;try{localStorage.setItem(distancePreferenceKey,String(state.connectionDistance));}catch{}
-  defaults.colorMode=state.colorMode;try{localStorage.setItem(colorPreferenceKey,state.colorMode);}catch{}
   $('filters').querySelectorAll('[data-category]').forEach(input=>input.checked=state.categories.has(input.dataset.category));$('filters').querySelectorAll('[data-relationship]').forEach(input=>input.checked=state.relationships.has(input.dataset.relationship));
   cloudSceneIds=new Set(previous.overviewIds||[]);desk.dismiss();render();
   const bounds=$('canvas-area').getBoundingClientRect();dimensions={width:bounds.width,height:bounds.height};
@@ -384,17 +377,6 @@ function animateExpansion(time){
 function expansionAnchor(){if(focusEntityId())return focusEntityId();return state.selected?.kind==='node'&&graph.nodes.some(n=>n.id===state.selected.id)?state.selected.id:state.exploreRoot;}
 function branchAction(id){const count=baseGraph().edges.filter(edge=>edge.source===id||edge.target===id).length;return {opened:false,count,disabled:!count,label:'Center on map · '+count+' connections'};}
 function togglePin(id){settleExpansion(false);researchUI.toggle('entity',id);}
-function renderConnectionLegend(){
-  const scene=false,displayed=graph.edges.filter(edge=>semanticEdges.has(edge.id));
-  const signature=displayed.map(edge=>edge.id).join(',')+'|'+[...state.relationships].join(',')+'|'+state.connectionMode+'|'+focusEntityId()+'|'+state.focusType;if(signature===legendSignature)return;legendSignature=signature;
-  const unfiltered=graph.pinNetwork?graph:filterGraph({...state,query:'',relationships:new Set(Object.keys(relationships)),connectionMode:'all'}),center=focusEntityId(),shown=new Set(graph.nodes.map(node=>node.id));
-  const relevant=unfiltered.edges.filter(edge=>center?edge.source===center||edge.target===center:shown.has(edge.source)||shown.has(edge.target));
-  const modeTypes=connectionModesForLegend();
-  const shortLabels={'scandal-corruption':'Scandal/corruption','conflict-of-interest':'Conflicts of interest',leadership:'Leadership',board:'Boards',control:'Control',candidacy:'Candidates',ownership:'Ownership',voting:'Voting',affiliation:'Affiliation',partnership:'Programs',sponsorship:'Sponsors',history:'Past affiliation',money:'Money',funding:'Funding',contract:'Contracts',influence:'Public benefits',lobbying:'Lobbying',endorsement:'Support',opposition:'Opposition',content:'Media',editorial:'Editorial',allegation:'Allegations'};
-  $('legend-types').innerHTML=connectionGroups.flatMap(group=>group.types).map(id=>{const count=displayed.filter(edge=>edge.type===id).length,available=relevant.filter(edge=>edge.type===id).length,enabled=!!count||state.relationships.has(id)&&(!modeTypes||modeTypes.includes(id))&&(!center||!state.focusType||state.focusType===id);if(!count&&(enabled||!available))return '';return '<li data-legend-type="'+id+'" title="'+escape(relationships[id].label)+'" class="'+(!enabled?'legend-filtered':'')+'"><span class="legend-line" style="--color:'+relationships[id].color+'" aria-hidden="true"></span><span class="legend-type-label">'+escape(relationships[id].label)+'</span><small>'+(!enabled?available+' hidden':count)+'</small>'+(!enabled?'<button class="legend-show" data-show-type="'+id+'" aria-label="Show '+escape(relationships[id].label)+'">Show</button>':'')+'</li>';}).join('');
-}
-function connectionModesForLegend(){return {ownership:['ownership','voting'],governance:['board','control'],leadership:['leadership'],money:['money','funding','contract','influence'],content:['content','affiliation','editorial']}[state.connectionMode]||null;}
-function renderConnectionKey(){const displayed=graph.edges.filter(edge=>semanticEdges.has(edge.id));$('legend-key').textContent=displayed.length?[displayed.some(edge=>edge.directional)?'Arrow = direction':'',displayed.some(edge=>edge.historical)?'Dashed = past':''].filter(Boolean).join(' · '):'Connections appear as you explore.';}
 function renderMapScope(){
   renderCampaignCoverage();
   const anchor=expansionAnchor();
@@ -404,19 +386,16 @@ function renderMapScope(){
   $('map-full').textContent=state.caseId==='all'?'Browse network overview':'Browse topic overview';
 
   const roots=visibilityRoots(connectedCanvas(baseGraph()));document.querySelector('.distance-control').hidden=false;
-  $('connection-distance').disabled=!!graph.pinNetwork||!!state.path||!roots.length;
+  $('connection-distance').disabled=!baseGraph().nodes.length;
   $('connection-distance').value=state.connectionDistance==='all'?'7':String(state.connectionDistance);
   $('connection-distance').setAttribute('aria-valuetext',state.connectionDistance==='all'?'Show all':state.connectionDistance+' connection step'+(state.connectionDistance===1?'':'s'));
   $('distance-value').textContent=state.connectionDistance==='all'?'Show all':state.connectionDistance===1?'1 · Direct links':state.connectionDistance+' steps';
   $('distance-summary').textContent=graph.pinNetwork?'The pin overview includes every research pin.':state.path?'Showing the selected path. Choose an entity to adjust visibility.':roots.length?(state.connectionDistance==='all'?'All entities in the current filters.':state.connectionDistance+' connection step'+(state.connectionDistance===1?'':'s')+' from '+roots.map(id=>nodeById.get(id).name).join(' + ')+'.')+' '+graph.nodes.length+' entities shown.':'Choose an entity to adjust visibility, or show all.';
   $('canvas-color-mode').value=state.colorMode;$('party-color-key').hidden=state.colorMode!=='party';
   document.body.dataset.canvasColors=state.colorMode;
-  $('legend-context').textContent=focusEntityId()||state.path?'Select a connection on the map or in Details to read its evidence.':semanticEdges.size?'Only connections between visible entities are drawn.':'Overview: choose an entity to explore its connections.';
-  $('connection-legend').querySelector('h2').textContent='Legend & visibility';
   $('fit').title='Fit the current network without rearranging entities';$('fit').setAttribute('aria-label','Fit the network');
-  renderConnectionLegend();syncFilterGroups();
-  renderConnectionKey();
-  $('indirect-key').hidden=!indirectRoutes.length;
+  syncFilterGroups();
+
   const chosen=[...state.startingIds].filter(id=>nodeById.has(id)).map(id=>nodeById.get(id).name);
   $('starting-summary').textContent=chosen.length?'Starting with '+chosen.join(' + ')+(indirectRoutes.length?' · '+indirectRoutes.length+' indirect path'+(indirectRoutes.length===1?'':'s')+' to explore':'')+(comparison.disconnected.length?' · '+comparison.disconnected.length+' pair'+(comparison.disconnected.length===1?'':'s')+' with no route in these filters':''):'';
 
@@ -880,7 +859,7 @@ function clearMarquee(){
 const bubbleTextMeasure=document.createElement('canvas').getContext('2d');
 const fullNameLayouts=new Map(),cloudView=()=>!focusEntityId()&&!state.path;
 function nodePresentation(id,zoom){
-  if(state.bucketMode)return {detail:1,bubble:false,cloud:false,opacity:1,threshold:0,font:12,radius:12};
+  if(state.bucketMode)return {detail:1,bubble:false,cloud:false,opacity:1,threshold:0,font:12,radius:Math.max(2.5,Math.min(12,zoom*28))};
   return networkStyle(degrees.get(id),zoom,{selected:state.multiNodes.has(id)||hoveredNode===id});
 }
 function styleNode(id,zoom){
@@ -965,10 +944,10 @@ function fitBucketCamera(){
   const layout=bucketLayout(graph,{anchor:'',width:1800});layout.positions.forEach((p,id)=>positions.set(id,{...p}));
   const layer=$('bucket-layer');layer.replaceChildren();
   for(const bucket of layout.buckets){const group=svgEl('g',{'data-bucket':bucket.type}),color=relationships[bucket.type]?.color||'var(--muted)';
-    group.append(svgEl('rect',{x:bucket.left,y:bucket.top,width:bucket.width,height:bucket.height,rx:10,fill:'var(--paper)',stroke:'var(--line)'}));
-    const label=svgEl('text',{x:bucket.left+14,y:bucket.top+27,fill:color,class:'bucket-heading'});label.textContent=(relationships[bucket.type]?.label||'Other')+' · '+bucket.nodes.length;group.append(label);layer.append(group);
+    group.append(svgEl('circle',{cx:bucket.cx,cy:bucket.cy,r:bucket.radius,fill:'var(--paper)',stroke:color,'stroke-opacity':'.35'}));
+    const label=svgEl('text',{'text-anchor':'middle',fill:color,class:'bucket-heading','data-cx':bucket.cx,'data-top':bucket.top,'data-radius':bucket.radius});label.dataset.caption=(relationships[bucket.type]?.label||'Other')+' · '+bucket.nodes.length;label.textContent=label.dataset.caption;group.append(label);layer.append(group);
   }
-  focusPorts.clear();return frameNetwork(graph.nodes.map(node=>node.id),positions,dimensions);
+  focusPorts.clear();const bounds=new Map(layout.buckets.flatMap((bucket,index)=>[[index+'-min',{x:bucket.left,y:bucket.top}],[index+'-max',{x:bucket.left+bucket.width,y:bucket.top+bucket.height}]]));return frameNetwork([...bounds.keys()],bounds,{...dimensions,padding:35});
 }
 
 function placeProjectCaption(entry,occupied,viewport){
@@ -1014,12 +993,18 @@ function placeBucketLabels(){
   for(const [id,entry]of edgeEls){const shown=semanticEdges.has(id);entry.group.style.display=shown?'':'none';entry.hit.setAttribute('tabindex',shown?'0':'-1');entry.hit.setAttribute('aria-hidden',String(!shown));connectionIcons.get(id).group.style.display='none';}
   $('entity-popover').hidden=true;$('visible-count').textContent=semanticNodes.size+' grouped entities · '+semanticEdges.size+' connections';
   $('semantic-summary').textContent='One bucket per entity. All original connection types remain available.';
-  drawAmountLabels();renderConnectionLegend();renderConnectionKey();
+  drawAmountLabels();
 }
 function positionGraph() {
   document.body.dataset.focusMenu=String(!!focusEntityId());
   $('graph-world').setAttribute('transform', `translate(${camera.x} ${camera.y}) scale(${camera.z})`);
   const z = camera.z;
+  if(state.bucketMode)for(const label of $('bucket-layer').querySelectorAll('.bucket-heading')){
+    const limit=Math.max(10,Math.floor((Number(label.dataset.radius)*2*z-12)/6.5)),words=label.dataset.caption.split(' '),lines=[];let line='';
+    for(const word of words){if(line&&(line+' '+word).length>limit){lines.push(line);line='';}line+=(line?' ':'')+word;}if(line)lines.push(line);
+    const key=lines.join('|');if(label.dataset.lines!==key){label.replaceChildren(...lines.map((text,index)=>{const span=svgEl('tspan',{x:0,dy:index?14:0});span.textContent=text+(index<lines.length-1?' ':'');return span;}));label.dataset.lines=key;}
+    label.style.fontSize='12px';label.setAttribute('transform',`translate(${label.dataset.cx} ${Number(label.dataset.top)+17/z}) scale(${1/z})`);
+  }
   for(const node of graph.nodes)nodeEls.get(node.id).group.style.display='';
   if(expansionAnimation?.sharedScale){$('graph').style.setProperty('--camera-inverse',1/z);$('graph').style.setProperty('--radius-factor',Math.min(1,Math.max(.45,z/.45)));}
   markerEls.forEach(marker => { marker.setAttribute('markerWidth',5/z); marker.setAttribute('markerHeight',5/z); });
@@ -1075,7 +1060,7 @@ function placeLabels(){
   for(const node of graph.nodes){const entry=nodeEls.get(node.id),style=styleNode(node.id,camera.z);semanticStyles.set(node.id,style);
     entry.group.style.display='';entry.group.style.opacity='1';entry.group.setAttribute('aria-hidden','false');entry.core.setAttribute('tabindex','0');entry.group.dataset.semanticHidden='false';
     entry.group.classList.toggle('origin-node',state.walk[0]?.id===node.id);entry.letter.style.display=style.radius>=11?'':'none';
-    const selected=state.multiNodes.has(node.id)||graph.pinNetwork&&state.pinnedIds.has(node.id),neighbor=state.showDirect&&neighbors.has(node.id),show=state.labels!=='off'&&showNetworkLabel(degrees.get(node.id),camera.z,{selected:selected||hoveredNode===node.id||pathIds.has(node.id),neighbor,all:!!project||graph.phoneIntro||state.labels==='all'||state.bucketMode});
+    const selected=state.multiNodes.has(node.id)||graph.pinNetwork&&state.pinnedIds.has(node.id),neighbor=state.showDirect&&neighbors.has(node.id),show=state.labels!=='off'&&(state.bucketMode?(selected||hoveredNode===node.id||pathIds.has(node.id)||state.labels==='all'||camera.z>=.4):showNetworkLabel(degrees.get(node.id),camera.z,{selected:selected||hoveredNode===node.id||pathIds.has(node.id),neighbor,all:!!project||graph.phoneIntro||state.labels==='all'}));
     if(!show){entry.label.style.display='none';continue;}
     const key=node.id+'|'+style.font;let measure=labelMeasurements.get(key);if(!measure){bubbleTextMeasure.font='700 '+style.font+'px '+getComputedStyle(document.documentElement).getPropertyValue('--sans');measure={w:Math.max(...entry.normalLines.map(line=>bubbleTextMeasure.measureText(line).width))+6,h:entry.normalLines.length*style.font*1.12+2};labelMeasurements.set(key,measure);}
     const p=positions.get(node.id);candidates.push({id:node.id,x:camera.x+p.x*camera.z,y:camera.y+p.y*camera.z,r:style.radius,...measure,priority:selected?10000:hoveredNode===node.id?9500:state.walk[0]?.id===node.id?9000:pathIds.has(node.id)?8000:neighbor?6000:degrees.get(node.id)*10});
@@ -1088,7 +1073,7 @@ function placeLabels(){
   const total=graph.totalEntities>semanticNodes.size?'/'+graph.totalEntities:'';
   $('visible-count').textContent=semanticNodes.size+total+(semanticNodes.size===1&&!total?' entity':' entities')+' · '+semanticEdges.size+(semanticEdges.size===1?' link':' links');
   $('visible-count').title=semanticNodes.size+' visible out of '+(graph.totalEntities||semanticNodes.size)+' entities in scope';
-  $('semantic-summary').textContent='';renderConnectionLegend();renderConnectionKey();positionConnectionTooltip();positionEntityTooltip();drawAmountLabels();renderOverview();renderWalk();
+  $('semantic-summary').textContent='';positionConnectionTooltip();positionEntityTooltip();drawAmountLabels();renderOverview();renderWalk();
 }
 function updateRecordMenu(){
   if(state.selected?.kind!=='node')return;
@@ -1261,6 +1246,7 @@ function showSelection(){
   state.detailsOpen=!!selectionCount();if(selectionCount())desk.showRecord('evidence');if(!selectionCount()){state.focus=false;state.focusEntity='';}hoveredNode=null;hideEntityTooltip();render();
 }
 function renderQuickMenu(){
+  syncLabelDensity();
   const count=selectionCount(),n=state.multiNodes.size,e=state.multiEdges.size;
   $('settings-selection').hidden=state.view!=='network';
   $('open-network-tools').hidden=state.view==='network';
@@ -1752,7 +1738,7 @@ $('reset-filters').addEventListener('click',clearFilterControls);
 $('empty-reset').addEventListener('click',clearFilterControls);
 $('zoom-in').addEventListener('click', () => zoom(1.25)); $('zoom-out').addEventListener('click', () => zoom(.8)); $('fit').addEventListener('click',()=>fitGraph());
 $('reset-layout').addEventListener('click',()=>{rememberView();state.orbitIds=new Set();state.showDirect=false;state.bucketMode=false;state.bucketIds=null;naturalLayout.forEach((p,id)=>positions.set(id,{...p}));miniSignature='';render(true);toast('Original network positions restored');});
-$('label-toggle').addEventListener('change', () => { state.labels=$('label-toggle').value; renderGraph(); });
+$('label-toggle').addEventListener('change', event => { if(!event.target.matches('input'))return;state.labels=event.target.value;renderGraph();keepMapPreference('labels',state.labels);syncURL(); });
 document.addEventListener('click', event => {
   const anchorButton=event.target.closest('[data-anchor-focus]');if(anchorButton){toggleNode(anchorButton.dataset.anchorFocus);return;}
   const showType=event.target.closest('[data-show-type]');if(showType){animateFocusChange(()=>{state.focusType='';state.relationships.add(showType.dataset.showType);if(connectionModesForLegend()&&!connectionModesForLegend().includes(showType.dataset.showType))state.connectionMode='all';syncReportingControls();});return;}
@@ -1872,7 +1858,8 @@ $('data-download-confirm').addEventListener('click',exportCurrent);
 window.addEventListener('resize',positionDataDownload);
 try{if(window.parent!==window)window.parent.addEventListener('scroll',positionDataDownload,{passive:true});}catch{}
 for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
-function syncReportingControls(){$('label-toggle').value=state.labels;$('connection-mode').value=state.connectionMode;$('valid-from').value=state.from;$('valid-to').value=state.to;$('include-uncertain').checked=state.includeUncertain;$('connection-distance').value=state.connectionDistance==='all'?'7':String(state.connectionDistance);$('canvas-color-mode').value=state.colorMode;}
+function syncLabelDensity(){$('label-toggle').querySelectorAll('input').forEach(input=>input.checked=input.value===state.labels);}
+function syncReportingControls(){syncLabelDensity();$('connection-mode').value=state.connectionMode;$('valid-from').value=state.from;$('valid-to').value=state.to;$('include-uncertain').checked=state.includeUncertain;$('connection-distance').value=state.connectionDistance==='all'?'7':String(state.connectionDistance);$('canvas-color-mode').value=state.colorMode;}
 function keepMapPreference(key,value){
   if(state.view==='network'||!networkReturn)return;
   const query=new URLSearchParams(networkReturn.query);
@@ -1882,10 +1869,11 @@ function keepMapPreference(key,value){
 }
 function setCanvasDistance(distance,{remember=true}={}){
   if(remember){settleExpansion(false);rememberView();}
-  state.connectionDistance=distance;defaults.connectionDistance=distance;keepMapPreference('distance',distance);
-  if(distance==='all'){state.showDirect=false;state.path=null;}
-  try{localStorage.setItem(distancePreferenceKey,String(distance));}catch{}
-  render();syncReportingControls();
+  state.connectionDistance=distance;keepMapPreference('distance',distance);
+  const available=connectedCanvas(baseGraph());
+  if(distance!=='all'&&!visibilityRoots(available).length){const root=visibilityAnchor(available,[state.selected?.kind==='node'?state.selected.id:'',state.exploreRoot,topicRoots[state.caseId]]);state.exploreRoot=root;state.startingIds=new Set(root?[root]:[]);}
+  state.pinOverview=false;state.pinFrame=null;state.path=null;state.showDirect=false;state.customStart=false;state.mapMode='full';state.bucketIds=null;
+  render(state.bucketMode);syncReportingControls();
 }
 let changingDistance=false;
 $('connection-distance').addEventListener('input',()=>{
@@ -1895,8 +1883,7 @@ $('connection-distance').addEventListener('input',()=>{
 $('connection-distance').addEventListener('change',()=>{changingDistance=false;});
 $('distance-show-all').addEventListener('click',()=>setCanvasDistance('all'));
 $('canvas-color-mode').addEventListener('change',()=>{
-  rememberView();state.colorMode=normalizeColorMode($('canvas-color-mode').value);defaults.colorMode=state.colorMode;keepMapPreference('colors',state.colorMode);
-  try{localStorage.setItem(colorPreferenceKey,state.colorMode);}catch{}
+  rememberView();state.colorMode=normalizeColorMode($('canvas-color-mode').value);keepMapPreference('colors',state.colorMode);
   render();
 });
 for(const id of ['connection-mode','valid-from','valid-to','include-uncertain'])$(id).addEventListener('change',()=>{
@@ -1921,7 +1908,7 @@ function restoreURL(){
   $('list-search').value=state.query;$('history').checked=state.history;syncReportingControls();
   $('filters').querySelectorAll('[data-category]').forEach(input=>input.checked=state.categories.has(input.dataset.category));
   $('filters').querySelectorAll('[data-relationship]').forEach(input=>input.checked=state.relationships.has(input.dataset.relationship));
-  $('label-toggle').value=state.labels;
+  syncLabelDensity();
   state.exploredIds=new Set([...state.exploredIds].filter(id=>nodeById.has(id)));
   state.explorationSeeds=new Set([...state.explorationSeeds].filter(id=>nodeById.has(id)));
   state.openNodes=new Set([...state.openNodes].filter(id=>nodeById.has(id)));
@@ -1948,7 +1935,6 @@ function restoreURL(){
 }
 $('release-label').textContent=`Edition · ${release.releaseId}`;
 window.addEventListener('popstate',restoreURL);restoreURL();
-$('label-toggle').addEventListener('change',()=>{keepMapPreference('labels',state.labels);syncURL();});
 $('map-full').addEventListener('click',()=>{
   settleExpansion(false);rememberView();state.pinOverview=false;state.pinFrame=null;state.tags.clear();hideTagPreview();state.customStart=false;state.mapMode='full';
   state.focus=false;state.focusType='';state.showDirect=false;state.selected=null;state.path=null;
@@ -1958,7 +1944,7 @@ $('map-full').addEventListener('click',()=>{
 $('map-scope').addEventListener('click',()=>{const id=expansionAnchor();if(!nodeById.has(id))return;state.selected={kind:'node',id};state.detailsOpen=true;render();revealInspector();});
 $('search-show-all').addEventListener('click',()=>{
   settleExpansion();rememberView();resetFilters(false);state.caseId='all';$('topic-select').value='all';$('graph-title').textContent='Columbus network';
-  state.startingIds=new Set();state.explorationSeeds=new Set();state.exploredIds=new Set();state.openNodes=new Set();state.exploreRoot='';state.customStart=false;state.mapMode='full';
+  state.startingIds=new Set();state.explorationSeeds=new Set();state.exploredIds=new Set();state.openNodes=new Set();state.exploreRoot='';state.customStart=false;state.mapMode='full';state.connectionDistance='all';
   desk.dismiss();setView('network');applyCaseLayout();render(true);$('graph').focus({preventScroll:true});
 });
 if(repositoryURL){

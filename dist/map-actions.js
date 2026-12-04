@@ -12,16 +12,29 @@ export function connectionBuckets(graph,anchor=''){
   return [...groups].sort((a,b)=>Number(b[0]==='anchor')-Number(a[0]==='anchor')||a[0].localeCompare(b[0])).map(([type,nodes])=>({type,nodes:[...nodes].sort((a,b)=>a.name.localeCompare(b.name))}));
 }
 export function bucketLayout(graph,{anchor='',width=800}={}){
-  const groups=connectionBuckets(graph,anchor),columns=width>=700?2:1,gap=22,bucketWidth=(width-32-gap*(columns-1))/columns;
-  const positions=new Map(),buckets=[];let y=22;
-  for(let row=0;row<groups.length;row+=columns){
-    const batch=groups.slice(row,row+columns),sizes=batch.map(group=>{const cells=Math.max(1,Math.floor((bucketWidth-24)/145));return {cells,height:64+Math.ceil(group.nodes.length/cells)*100};});
-    batch.forEach((group,index)=>{const left=16+index*(bucketWidth+gap),{cells,height}=sizes[index];
-      group.nodes.forEach((node,i)=>positions.set(node.id,{x:left+12+(i%cells+.5)*(bucketWidth-24)/cells,y:y+78+Math.floor(i/cells)*100}));
-      buckets.push({...group,left,top:y,width:bucketWidth,height});
-    });y+=Math.max(...sizes.map(size=>size.height))+gap;
+  const groups=connectionBuckets(graph,anchor).map(group=>({...group,radius:Math.max(260,70+Math.sqrt(group.nodes.length)*62)}));
+  const positions=new Map(),buckets=[],golden=Math.PI*(3-Math.sqrt(5)),step=Math.max(70,Math.min(110,width/12));
+  for(const group of groups){
+    let center;
+    for(let trial=0;trial<20000;trial++){
+      const distance=Math.sqrt(trial)*step,point={x:Math.cos(trial*golden)*distance,y:Math.sin(trial*golden)*distance};
+      if(buckets.every(other=>Math.hypot(point.x-other.cx,point.y-other.cy)>=group.radius+other.radius+55)){center=point;break;}
+    }
+    if(!center)throw Error('Unable to place connection cluster');
+    group.nodes.forEach((node,index)=>{
+      const distance=group.nodes.length===1?0:Math.sqrt(index/(group.nodes.length-1))*(group.radius-65),angle=index*golden;
+      positions.set(node.id,{x:center.x+Math.cos(angle)*distance,y:center.y+Math.sin(angle)*distance});
+    });
+    buckets.push({...group,cx:center.x,cy:center.y,left:center.x-group.radius,top:center.y-group.radius,width:group.radius*2,height:group.radius*2});
   }
-  return {positions,buckets,height:y+14};
+  return {positions,buckets,height:buckets.length?Math.max(...buckets.map(bucket=>bucket.top+bucket.height))-Math.min(...buckets.map(bucket=>bucket.top)):0};
+}
+export function visibilityAnchor(graph,preferred=[]){
+  const ids=new Set(graph.nodes.map(node=>node.id));
+  const found=preferred.find(id=>ids.has(id));if(found)return found;
+  const degrees=new Map(graph.nodes.map(node=>[node.id,0]));
+  for(const edge of graph.edges){degrees.set(edge.source,(degrees.get(edge.source)||0)+1);degrees.set(edge.target,(degrees.get(edge.target)||0)+1);}
+  return [...graph.nodes].sort((a,b)=>(degrees.get(b.id)||0)-(degrees.get(a.id)||0)||a.id.localeCompare(b.id))[0]?.id||'';
 }
 export function selectionGraph(graph,nodeIds,edgeIds){
   const actors=new Set(nodeIds),links=graph.edges.filter(edge=>edgeIds.has(edge.id)||nodeIds.has(edge.source)&&nodeIds.has(edge.target));

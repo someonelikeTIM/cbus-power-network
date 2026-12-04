@@ -1,0 +1,126 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-04-canvas-settings",
+    "status": "published",
+    "preparedOn": "2026-12-04",
+    "publishedAt": "2026-12-04T21:03:58Z",
+    "dataRevision": 30,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": []
+  },
+  "inputFingerprint": "3089cc9086dc28233da20c8ba6984e68451d5d4f29ad63adfed86597e5f084b1",
+  "counts": {
+    "entities": 551,
+    "relationships": 839,
+    "sources": 229,
+    "events": 298,
+    "leads": 13
+  },
+  "sourceChecksReperformed": false,
+  "sourceCheckScope": [],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 2612686,
+      "sha256": "369249e5b0976f258923fe7b91bd318eea311c4c00bb7a25744f33d15e132741"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 343449,
+      "sha256": "676ad84b80d63f48318a3c224545ad7644e36f22b7e1f3dfad7501f3fd6636d2"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 526498,
+      "sha256": "445f3be977c284af2a38475dd1f05695f0b1477fc2da3dceb5dccf3fab8e61bd"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 137567,
+      "sha256": "a6c910dd25e97661eee60f7919188e9089afc8e631ba6a584fbd77c56bc8dcc1"
+    },
+    {
+      "path": "events.json",
+      "bytes": 248107,
+      "sha256": "94b44ce61e5dbf29b4952759cec1cd3cc53bbcc3c564581c3b635adfee6f785a"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 10217,
+      "sha256": "d5f86ed6c876116f8262092830a8525009c360d7aa6f6f10b6ff06477140cccd"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 13903,
+      "sha256": "c1090cd6efd56494bb6d467afcebce688bb1f75c0828188158053c1a6af767f8"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20903,
+      "sha256": "83bcea0f03442dcc3a68e87521b59450f6ff5c66a1aa73e5a8d893aeb01dcad8"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 13989,
+      "sha256": "0f06cdd3c8af4c24c4462a0ed48a6ea513141aae5e5cffa20fafc9c585ac83d2"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8462,
+      "sha256": "009b2b0d529c05204c2e7533906a1b58e2eeceb09c2902ae06a0e665bdd20798"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 1163321,
+      "sha256": "a684499fc6c1f97c7bc7297fdd207f9959ca851bae34ebf249d23588ee1fd945"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 1497882,
+      "sha256": "591911c2e9c042e7ef7141dfac75965aa8e67fabb91722b715b18328e43f92bc"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 221957,
+      "sha256": "46fe8cbdc99cae04c349a4b25775e26d2ad57504f0f23d2acac87ce2633c4e3d"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 325408,
+      "sha256": "2499d7c9166aba4f3d28f453dd39459f6565d8a0e0a39f7c99105ac67f62569f"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

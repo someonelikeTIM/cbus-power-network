@@ -1,15 +1,15 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-04-map-tools",
+    "releaseId": "2026-12-04-canvas-settings",
     "status": "published",
     "preparedOn": "2026-12-04",
-    "publishedAt": "2026-12-04T19:08:00Z",
+    "publishedAt": "2026-12-04T21:03:58Z",
     "dataRevision": 30,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": []
   },
-  "inputFingerprint": "b4488085dfe42ec9222e6b883b270ce6136eb87a6c817e98508f09ff4c0d4a9f",
-  "manifest": "downloads/2026-12-04-map-tools/manifest.json"
+  "inputFingerprint": "3089cc9086dc28233da20c8ba6984e68451d5d4f29ad63adfed86597e5f084b1",
+  "manifest": "downloads/2026-12-04-canvas-settings/manifest.json"
 }

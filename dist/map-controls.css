@@ -17,7 +17,17 @@
 .switch-track::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:white;box-shadow:0 1px 2px #0002;transition:transform .12s}
 .setting-switch input:checked+.switch-track{background:var(--scarlet)}.setting-switch input:checked+.switch-track::after{transform:translateX(14px)}
 .setting-switch input:focus-visible+.switch-track{outline:2px solid var(--scarlet);outline-offset:3px}
-.label-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 14px var(--sans);padding:10px 0}.label-setting select{min-height:36px;padding:6px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit}
+.density-control{margin:0 0 12px;padding:0;border:0;min-width:0}.density-control legend{margin:0 0 8px;padding:0;font:400 14px/1.4 var(--sans);color:var(--ink)}
+.density-options{display:flex;gap:3px;padding:3px;background:#e7e9ed;border-radius:7px}.density-options label{position:relative;flex:1;cursor:pointer;text-align:center;font:500 14px/1.4 var(--sans)}
+.density-options input{position:absolute;width:1px;height:1px;opacity:0}.density-options span{display:block;min-height:36px;box-sizing:border-box;padding:8px 5px;border:1px solid transparent;border-radius:5px;color:var(--muted)}
+.density-options input:checked+span{background:white;border-color:#d5d9df;color:var(--ink);box-shadow:0 1px 2px #2021240a}.density-options input:focus-visible+span{outline:2px solid var(--scarlet);outline-offset:1px}
+#dock-settings .settings-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#dock-settings .settings-actions h3{grid-column:1;margin:0 0 3px;line-height:1.4}
+#dock-settings .settings-actions button{display:block;width:100%;margin:0;text-align:left;min-height:40px}
+#settings-selection{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}#settings-selection>h3{margin:0 0 15px}
+#quick-menu #quick-selection{margin:16px 0 9px;padding-top:15px;border-top:1px solid var(--line);line-height:1.4}
+#quick-menu #quick-hint{margin:10px 0 15px;font:400 13px/1.6 var(--sans);color:var(--muted)}
+#settings-selection>#reset-layout,#settings-selection>#map-full{display:block;margin:9px 0 0;width:100%;min-height:40px;text-align:left}
 #dock-header #dock-placement{display:flex;align-items:center;gap:3px;flex:none}
 #dock-header #dock-placement button{display:grid;place-items:center;min-width:30px;min-height:30px;padding:5px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--ink);text-decoration:none}
 #dock-header #dock-placement button:hover{background:#fff;border-color:var(--line)}#dock-place svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}

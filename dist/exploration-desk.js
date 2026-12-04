@@ -131,7 +131,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   let projectOverview=false,recordTitle='Record',preview='',reading=false,readingScroll=0;
   let toolOpener=null,beforeTool='',visibleBottom=innerHeight;
   const smallPane=matchMedia('(width < 640px)');
-  let floating=false,collapsed=false,side='left',width=360,height=500,left=null,top=14,drag=null;
+  let floating=false,collapsed=true,firstRestore=true,side='left',width=360,height=500,left=null,top=14,drag=null;
   const dock=$('record-dock'),body=$('desk-body'),surface=$('desk-main'),input=$('search'),results=$('starting-results');
   const toolScroll=new Map();
   let hits=[],cursor=-1;
@@ -144,7 +144,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   }
   $('tools-content').append($('filters'),$('path-dialog'),$('research-panel'));
   $('dock-record').append($('entity-popover'),$('inspector'),$('record-options'));
-  $('settings-display').append($('connection-legend'),$('label-toggle').closest('label'));
+  $('settings-display').append($('connection-legend'));
   $('legend-controls').prepend(document.querySelector('.distance-control'));
   $('settings-selection').append($('quick-menu'),$('map-full'),$('reset-layout'));
   $('connection-legend').hidden=false;
@@ -398,7 +398,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     phone.reset(place);
     active=saved?saved.active:(selection?'record':'');section=saved?.section||(selection?.kind==='node'?'connections':'evidence');
     reading=place?.expanded??(!!selection||new URLSearchParams(location.search).has('project'));readingScroll=place?.scroll??0;
-    side=saved?.side==='right'?'right':'left';floating=saved?.floating||false;collapsed=saved?.collapsed||false;width=saved?.width||360;height=saved?.height||500;left=saved?.left??null;top=saved?.top??14;paint();
+    side=saved?.side==='right'?'right':'left';floating=saved?.floating||false;collapsed=firstRestore?true:(saved?.collapsed??true);firstRestore=false;width=saved?.width||360;height=saved?.height||500;left=saved?.left??null;top=saved?.top??14;paint();
   }
   return {sync,setPanel,closeTool,showRecord,dismiss,restore,focusWidth,focusSearch:()=>{if(phone.enabled)phone.search();input.focus({preventScroll:true});input.select();},
     setVisibleBottom(value){visibleBottom=value;if(!results.hidden)sizeResults();},get stacked(){return smallPane.matches||phone.enabled;},get phone(){return phone.enabled;},
