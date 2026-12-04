@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — CMC city payments and sponsorship process
+
+Added twelve City Auditor Payment-type entries to CMC vendor 004434: $10,400 in 2024 and $11,330 in 2025. Original annual CSV exports were checked against matching invoice and positive/negative settlement rows. Those accounting entries are excluded from the payment sum. Related descriptions identify sponsorships, memberships and forum tables; reported payments are separate from independent bank-clearance evidence.
+
+Added the separate November 2026 authorization of up to $23,000 for CMC Next, its program affiliation, CMC’s general sponsor topic-preview/proposal process and Downtown Columbus support disclosed in CMC’s own Ramaswamy-forum podcast description. The grant’s $10,000 internal transfer and $13,000 component allocations do not create additional awards. Executed grant terms and disbursement remain unverified; the checked 2026 vendor snapshot has no CMC match through December 3, which does not establish nonpayment. Candidate-specific contracts, the full participation policy and invitation correspondence remain open.
+
+Edition `2026-12-04-cmc-payments` contains 551 entities, 839 connections, 229 sources, 298 event records and 13 open leads. The seven new original source checks are identified in the manifest. Earlier published records, dates and editions are preserved. The December 9 data-center energy forum was rechecked live and remains scheduled programming.
+
 ## 2026-12-04 — Columbus Metropolitan Club
 
 Added 153 entities, 237 relationships and ten checked primary sources covering the club’s live December 4 board and staff rosters, all 116 sponsor listings, 15 named Legacy funds, its advertised sponsorship program and four sampled forums. The existing CMC entity and Doug Buchanan board-service record keep their IDs; the latter adds the club’s current chair disclosure and preserves the earlier outlet citation. The topic and search aliases include Columbus Metro Club and CMC.

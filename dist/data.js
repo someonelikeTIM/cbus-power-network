@@ -18,8 +18,9 @@ import { electionResultSources,applyElectionResults } from './election-results-2
 import { affiliationSources,applyPartyAffiliations } from './party-affiliations.js';
 import {policySources,policyRelease} from './policy-records.js';
 import {cmcSources,cmcRelease,cmcCase,applyCmcUpdates} from './cmc-enrichment.js';
+import {cmcFundingSources,cmcFundingRelease} from './cmc-funding.js';
 export const meta = {
-  title: 'CBUS Power', reviewed: '2026-12-04', version: 28,
+  title: 'CBUS Power', reviewed: '2026-12-04', version: 29,
   scope: 'Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.',
   limitations: 'Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.'
 };
@@ -93,7 +94,7 @@ export const allDeclaredSources = [
   {id:'redflex-plea',title:'Finley guilty plea: camera-contract bribery scheme',publisher:'U.S. Department of Justice',url:'https://www.justice.gov/archives/opa/pr/former-ceo-pleads-guilty-bribery-and-fraud-scheme-involving-red-light-camera-contracts',date:'2015-06-19',note:'Finley admitted conduit contributions, false invoices, and contracts in Columbus and Cincinnati.'},
   {id:'redflex-npa',title:'Redflex non-prosecution agreement; Raphael extortion plea',publisher:'U.S. Department of Justice',url:'https://www.justice.gov/usao-sdoh/pr/redflex-traffic-systems-enters-non-prosecution-agreement-united-states',date:'2016-12-27',note:'DOJ identifies John Raphael and his guilty plea; corporate non-prosecution agreement.'},
   {id:'redflex-ginther',title:'Ginther campaign donation crosscheck and response',publisher:'WOSU Public Media',url:'https://www.wosu.org/news/2015-06-22/ginther-im-not-a-target-of-a-redflex-investigation',date:'2015-06-22',kind:'Reporting / campaign-finance crosscheck',note:'Reported $21,000 ODP contribution in 2011. Ginther denied requesting that contribution; acknowledged asking Redflex for support. Court record did not name him.'},
-  ...cityHallSources, ...enrichmentSources, ...infrastructureSources, ...politicalSources, ...flowSources, ...trailSources, ...mediaSources, ...civicSources, ...donationSources, ...campaignSources, ...epsteinSources, ...redflexSources, ...electionResultSources, ...affiliationSources, ...policySources, ...cmcSources
+  ...cityHallSources, ...enrichmentSources, ...infrastructureSources, ...politicalSources, ...flowSources, ...trailSources, ...mediaSources, ...civicSources, ...donationSources, ...campaignSources, ...epsteinSources, ...redflexSources, ...electionResultSources, ...affiliationSources, ...policySources, ...cmcSources, ...cmcFundingSources
 ].map((s,index) => {
   const archived = sourceArchives[s.id];
   const pinned = archived?.contentVerified === true && archived.originalUrl === s.url && /^\d{14}$/.test(archived.timestamp || '') && archived.url?.startsWith(`https://web.archive.org/web/${archived.timestamp}/`);
@@ -106,7 +107,7 @@ export const sources=allDeclaredSources.filter(s=>s.archiveUrl||s.liveVerified);
 const verifiedSourceIds=new Set(sources.map(s=>s.id));
 const release=enrichmentRelease(verifiedSourceIds);
 meta.enrichmentState=release.complete?'complete':'verified subset';
-meta.pendingSourceIds=[...enrichmentSources,...infrastructureSources,...politicalSources,...flowSources,...trailSources,...mediaSources,...civicSources,...donationSources,...epsteinSources,...redflexSources,...electionResultSources,...affiliationSources,...policySources,...cmcSources].filter(s=>!verifiedSourceIds.has(s.id)).map(s=>s.id);
+meta.pendingSourceIds=[...enrichmentSources,...infrastructureSources,...politicalSources,...flowSources,...trailSources,...mediaSources,...civicSources,...donationSources,...epsteinSources,...redflexSources,...electionResultSources,...affiliationSources,...policySources,...cmcSources,...cmcFundingSources].filter(s=>!verifiedSourceIds.has(s.id)).map(s=>s.id);
 const capitalReady=verifiedSourceIds.has('city-capital-2025');
 
 // Positions are an editorial layout only; distance does not encode relationship strength.
@@ -297,6 +298,8 @@ const policyIntake=policyRelease(verifiedSourceIds,nodes.map(node=>node.id));
 nodes.push(...policyIntake.nodes);edges.push(...policyIntake.edges);
 const cmcIntake=cmcRelease(verifiedSourceIds,nodes.map(node=>node.id));
 nodes.push(...cmcIntake.nodes);edges.push(...cmcIntake.edges);
+const cmcFundingIntake=cmcFundingRelease(verifiedSourceIds,nodes.map(node=>node.id));
+nodes.push(...cmcFundingIntake.nodes);edges.push(...cmcFundingIntake.edges);
 applyCmcUpdates(nodes,edges,verifiedSourceIds);
 meta.cmcState=cmcIntake.complete?'complete':'verified subset';
 if(verifiedSourceIds.has('flow-jobs-finance')){
@@ -307,7 +310,7 @@ if(verifiedSourceIds.has('flow-jobs-finance')){
 }
 
 export const cases = {
-  cmc:cmcCase,
+  cmc:{...cmcCase,outcomes:[...cmcCase.outcomes.filter(text=>!text.includes('actual payments and cash/in-kind')), 'Sponsor-tier listings and package offers do not establish actual payments or cash/in-kind allocations.', 'City ledger: twelve Payment entries total $21,730 in 2024–2025; separate invoice and settlement rows excluded.', 'CMC Next: up to $23,000 authorized in November 2026; executed agreement and disbursement remain unverified.']},
   campaigns2026:campaignCase,
   hb6: { label: 'HB 6', title: 'Generation Now / HB 6', summary: 'Political payments, spending control, bailout legislation, and legal outcomes.', outcomes: ['Householder: racketeering conviction; 20-year sentence (2023).', 'FirstEnergy: bribery admission; $230m penalty (2021).', 'AEP: SEC findings; $19m civil penalty (2025).'], positions: {aep:[70,240],empowering:[400,240],'generation-now':[760,240],householder:[1100,80],firstenergy:[730,30],hb6:[1100,410],sec:[60,450],'resource-fuels':[450,-220],'boich-donors':[880,-220],'karen-trust':[1200,-220],'penn-national':[1430,30],'fair-gaming':[1450,240],'jack-entertainment':[1440,450],charter:[1150,650],att:[770,650]} },
   epstein: { label: 'Wexner–Epstein', title: 'Wexner / Epstein', summary: 'Financial authority, trusteeship, and transfers to Abigail Wexner’s charitable fund.', outcomes: ['Epstein: 2008 sex-offense guilty plea; died before trial on 2019 federal charges.', 'YLK: $46,657,998 in asset book value received in 2008.', 'Wexner’s explanation of those transfers: partial recovery of misappropriated assets.'], positions: {les:[90,100],epstein:[450,100],foundation:[120,370],'financial-trust':[800,100],couq:[450,390],ylk:[1060,390],abigail:[1060,100]} },

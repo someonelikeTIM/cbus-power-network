@@ -6,6 +6,7 @@ import {sourceLiveEvidence} from '../dist/live-sources.js';
 import {datasetFor,release,evidencePacket} from '../dist/contract.js';
 import {filterGraph,matches,shortestPath} from '../dist/core.js';
 import {connectionGroups} from '../dist/canvas-layout.js';
+import {cmcFundingEdges} from '../dist/cmc-funding.js';
 
 const data=datasetFor(),sourceIds=new Set(sources.map(s=>s.id));
 const addedIds=new Set(cmcNodes.map(n=>n.id)),baseIds=nodes.filter(n=>!addedIds.has(n.id)).map(n=>n.id);
@@ -57,13 +58,13 @@ for(const edge of cmcEdges.filter(e=>e.target==='cmc-energy-forum-2026')){
  assert.equal(edge.status,'commitment');assert.equal(edge.timeline.date.start,'2026-12-09');
  assert.equal(edge.timeline.date.role,'Scheduled forum date');assert.equal(edge.timeline.moneyKind,'none');
 }
-for(const event of data.events.filter(e=>e.edgeIds.some(id=>id.startsWith('cmc-')))){
+for(const event of data.events.filter(e=>e.edgeIds.some(id=>cmcEdges.some(edge=>edge.id===id)))){
  assert.equal(event.lane,'civic');assert.equal(event.amount,null);assert.equal(event.date.precision,'day');assert.equal(event.moneyKind,'none');
 }
 assert.equal(cmcLeads.length,5);assert.ok(cmcLeads.every(l=>l.status==='open'));
 const options={categories:new Set(Object.keys(categories)),relationships:new Set(Object.keys(relationships)),history:true};
 const graph=filterGraph({...options,caseId:'cmc'});
-assert.equal(graph.edges.length,238);assert.ok(graph.nodes.some(n=>n.id==='columbus-metropolitan-club'));
+assert.equal(graph.edges.length,238+cmcFundingEdges.length);assert.ok(graph.nodes.some(n=>n.id==='columbus-metropolitan-club'));
 assert.ok(matches(nodes.find(n=>n.id==='columbus-metropolitan-club'),'Columbus Metro Club'));
 assert.ok(shortestPath(graph,'anduril','business-first'));
 assert.ok(evidencePacket({kind:'node',id:'columbus-metropolitan-club'}).leads.some(l=>l.id==='lead-cmc-financial-baseline'));

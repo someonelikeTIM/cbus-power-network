@@ -17,6 +17,7 @@
     "check:donations": "node scripts/check-donation-enrichment.mjs",
     "check:civic": "node scripts/check-civic-enrichment.mjs",
     "check:cmc": "node scripts/check-cmc-enrichment.mjs",
+    "check:cmc-funding": "node scripts/check-cmc-funding.mjs",
     "check:tags": "node scripts/check-tags-path-focus.mjs"
   }
 }

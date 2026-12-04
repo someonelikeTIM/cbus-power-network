@@ -9,7 +9,10 @@ const options={categories:new Set(Object.keys(categories)),relationships:new Set
 const full=filterGraph(options),seed=seedExploration(full,'city',12);
 assert.equal(seedExploration(full,'city').ids.size,5,'The fresh starting map is smaller');
 assert.equal(seed.root,'city');assert.equal(seed.ids.size,13);
-const initial=exploredGraph(full,seed.ids);assert.equal(initial.nodes.length,13);assert.ok(initial.edges.length<30);
+const initial=exploredGraph(full,seed.ids);assert.equal(initial.nodes.length,13);
+// Bound the starting map's entity pairs while preserving multiple sourced records per pair.
+const initialPairs=new Set(initial.edges.map(edge=>[edge.source,edge.target].sort().join('|')));
+assert.ok(initialPairs.size<30);
 const first=toggleExploration(full,seed.ids,new Set(),'city'),expectedNeighbors=new Set(full.edges.filter(edge=>edge.source==='city'||edge.target==='city').map(edge=>edge.source==='city'?edge.target:edge.source));
 assert.deepEqual(new Set(first.added),new Set([...expectedNeighbors].filter(id=>!seed.ids.has(id))),'Opening City reveals every currently sourced neighbor');assert.deepEqual(first.ids,new Set([...seed.ids,...expectedNeighbors]));assert.equal(connectedNeighbors(full,'city',first.ids).length,0);
 assert.ok([...seed.ids].every(id=>first.ids.has(id)));

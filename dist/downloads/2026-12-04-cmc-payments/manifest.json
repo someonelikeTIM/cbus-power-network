@@ -1,0 +1,142 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-04-cmc-payments",
+    "status": "published",
+    "preparedOn": "2026-12-04",
+    "publishedAt": "2026-12-04T17:05:52Z",
+    "dataRevision": 29,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "cmc-city-payments-2024",
+      "cmc-city-payments-2025",
+      "cmc-city-payments-2026",
+      "cmc-city-grant-2026",
+      "cmc-sponsor-faq-2026",
+      "cmc-vivek-podcast-2026",
+      "cmc-city-grant-accounting-2026"
+    ]
+  },
+  "inputFingerprint": "e24b891eb7181493320e35e7b70b2825186e1c10823e2d81c9669f7c4e7a2830",
+  "counts": {
+    "entities": 551,
+    "relationships": 839,
+    "sources": 229,
+    "events": 298,
+    "leads": 13
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "cmc-city-payments-2024",
+    "cmc-city-payments-2025",
+    "cmc-city-payments-2026",
+    "cmc-city-grant-2026",
+    "cmc-sponsor-faq-2026",
+    "cmc-vivek-podcast-2026",
+    "cmc-city-grant-accounting-2026"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 2548117,
+      "sha256": "c95fc0a20352f6154d5643be8480023706239c29a4e8dc7137115086bcb43dd9"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 332518,
+      "sha256": "da116bc08fa9f888ce235a1b6db175e1488d2553a00a58d5c560f7313789c976"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 479901,
+      "sha256": "471135ffc672ab01e8f6232131639743e3159b460740283e2cbc51d5177ea5de"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11452,
+      "sha256": "5261821c3fe483bcb93476bb5e817a9f42b7d5c08ee8cacd0dc87a5bfe79eb68"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 136673,
+      "sha256": "75b15f7c4a98731d87b0f7ca36137a65fc73a9e34d439eefe4274db21833e5ad"
+    },
+    {
+      "path": "events.json",
+      "bytes": 248335,
+      "sha256": "365a01b3799226ef8ebcbcec53829f51a83b9e265e035cf6706d63496d47abdc"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11447,
+      "sha256": "a91890a4b6d0239239338187224f8b1339c74ee1b0322868ecca3fca0a43dfaf"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 10178,
+      "sha256": "d1a652a2d1bd6ba6e73f70d44286458ab9db9afc6504a5258ab7559e58b58ff3"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 14131,
+      "sha256": "871569dd0df4ae76bd54857c6aaa12d85d3852c64d4a5f71cf12def73f15b6b5"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11444,
+      "sha256": "7a12e42bbcaf464bd879e1b957f198a53e86b8535d105e442092cb319189ad2e"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20845,
+      "sha256": "874f00ce95625a3ce2f1c7b8064d6b4160fa128d7d2d4e341e936f35ea099a38"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14033,
+      "sha256": "7e13b149291363e511a9c3a05aefb4a1ce555a9ef78f964abcd5abc58bf3a251"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8506,
+      "sha256": "e1207c91a530bd9f66a371c86f21d7bf984412f8ea1edf6fd40dc99a67c6046e"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 1153450,
+      "sha256": "2077e88cd6ff85170a2490ef8b4c04a231cd3f3da85be28f4eab2d6811a8fea8"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 1480138,
+      "sha256": "b8e48a94659c0643a8e32fde491d2865e8bfc1942fa3fa88e9ffaf6c22bf1bbf"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 11468,
+      "sha256": "a97f2ab1a6dec680d58b04bf1ab5b09a63295594c256d46ebb58f03ddcb48a0f"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12018,
+      "sha256": "c7210d6f42a50d5b52cd10af52e2de4cdf3a623c69bb1646a3921c051db00926"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 221270,
+      "sha256": "9dab05364a94a13068f31d9cdc4e7e2ad2650b7229b29662abae3f80c8143e7a"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 325636,
+      "sha256": "d90efaddad0193e1c2e87b1ea6a2af5a636da2657b5b3830ea6f6ea876229ee9"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11450,
+      "sha256": "57ca6d29edcfc048047fcbaa1aa9cc0865a91fe9fbbe94c756b6c8d2696257b2"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 // Original sources checked when a dated archive is unavailable. Archives stay preferred.
+import {cmcFundingEvidence} from './cmc-funding.js';
 export const sourceLiveEvidence = {
+  ...cmcFundingEvidence,
   "flock-contract-2024": {
     "originalUrl": "https://columbus.legistar.com/LegislationDetail.aspx?From=RSS&FullText=1&GUID=76B3DB80-9EF4-4657-A21F-24773FB0E5DD&ID=7043675",
     "finalUrl": "https://columbus.legistar.com/LegislationDetail.aspx?From=RSS&FullText=1&GUID=76B3DB80-9EF4-4657-A21F-24773FB0E5DD&ID=7043675",

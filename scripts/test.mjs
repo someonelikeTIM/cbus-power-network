@@ -5,6 +5,7 @@ const checks = [
   'check-release',
   'check-civic-enrichment',
   'check-cmc-enrichment',
+  'check-cmc-funding',
   'check-donation-enrichment',
   'check-epstein-enrichment',
   'check-redflex-enrichment',
