@@ -80,7 +80,7 @@ body[data-phone-canvas] #phone-close {margin:13px 0 3px;color:#465056;border-rad
 body[data-phone-canvas] #phone-close svg {width:16px;height:16px}
 body[data-phone-canvas] #phone-sheet-body {display:flex;flex:1;min-height:0;min-width:0;overflow:hidden;border-top:1px solid #7480892a}
 body[data-phone-canvas] #phone-sheet[data-page=projects] #phone-handle {min-height:44px;padding-block:14px 4px;font:600 .84rem/1.25 var(--sans);letter-spacing:0}
-body[data-phone-canvas] #phone-investigations-slot {flex:none;min-width:0;max-height:45dvh;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 7px}
+body[data-phone-canvas] #phone-investigations-slot {min-width:0;padding:0 0 14px}
 body[data-phone-canvas] #investigations {padding:1px 0 0;border:0;background:transparent}
 body[data-phone-canvas] #investigations-title {margin:3px 0 2px;color:var(--scarlet-dark);font:700 .76rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 body[data-phone-canvas] #investigation-list {grid-template-columns:1fr}

@@ -1,5 +1,6 @@
 import {nodes,edges,categories,relationships} from './data.js';
 import {campaign2026EdgeIds,campaign2026EntityIds} from './campaigns-2026.js';
+import {issueDefinitions} from './record-issues.js';
 
 // Descriptive navigation labels derived from existing record fields. Raw records stay unchanged.
 const kinds={politician:'Official / candidate',person:'Person',corporation:'Corporation',institution:'Organization / committee',initiative:'Initiative',case:'Law / proceeding'};
@@ -21,6 +22,7 @@ const specific={
   historical:{label:'Past record',description:'Records marked historical in this edition.'}
 };
 export const tagDefinitions=Object.fromEntries([
+  ...Object.entries(issueDefinitions).map(([id,issue])=>['issue-'+id,{...issue,description:issue.label,recordKind:'both'}]),
   ...Object.keys(categories).map(id=>['entity-'+id,{label:kinds[id],recordKind:'entity',description:'Entities in the '+kinds[id].toLowerCase()+' category.'}]),
   ...Object.entries(relationships).map(([id,type])=>['connection-'+id,{label:type.label,recordKind:'connection',description:'Connections classified as '+type.label.toLowerCase()+' in this edition.'}]),
   ...Object.entries(specific).map(([id,tag])=>['topic-'+id,{...tag,recordKind:['historical','campaigns-2026'].includes(id)?'both':['lobbyist','mayor','council','utility','media','education','campaign'].includes(id)?'entity':'connection'}])
@@ -29,7 +31,7 @@ const nodeById=new Map(nodes.map(node=>[node.id,node]));
 const registeredAgents=new Set(edges.filter(edge=>edge.type==='lobbying'&&/registered.{0,50}agent/i.test(edge.label)).map(edge=>edge.target).filter(id=>['person','politician'].includes(nodeById.get(id)?.category)));
 const campaignRecipient=node=>node&&/campaign|political.action.committee|\bpac\b|candidate committee|friends for/i.test(node.name+' '+node.role);
 export function entityTags(node){
-  const tags=['entity-'+node.category],role=node.role||'',text=node.name+' '+role,person=['person','politician'].includes(node.category);
+  const tags=['entity-'+node.category,...(node.issues||[]).map(code=>'issue-'+code)],role=node.role||'',text=node.name+' '+role,person=['person','politician'].includes(node.category);
   if(person&&(/\blobbyist\b|\blobbying agent\b|\blegislative(?:\s*\/\s*executive)?\s+agent\b/i.test(role)||registeredAgents.has(node.id)))tags.push('topic-lobbyist');
   if(person&&/\bmayor\b/i.test(role))tags.push('topic-mayor');
   if(person&&/councilmember|council member|council president|president pro tem/i.test(role))tags.push('topic-council');

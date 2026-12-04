@@ -11,15 +11,16 @@ export function filterGraph({ categories, relationships, history = true, query =
   const caseNodes = new Set(caseEdges.flatMap(e => [e.source, e.target]));
   const available = nodes.filter(n => (caseId === 'all' || caseNodes.has(n.id)) && categories.has(n.category) && (history || (!n.historical && edges.some(e => !e.historical && (e.source === n.id || e.target === n.id)))));
   const ids = new Set(available.map(n => n.id));
-  const links = reportingEdges(caseEdges.filter(e => ids.has(e.source) && ids.has(e.target) && relationships.has(e.type) && (history || !e.historical)),{connectionMode,from,to,includeUncertain});
-  if (!query.trim()) return { nodes: available, edges: links, matches: available.map(n => n.id) };
-  const found = available.filter(n => matches(n, query));
+  const issueGraph={nodes:available,edges:reportingEdges(caseEdges.filter(e => ids.has(e.source) && ids.has(e.target) && relationships.has(e.type) && (history || !e.historical)),{connectionMode,from,to,includeUncertain})};
+  const links=issueGraph.edges,filteredNodes=issueGraph.nodes;
+  if (!query.trim()) return { nodes: filteredNodes, edges: links, matches: filteredNodes.map(n => n.id) };
+  const found = filteredNodes.filter(n => matches(n, query));
   const foundIds = new Set(found.map(n => n.id));
   const context = new Set(foundIds);
-  const byId=new Map(available.map(n=>[n.id,n]));
+  const byId=new Map(filteredNodes.map(n=>[n.id,n]));
   for(const e of links)if(relationshipMatches(e,query,byId)){context.add(e.source);context.add(e.target);}
   for (const e of links) if (foundIds.has(e.source) || foundIds.has(e.target)) { context.add(e.source); context.add(e.target); }
-  return { nodes: available.filter(n => context.has(n.id)), edges: links.filter(e => context.has(e.source) && context.has(e.target)), matches: [...foundIds] };
+  return { nodes: filteredNodes.filter(n => context.has(n.id)), edges: links.filter(e => context.has(e.source) && context.has(e.target)), matches: [...foundIds] };
 }
 
 // An undirected path describes shared documented links, never causation or control.

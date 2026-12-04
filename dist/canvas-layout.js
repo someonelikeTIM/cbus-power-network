@@ -1,6 +1,6 @@
 // Geometry and presentation helpers. These never alter factual records.
 export const connectionGroups = [
-  {id: 'money', label: 'Money & public decisions', types: ['money', 'funding', 'contract', 'influence']},
+  {id: 'money', label: 'Money & public decisions', types: ['money', 'funding', 'contract', 'influence', 'scandal-corruption', 'conflict-of-interest']},
   {id: 'governance', label: 'Office & governance', types: ['leadership', 'board', 'control', 'candidacy']},
   {id: 'organizations', label: 'Organizations & affiliations', types: ['ownership', 'voting', 'affiliation', 'partnership', 'sponsorship', 'history']},
   {id: 'politics', label: 'Lobbying & campaign activity', types: ['lobbying', 'endorsement', 'opposition']},

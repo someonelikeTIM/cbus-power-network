@@ -1,0 +1,126 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-04-map-tools",
+    "status": "published",
+    "preparedOn": "2026-12-04",
+    "publishedAt": "2026-12-04T19:08:00Z",
+    "dataRevision": 30,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": []
+  },
+  "inputFingerprint": "b4488085dfe42ec9222e6b883b270ce6136eb87a6c817e98508f09ff4c0d4a9f",
+  "counts": {
+    "entities": 551,
+    "relationships": 839,
+    "sources": 229,
+    "events": 298,
+    "leads": 13
+  },
+  "sourceChecksReperformed": false,
+  "sourceCheckScope": [],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 2612680,
+      "sha256": "7136b001d94f96119f8fa34221e7fa6976b1bd1a470be606e7b39ee04b8d617e"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 340143,
+      "sha256": "127bff2a643db8af438e2e6589ec03015d17541db0736d23446b39cfcb3fb866"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 526492,
+      "sha256": "999a97d89fba39c57b750d2b599d8bd076c8e89308c004394bd1765753d12e13"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 135779,
+      "sha256": "7703dde7d2d3240cc44d275ae5e9c2c81443917cbb22a57ebbecbca98edc445c"
+    },
+    {
+      "path": "events.json",
+      "bytes": 248101,
+      "sha256": "adfc1ef43706b4f53ff26333b24ddac7739378038e4dc1525debaab3487b07b6"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 10139,
+      "sha256": "050582f1844b9105c37d900147ed8403fb6647aa2200b7d866d1e2681e4bdbfd"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 13897,
+      "sha256": "ebb97b5345bc183e320e9e25f56186d95823cdc829afa288bf3fef179937ceb9"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20897,
+      "sha256": "6d9293d535dd76b55b4c8d74ace448acc7e1d6038672b90b1f72262b4242a3a3"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 13983,
+      "sha256": "468c15505131f5f5088fc5641880edc886a8388ba9bf1a907b435ac43160e8e1"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8456,
+      "sha256": "09cf69d424a9ecee3a1d255e42b7622c90026b31343c8ee73c5e99c689d2d9d2"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 1158287,
+      "sha256": "58d30c37884fca1ee936e87c9a53b86e4378ad83564b7165c05d0109994a3946"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 1497876,
+      "sha256": "130182e7aaa66883eecfec7188d2d33f1550aec49ab2fc7562fdbd1043b21c38"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 220583,
+      "sha256": "64fa1e79ce20f213170fc60acbed651437ecb00091f40e675f6545241a379103"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 325402,
+      "sha256": "606532f65a18e65b8a4ae63f0055512a7f6ce8e802732cb8f9387a7ee5134018"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

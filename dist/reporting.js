@@ -8,6 +8,8 @@ export const connectionModes = {
   leadership: { label:'Leadership / public office', types:['leadership'] },
   money: { label:'Money / contracts', types:['money','funding','contract','influence'] },
   content: { label:'Content / programming', types:['content','affiliation','editorial'] }
+  ,'scandal-corruption':{label:'Scandal/corruption',types:['scandal-corruption']}
+  ,'conflict-of-interest':{label:'Conflicts of interest',types:['conflict-of-interest']}
 };
 export const unknownValidity = () => ({start:null,end:null,startPrecision:'unknown',endPrecision:'unknown',certainty:'unknown',note:'Relationship validity not established. Event, source and observation dates do not establish a term.'});
 export const validityFor = edge => edge.validity || relationshipValidity[edge.id] || unknownValidity();

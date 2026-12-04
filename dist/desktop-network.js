@@ -68,6 +68,8 @@ export function resizeCamera(camera,previous,next,anchor){
     y:camera.y+(Math.abs(dy)<1?0:dy*(visible?y:.5)),z:camera.z};
 }
 export function appendWalk(walk,id,{from='',via='',edges=[]}={}){
+  // Reopening an earlier entity resumes that point, rather than logging a repeat.
+  if(!via){const previous=walk.findLastIndex(step=>step.id===id);if(previous>=0)return walk.slice(0,previous+1).map(step=>({...step}));}
   const result=walk.map(step=>({...step}));if(!result.length)result.push({id:from||id,via:''});
   if(via){const edge=edges.find(e=>e.id===via);if(!edge||!((edge.source===from&&edge.target===id)||(edge.target===from&&edge.source===id)))throw Error('The selected relationship does not connect these entities.');
     if(result.at(-1).id!==from)result.push({id:from,via:''});result.push({id,via});

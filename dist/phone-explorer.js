@@ -32,7 +32,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     [$('network-view'),surface],[$('record-dock'),pages.record],[$('tools-panel'),pages.tool],
     [$('list-search-row'),pages.library],[document.querySelector('.workspace'),pages.library],
     [document.querySelector('.desk-launchers'),$('phone-tool-buttons')],[$('trail-bar'),$('phone-trail')],[$('pins-banner'),$('phone-trail')],[$('scope-bar'),$('phone-trail')],
-    [$('investigations'),investigationsSlot],[$('starter-projects'),pages.projects],[$('random-start'),pages.projects],[$('search-show-all'),pages.projects],[$('entry-sample'),pages.projects],
+    [$('investigations'),investigationsSlot],[$('starter-projects'),pages.projects],[$('random-start'),pages.projects],[$('search-show-all'),pages.projects],
     [document.querySelector('.graph-controls'),$('phone-zoom')]
   ].map(([element,parent])=>{
     const marker=document.createComment(element.id||element.className);
@@ -49,7 +49,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   function limits(){
     const height=desk.clientHeight||innerHeight;
     const safeBottom=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--phone-safe-bottom'))||0;
-    const compact=page==='projects'?handle.closest('header').offsetHeight+investigationsSlot.offsetHeight+1:64;
+    const compact=64;
     const min=Math.min(height,compact+safeBottom);
     return {height,min,max:Math.max(min,height-Math.min(84,height*.21))};
   }
@@ -166,7 +166,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   $('phone-tabs').addEventListener('click',()=>window.parent.postMessage({channel:'columbus-explorer',type:'phone-workspace'},location.origin));
   // Return to the map before a trail command captures its new history entry.
   $('phone-trail').addEventListener('click',event=>{
-    if(enabled&&transientReturn&&event.target.closest('#show-all-pins,#leave-pins,#return-map,#undo-map'))restoreBase();
+    if(enabled&&transientReturn&&event.target.closest('#show-all-pins,#leave-pins,#return-map,#undo-map,#start-over'))restoreBase();
   },true);
   $('map-full').addEventListener('click',()=>{if(enabled&&context.tool)closeTool(false);},true);
   $('phone-menu-page').addEventListener('click',e=>{

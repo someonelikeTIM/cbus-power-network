@@ -11,8 +11,9 @@ import { validISO } from './timeline.js';
 import {policySources} from './policy-records.js';
 import {cmcSources,cmcLeads} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingLeads} from './cmc-funding.js';
+import {issueDefinitions} from './record-issues.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-04-cmc-payments',status:'published',preparedOn:'2026-12-04',publishedAt:'2026-12-04T17:05:52Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:cmcFundingSources.map(source=>source.id) };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-04-map-tools',status:'published',preparedOn:'2026-12-04',publishedAt:'2026-12-04T19:08:00Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;
@@ -31,11 +32,11 @@ export function datasetFor(graph={nodes,edges}, events=null) {
     const retainsAmount=edgeIdsInView.includes(e.primaryEdgeId);
     return {...e,edgeIds:edgeIdsInView,primaryEdgeId:retainsAmount?e.primaryEdgeId:edgeIdsInView[0],actorIds:[...new Set(selected.flatMap(r=>[r.source,r.target]))],sourceIds:[...new Set(selected.flatMap(r=>r.sourceIds))],amount:retainsAmount?e.amount:null,amountLabel:retainsAmount?e.amountLabel:'',metric:retainsAmount?e.metric:null};
   });
-  const sourceIds=new Set([...entities.flatMap(n=>[...n.sourceIds,...n.externalIdentifiers.flatMap(i=>i.sourceIds)]),...links.flatMap(e=>e.sourceIds),...chronology.flatMap(e=>e.sourceIds)]);
+  const sourceIds=new Set([...entities.flatMap(n=>[...n.sourceIds,...(n.issueSourceIds||[]),...n.externalIdentifiers.flatMap(i=>i.sourceIds)]),...links.flatMap(e=>e.sourceIds),...chronology.flatMap(e=>e.sourceIds)]);
   const relevantLeads=graph.nodes.length===nodes.length?leads:leads.filter(l=>l.entityIds.length&&l.entityIds.every(id=>entities.some(n=>n.id===id)));
   // Include the lead's existing supporting references as well as claim citations.
   relevantLeads.forEach(l=>l.sourceIds.forEach(id=>sourceIds.add(id)));
-  const references=links.flatMap(edge=>[edge.amountIncludedIn?{id:edge.amountIncludedIn,role:'containing-amount'}:null,edge.modifiesRelationshipId?{id:edge.modifiesRelationshipId,role:'modified-contract'}:null].filter(ref=>ref&&!edgeIds.has(ref.id)));
+  const references=[...entities.flatMap(node=>(node.issueRelationshipIds||[]).filter(id=>!edgeIds.has(id)).map(id=>({id,role:'issue-evidence'}))),...links.flatMap(edge=>[edge.amountIncludedIn?{id:edge.amountIncludedIn,role:'containing-amount'}:null,edge.modifiesRelationshipId?{id:edge.modifiesRelationshipId,role:'modified-contract'}:null].filter(ref=>ref&&!edgeIds.has(ref.id)))];
   const output={release,meta,entities,relationships:links,sources:sources.filter(s=>sourceIds.has(s.id)).map(publicSource),events:chronology,leads:relevantLeads,relatedLeadIds:leads.filter(l=>l.entityIds.some(id=>entities.some(n=>n.id===id))).map(l=>l.id),externalRelationshipReferences:[...new Map(references.map(ref=>[ref.role+':'+ref.id,{...ref,releaseId:release.releaseId}])).values()],corrections:acceptedCorrections.filter(c=>[...entities,...links].some(r=>r.id===c.recordId)),limitations:[meta.limitations,'Some older records lack the date of a check against the cited material.','Dates usually describe events or observations; relationship validity is largely unknown.','Filtered packets include complete lead records only when all their entities are present; relatedLeadIds and externalRelationshipReferences refer to the full release.']};
   validateDataset(output);return output;
 }
@@ -49,6 +50,14 @@ export function validateDataset(data) {
   const unique=(list,label)=>{if(new Set(list.map(r=>r.id)).size!==list.length)throw Error(`Duplicate ${label} ID`);};
   for(const name of ['entities','relationships','sources','events','leads'])unique(data[name],name);
   const ids=new Set(data.entities.map(n=>n.id)),sourceIds=new Set(data.sources.map(s=>s.id)),edgeIds=new Set(data.relationships.map(e=>e.id));
+  for(const record of [...data.entities,...data.relationships]){
+    const issues=record.issues||[];
+    if(!Array.isArray(issues)||new Set(issues).size!==issues.length||issues.some(code=>!Object.hasOwn(issueDefinitions,code)))throw Error('Invalid issue property '+record.id);
+  }
+  for(const node of data.entities)for(const id of node.issueRelationshipIds||[]){
+    if(!edges.some(edge=>edge.id===id&&(edge.source===node.id||edge.target===node.id)))throw Error('Invalid issue evidence '+node.id);
+  }
+  for(const node of data.entities)if((node.issueSourceIds||[]).some(id=>!sourceIds.has(id)))throw Error('Uncited issue property '+node.id);
   for(const s of data.sources)if(!s.contentCheck.verified||!s.contentCheck.checkedAt||!/^https:/.test(s.url))throw Error(`Unchecked source ${s.id}`);
   for(const n of data.entities){if(n.publicationState!=='accepted'||!n.sourceIds.length||n.sourceIds.some(id=>!sourceIds.has(id))||!['legacy-unrecorded','reviewed'].includes(n.claimReview?.status)||(n.claimReview.status==='legacy-unrecorded'&&!inheritedEntityIds.includes(n.id))||(n.claimReview.status==='reviewed'&&!validDatedCheck(n.claimReview)))throw Error(`Unpublishable entity ${n.id}`);for(const identifier of n.externalIdentifiers)if(identifier.sourceIds.some(id=>!sourceIds.has(id)))throw Error(`Unchecked identifier ${n.id}`);}
   for(const e of data.relationships){

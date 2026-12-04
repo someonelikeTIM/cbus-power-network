@@ -1,5 +1,6 @@
 // Money, authority, legal findings, and affiliations are distinct records.
 import { sourceArchives } from './archives.js';
+import {applyRecordIssues} from './record-issues.js';
 import { acceptedCorrections } from './corrections.js';
 import { sourceLiveEvidence } from './live-sources.js';
 import { cityHallSources, cityHallNodes, cityHallEdges, cityHallCase } from './city-hall.js';
@@ -20,7 +21,7 @@ import {policySources,policyRelease} from './policy-records.js';
 import {cmcSources,cmcRelease,cmcCase,applyCmcUpdates} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingRelease} from './cmc-funding.js';
 export const meta = {
-  title: 'CBUS Power', reviewed: '2026-12-04', version: 29,
+  title: 'CBUS Power', reviewed: '2026-12-04', version: 30,
   scope: 'Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.',
   limitations: 'Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.'
 };
@@ -43,6 +44,8 @@ export const relationships = {
   control: { label: 'Control & authority', color: '#282c2a' },
   influence: { label: 'Policy & public benefits', color: '#926d21' },
   allegation: { label: 'Allegations', color: '#8b6f2e' },
+  'scandal-corruption': {label:'Scandal/corruption',color:'#a23d36'},
+  'conflict-of-interest': {label:'Conflicts of interest',color:'#805b8e'},
   contract: { label: 'Contracts & procurement', color: '#315c72' },
   lobbying: { label: 'Lobbying representation', color: '#775882' },
   endorsement: { label: 'Campaign support', color: '#ad683f' },
@@ -377,3 +380,4 @@ for (const change of acceptedCorrections) {
   if(!record)throw Error(`Correction references unknown relationship ${change.recordId}`);
   Object.assign(record,change.patch);
 }
+applyRecordIssues(nodes,edges);

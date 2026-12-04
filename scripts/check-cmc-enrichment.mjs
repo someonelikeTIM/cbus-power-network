@@ -1,3 +1,4 @@
+import {inheritedRecord} from './record-preservation.mjs';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {nodes,edges,sources,categories,relationships,meta} from '../dist/data.js';
@@ -73,7 +74,7 @@ assert.ok(evidencePacket({kind:'node',id:'columbus-metropolitan-club'}).leads.so
 const previous=JSON.parse(await readFile('dist/downloads/2026-12-01-county-finance/dataset.json','utf8'));
 for(const [table,changed] of [['entities',new Set(['columbus-metropolitan-club'])],['relationships',new Set(['m42'])],['sources',new Set()]]){
  const current=new Map(data[table].map(r=>[r.id,r]));
- for(const record of previous[table])if(!changed.has(record.id))assert.deepEqual(current.get(record.id),record,`Unintended inherited change: ${table}/${record.id}`);
+ for(const record of previous[table])if(!changed.has(record.id))assert.deepEqual(inheritedRecord(current.get(record.id),record),record,`Unintended inherited change: ${table}/${record.id}`);
 }
 const result={releaseId:release.releaseId,added:{entities:cmcNodes.length,relationships:cmcEdges.length,sources:cmcSources.length},counts:Object.fromEntries(['entities','relationships','sources','events','leads'].map(k=>[k,data[k].length])),sponsors:116,trustees:14,staff:5,legacyFunds:15,sampledForums:4,priorRecordsPreserved:true,sourceGates:true,amountAndDateQualifications:true,publicationPerformed:false};
 await mkdir('artifacts/cmc-2026-12-04',{recursive:true});

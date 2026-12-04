@@ -17,6 +17,8 @@ export const relationshipIcons={
   influence:'M3 9l9-6 9 6H3M6 10v9M12 10v9M18 10v9M2 22h20',
   control:'M8 2h8v6H8zM2 17h7v6H2zM15 17h7v6h-7zM12 8v5M5 17v-4h14v4',
   allegation:'M12 2L1 22h22L12 2M12 9v6M12 18v1',
+  'scandal-corruption':'M12 2L1 22h22L12 2M12 9v6M12 18v1',
+  'conflict-of-interest':'M4 4l16 16M20 4 4 20M3 3h7v7H3zM14 14h7v7h-7z',
   history:'M3 6V1M3 6h5M3 6a10 10 0 1 1-1 10M12 6v7l4 2',
   ownership:'M3 22V6h13v16M16 11h5v11M7 10h5M7 14h5M7 18h5',
   voting:'M8 3h8v9H8zM5 10l-3 6h20l-3-6M2 16v6h20v-6M10 7l2 2 3-4',

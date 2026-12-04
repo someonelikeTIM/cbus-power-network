@@ -45,3 +45,8 @@ export function dollarLabel(edge){
   if(Number.isFinite(edge.amount)&&/USD|dollar/i.test(edge.unit||''))return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(edge.amount)+' · '+label;
   return '';
 }
+export function wheelZoomFactor(delta,mode=0,phone=false){
+  if(phone)return Math.exp(-delta*.0015);
+  const pixels=delta*(mode===1?16:mode===2?800:1);
+  return Math.exp(Math.max(-1.5,Math.min(1.5,-pixels*.015)));
+}

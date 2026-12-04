@@ -1,23 +1,15 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-04-cmc-payments",
+    "releaseId": "2026-12-04-map-tools",
     "status": "published",
     "preparedOn": "2026-12-04",
-    "publishedAt": "2026-12-04T17:05:52Z",
-    "dataRevision": 29,
+    "publishedAt": "2026-12-04T19:08:00Z",
+    "dataRevision": 30,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": [
-      "cmc-city-payments-2024",
-      "cmc-city-payments-2025",
-      "cmc-city-payments-2026",
-      "cmc-city-grant-2026",
-      "cmc-sponsor-faq-2026",
-      "cmc-vivek-podcast-2026",
-      "cmc-city-grant-accounting-2026"
-    ]
+    "sourceCheckIds": []
   },
-  "inputFingerprint": "e24b891eb7181493320e35e7b70b2825186e1c10823e2d81c9669f7c4e7a2830",
-  "manifest": "downloads/2026-12-04-cmc-payments/manifest.json"
+  "inputFingerprint": "b4488085dfe42ec9222e6b883b270ce6136eb87a6c817e98508f09ff4c0d4a9f",
+  "manifest": "downloads/2026-12-04-map-tools/manifest.json"
 }

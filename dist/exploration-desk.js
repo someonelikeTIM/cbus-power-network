@@ -131,7 +131,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   let projectOverview=false,recordTitle='Record',preview='',reading=false,readingScroll=0;
   let toolOpener=null,beforeTool='',visibleBottom=innerHeight;
   const smallPane=matchMedia('(width < 640px)');
-  let floating=false,side='left',width=360,height=500,left=null,top=14,drag=null;
+  let floating=false,collapsed=false,side='left',width=360,height=500,left=null,top=14,drag=null;
   const dock=$('record-dock'),body=$('desk-body'),surface=$('desk-main'),input=$('search'),results=$('starting-results');
   const toolScroll=new Map();
   let hits=[],cursor=-1;
@@ -144,7 +144,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   }
   $('tools-content').append($('filters'),$('path-dialog'),$('research-panel'));
   $('dock-record').append($('entity-popover'),$('inspector'),$('record-options'));
-  $('settings-display').append($('connection-legend'),$('label-toggle'));
+  $('settings-display').append($('connection-legend'),$('label-toggle').closest('label'));
   $('legend-controls').prepend(document.querySelector('.distance-control'));
   $('settings-selection').append($('quick-menu'),$('map-full'),$('reset-layout'));
   $('connection-legend').hidden=false;
@@ -157,8 +157,10 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     focusWidth(!reading);
     if(!reading&&view!=='network')returnToList();
   });
-  $('dock-place').addEventListener('click',()=>setFloating(true));
-  for(const edge of ['left','right'])$('dock-'+edge).addEventListener('click',()=>setFloating(false,edge));
+  $('dock-place').addEventListener('click',()=>floating?toggleCollapsed():setFloating(true));
+  for(const edge of ['left','right'])$('dock-'+edge).addEventListener('click',()=>{
+    if(!floating&&(collapsed||side===edge))toggleCollapsed();else setFloating(false,edge);
+  });
   $('tools-close').addEventListener('click',()=>closeTool());
   $('tab-connections').addEventListener('click',()=>showRecord('connections'));
   $('tab-evidence').addEventListener('click',()=>showRecord('evidence'));
@@ -169,6 +171,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   }
   function focusWidth(expand){
     if(phone.enabled){phone.setExpanded(expand);return;}
+    if(collapsed&&!smallPane.matches)return;
     if(smallPane.matches){
       if(reading!==expand){
         if(reading){beforeCompact();readingScroll=$('dock-content').scrollTop;}
@@ -185,10 +188,12 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   function geometry(){
     const stacked=smallPane.matches||phone.enabled,tool=Object.hasOwn(toolPages,active);
     const toolWidth=clamp(body.clientWidth*.23,260,350);
-    const overlay=stacked||body.clientWidth-toolWidth-(floating?0:clamp(width,260,680))<320;
+    const overlay=stacked||body.clientWidth-toolWidth-(floating?0:collapsed?44:clamp(width,260,680))<320;
     body.dataset.dock=phone.enabled?'phone':stacked?'stacked':floating?'floating':side;
     body.dataset.overlay=String(overlay);
     body.dataset.reading=String(reading);
+    dock.dataset.collapsed=String(collapsed&&!stacked);
+    dock.dataset.panelState=(floating?'floating':side)+'-'+(collapsed?'collapsed':'expanded');
     surface.inert=tool&&overlay&&!phone.enabled;
     $('dock-title').textContent=stacked?recordTitle:projectOverview?'Research project':selected?.kind==='edge'?'Connection evidence':selected?.kind==='source'?'Source record':'Record';
     const toggle=$('record-toggle');
@@ -201,8 +206,8 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     $('tool-context').textContent=recordTitle;
     if(!surface.clientWidth||!surface.clientHeight)return;
     if(stacked)return;
-    const limits=widthLimits(),inset=8,w=clamp(width,limits.min,limits.max);
-    const h=clamp(height,180,surface.clientHeight-2*inset);
+    const limits=widthLimits(),inset=8,w=collapsed&&!floating?44:clamp(width,limits.min,limits.max);
+    const h=collapsed&&floating?42:clamp(height,180,surface.clientHeight-2*inset);
     body.style.setProperty('--dock-width',w+'px');dock.style.setProperty('--float-height',h+'px');
     dock.style.setProperty('--float-left',clamp(left??(side==='left'?inset:surface.clientWidth-w-inset),inset,surface.clientWidth-w-inset)+'px');
     dock.style.setProperty('--float-top',clamp(top,inset,surface.clientHeight-h-inset)+'px');
@@ -211,8 +216,14 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     $('dock-resize').setAttribute('aria-valuemin',Math.round(limits.min));
   }
   function setFloating(next,dockSide=side){
-    floating=next;side=dockSide;paint();changed();
-    $(floating?'dock-'+side:'dock-place').focus({preventScroll:true});
+    floating=next;collapsed=false;side=dockSide;paint();changed();
+    $('dock-place').focus({preventScroll:true});
+  }
+  function toggleCollapsed(){
+    if(!collapsed){beforeCompact();readingScroll=$('dock-content').scrollTop;}
+    collapsed=!collapsed;paint();
+    if(!collapsed)$('dock-content').scrollTop=readingScroll;
+    changed();$(floating?'dock-place':collapsed?(side==='left'?'dock-right':'dock-left'):'dock-'+side).focus({preventScroll:true});
   }
   function paint(){
     const isEntry=!phone.enabled&&landing&&!active&&view==='network';
@@ -227,7 +238,13 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     $('tools-panel').hidden=!tool;
     $('tools-title').textContent=tool?titles[tool]:'Explorer tools';
     $('tools-close').setAttribute('aria-label','Close '+(titles[tool]||'tool'));
-    $('dock-place').hidden=floating;$('dock-left').hidden=!floating;$('dock-right').hidden=!floating;
+    const setControl=(id,label)=>{const button=$(id);button.setAttribute('aria-label',label);button.title=label;};
+    $('dock-place').hidden=collapsed&&!floating;
+    $('dock-left').hidden=collapsed&&!floating&&side==='left';$('dock-right').hidden=collapsed&&!floating&&side==='right';
+    setControl('dock-left',!floating&&collapsed?'Expand record':!floating&&side==='left'?'Collapse record panel':'Dock left');
+    setControl('dock-right',!floating&&collapsed?'Expand record':!floating&&side==='right'?'Collapse record panel':'Dock right');
+    setControl('dock-place',floating?(collapsed?'Expand record':'Collapse record panel'):'Undock');
+    $('dock-place').innerHTML=floating?'<span aria-hidden="true">'+(collapsed?'+':'−')+'</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M10 5H4v15h15v-6"/></svg>';
     $('dock-header').title=floating?'Drag to move the record panel, or double-click to dock '+side:'Double-click to float the record panel';
     for(const [key,id] of Object.entries(toolPages))$(id).hidden=tool!==key;
     for(const button of document.querySelectorAll('[data-desk-panel]:not(#record-open)'))button.setAttribute('aria-expanded',String(tool===button.dataset.deskPanel));
@@ -269,6 +286,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     changed();
   }
   function showRecord(next='connections',focus=false){
+    collapsed=false;
     if(Object.hasOwn(toolPages,active)&&body.dataset.overlay==='true')closeTool(false);
     reading=true;readingScroll=0;section=next;setPanel('record',{focus});$('dock-content').scrollTop=0;
     phone.record();
@@ -280,7 +298,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   dock.addEventListener('pointerdown',()=>{movedHeader=false;},true);
   dock.addEventListener('click',event=>{
     if(event.target.closest('a')&&(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey))return;
-    if(!movedHeader&&!event.target.closest('#dock-resize,#record-toggle'))focusWidth(true);
+    if(!movedHeader&&!event.target.closest('#dock-resize,#record-toggle,#dock-header'))focusWidth(true);
   });
   function begin(event,mode){
     if(phone.enabled||smallPane.matches||event.button!==0||mode==='move'&&(!floating||event.target.closest('button')))return;
@@ -380,11 +398,11 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     phone.reset(place);
     active=saved?saved.active:(selection?'record':'');section=saved?.section||(selection?.kind==='node'?'connections':'evidence');
     reading=place?.expanded??(!!selection||new URLSearchParams(location.search).has('project'));readingScroll=place?.scroll??0;
-    side=saved?.side==='right'?'right':'left';floating=saved?.floating||false;width=saved?.width||360;height=saved?.height||500;left=saved?.left??null;top=saved?.top??14;paint();
+    side=saved?.side==='right'?'right':'left';floating=saved?.floating||false;collapsed=saved?.collapsed||false;width=saved?.width||360;height=saved?.height||500;left=saved?.left??null;top=saved?.top??14;paint();
   }
   return {sync,setPanel,closeTool,showRecord,dismiss,restore,focusWidth,focusSearch:()=>{if(phone.enabled)phone.search();input.focus({preventScroll:true});input.select();},
     setVisibleBottom(value){visibleBottom=value;if(!results.hidden)sizeResults();},get stacked(){return smallPane.matches||phone.enabled;},get phone(){return phone.enabled;},
     get readingPlace(){const expanded=phone.enabled?phone.expanded:reading;return {expanded,scroll:expanded?$('dock-content').scrollTop:readingScroll,...(phone.enabled?{fraction:phone.fraction}:{})};},
     get tool(){return Object.hasOwn(toolPages,active)?active:'';},get section(){return section;},
-    snapshot:()=>({active,section,floating,side,width,height,left,top})};
+    snapshot:()=>({active,section,floating,collapsed,side,width,height,left,top})};
 }

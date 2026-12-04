@@ -31,7 +31,7 @@ const graph=filterGraph({categories:new Set(Object.keys(categories)),relationshi
 assert.equal(graph.edges.length,21);assert.equal(graph.nodes.length,15);
 assert.ok(shortestPath(graph,'epstein','ohio-state'));
 const packet=evidencePacket({kind:'edge',id:'ep26-04'});validateDataset(packet);
-assert.deepEqual(new Set(packet.sources.map(source=>source.id)),new Set([...record('ep26-04').sourceIds,...packet.entities.flatMap(node=>node.sourceIds)]),'Packets retain both relationship evidence and entity provenance');
+assert.deepEqual(new Set(packet.sources.map(source=>source.id)),new Set([...record('ep26-04').sourceIds,...packet.entities.flatMap(node=>[...node.sourceIds,...node.issueSourceIds])]),'Packets retain both relationship evidence and entity provenance');
 assert.equal(packet.relationships[0].claimReview.reviewer.type,'unknown');
 assert.ok(['local-candidate','published'].includes(release.status));
 if(release.status==='published')assert.ok(Number.isFinite(Date.parse(release.publishedAt)),'Published editions require a publication timestamp');else assert.equal(release.publishedAt,null);

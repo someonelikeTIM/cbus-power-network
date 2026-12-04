@@ -4,6 +4,7 @@ import { connectionModes,validateRange } from './reporting.js';
 import { normalizeConnectionDistance } from './exploration.js';
 import {normalizeTags} from './tags.js';
 import {normalizeColorMode} from './party-colors.js';
+import {normalizeIssues} from './record-issues.js';
 const views=['network','relations','directory','sources'];
 const eventEdges=new Map(buildTimelineEvents(edges,sources).map(event=>[event.id,event.primaryEdgeId]));
 function currentSelection(selection){return selection?.kind==='event'?(eventEdges.has(selection.id)?{kind:'edge',id:eventEdges.get(selection.id)}:null):selection;}
@@ -20,6 +21,7 @@ export function recordURL(base,kind,id,releaseId) {
 export function encodeState(base,state,releaseId) {
   const url=new URL(base);url.search='';const p=url.searchParams;
   const values={case:state.caseId,view:views.includes(state.view)?state.view:'network',q:state.query,history:state.history?'1':'0',categories:[...state.categories].sort().join(','),relationships:[...state.relationships].sort().join(','),mode:state.connectionMode,from:state.from,to:state.to,uncertain:state.includeUncertain?'1':'0',labels:state.labels,focus:state.focus?'1':'0',release:releaseId};
+  values.typeVersion='2';
   if(state.mapMode){values.map=state.mapMode;values.anchor=state.exploreRoot;values.explored=[...(state.exploredIds||[])].sort().join(',');}
   if(state.explorationSeeds){values.seeded=[...state.explorationSeeds].sort().join(',');values.expanded=[...(state.openNodes||[])].sort().join(',');}
   if(state.startingIds?.size)values.starts=[...state.startingIds].join(',');
@@ -47,6 +49,11 @@ export function decodeState(base,defaults) {
   const p=new URL(base).searchParams;
   const list=(key,allowed,original)=>p.has(key)?new Set(p.get(key).split(',').filter(v=>Object.hasOwn(allowed,v))):new Set(original);
   const state={...defaults,categories:list('categories',categories,defaults.categories),relationships:list('relationships',relationships,defaults.relationships)};
+  const newTypes=['scandal-corruption','conflict-of-interest'];
+  const legacyTypes=Object.keys(relationships).filter(id=>!newTypes.includes(id));
+  if(!p.has('typeVersion')&&legacyTypes.every(id=>state.relationships.has(id)))newTypes.forEach(id=>state.relationships.add(id));
+  const previousIssues=normalizeIssues(p.get('issues')?.split(','));
+  if(previousIssues.length)state.relationships=new Set(previousIssues); // Migrate the earlier local filter URLs.
   state.projectId=p.get('project')||'';
   state.projectStep=state.projectId?(p.get('step')||''):'';
   state.connectionDistance=normalizeConnectionDistance(p.has('distance')?p.get('distance'):defaults.connectionDistance);
@@ -59,7 +66,7 @@ export function decodeState(base,defaults) {
   state.trailNodes=new Set((p.get('trail')||'').split(',').filter(Boolean));state.trailEdges=new Set((p.get('trailEdges')||'').split(',').filter(Boolean));state.collapsedNodes=new Set((p.get('collapsed')||'').split(',').filter(Boolean));
   state.tags=new Set(normalizeTags(p.has('tags')?p.get('tags'):p.get('tag')));
   if(['explore','full'].includes(p.get('map')))state.mapMode=p.get('map');
-  else if(p.has('case')||p.has('categories')||p.has('relationships'))state.mapMode='full'; // Existing shared views retain their original full context.
+  else if(p.has('case')||p.has('categories')||p.has('relationships')||p.has('issues'))state.mapMode='full'; // Existing shared views retain their original full context.
   state.exploredIds=new Set(p.has('explored')?p.get('explored').split(',').filter(Boolean):[]);
   state.explorationSeeds=new Set(p.has('seeded')?p.get('seeded').split(',').filter(Boolean):state.exploredIds);
   state.openNodes=new Set((p.get('expanded')||'').split(',').filter(Boolean));
@@ -75,7 +82,7 @@ export function decodeState(base,defaults) {
   const raw=p.get('record'),split=raw?.indexOf(':');
   if(split>0&&kinds[raw.slice(0,split)])state.selected={kind:kinds[raw.slice(0,split)],id:raw.slice(split+1)};
   state.requestedRelease=p.get('release');state.requestedPath=p.has('path')?p.get('path').split(',').filter(Boolean):null;
-  const hasMapContext=['case','map','record','path','starts','seeded','expanded','explored','anchor','q','categories','relationships','mode','from','to','history','focus','startOnly','pins','trail','trailEdges','collapsed'].some(key=>p.has(key));
+  const hasMapContext=['case','map','record','path','starts','seeded','expanded','explored','anchor','q','categories','relationships','mode','from','to','history','focus','startOnly','pins','trail','trailEdges','collapsed','issues'].some(key=>p.has(key));
   if(!hasMapContext){state.mapMode='explore';state.exploreRoot='';state.startingIds=new Set();state.explorationSeeds=new Set();state.exploredIds=new Set();state.openNodes=new Set();state.customStart=true;state.selected=null;state.path=null;state.query='';state.focus=false;}
   const legacyEvent=state.selected?.kind==='event';
   if(legacyEvent){state.selected=currentSelection(state.selected);if(!state.selected)state.routeWarning='This event record is unavailable in this edition.';}

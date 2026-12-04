@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Map controls and homepage navigation
+
+Moved the existing Browse the network action beside homepage search and placed the more compact Investigations section below the hero, preserving its wording. Added consistent left/right dock, collapse and floating title-bar controls, fixed-label switches, context menus, floating record summaries and Start over. Desktop wheel and trackpad zoom respond faster. Mobile investigations scroll with the panel content, and the homepage demo stays outside that panel.
+
+Scandal/corruption and Conflicts of interest are connection types in Filters. Fourteen existing connections use those classifications; their former types remain in metadata, with evidence wording, allegation/finding/conviction distinctions, amounts, dates and citations retained.
+
+Edition `2026-12-04-map-tools` retains 551 entities, 839 connections, 229 sources, 298 event records and 13 open leads. No new source-content checks were performed for this interface release. Earlier downloadable editions remain available.
+
 ## 2026-12-04 — CMC city payments and sponsorship process
 
 Added twelve City Auditor Payment-type entries to CMC vendor 004434: $10,400 in 2024 and $11,330 in 2025. Original annual CSV exports were checked against matching invoice and positive/negative settlement rows. Those accounting entries are excluded from the payment sum. Related descriptions identify sponsorships, memberships and forum tables; reported payments are separate from independent bank-clearance evidence.

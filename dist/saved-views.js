@@ -26,11 +26,12 @@ function readProjectPlace(place,project,entityIds){
 function readDesk(value){
   if(!value||!['','record','filters','path','research','settings'].includes(value.active)
     ||value.side!==undefined&&!['left','right'].includes(value.side)
+    ||value.collapsed!==undefined&&typeof value.collapsed!=='boolean'
     ||!['connections','evidence'].includes(value.section)||typeof value.floating!=='boolean'
     ||![value.width,value.height,value.top].every(finite)||value.left!==null&&!finite(value.left)){
     throw Error('This view contains invalid panel settings.');
   }
-  return {active:value.active,section:value.section,floating:value.floating,side:value.side??'left',
+  return {active:value.active,section:value.section,floating:value.floating,...(value.collapsed!==undefined?{collapsed:value.collapsed}:{}),side:value.side??'left',
     width:Math.max(250,Math.min(680,value.width)),height:Math.max(180,Math.min(2400,value.height)),
     left:value.left,top:value.top};
 }

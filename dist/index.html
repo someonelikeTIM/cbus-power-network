@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="./desktop-explorer.css">
   <link rel="stylesheet" href="./exploration-desk.css">
   <link rel="stylesheet" href="./phone-explorer.css">
+  <link rel="stylesheet" href="./map-controls.css">
   <script type="module" src="./bootstrap.js"></script>
 </head>
 <body>
@@ -45,28 +46,6 @@
     <section id="explorer" class="explorer" aria-label="Columbus network explorer">
       <section id="entry" aria-labelledby="entry-title">
         <div class="entry-inner">
-          <section id="investigations" aria-labelledby="investigations-title">
-            <h2 id="investigations-title">Investigations</h2>
-            <ul id="investigation-list">
-              <li>
-                <a id="investigation-hartman-farm" class="investigation-link" href="./investigations/hartman-farm.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-hartman-farm" aria-describedby="investigation-link-target">
-                  <time datetime="2026-11-23">Nov 23, 2026</time>
-                  <h3 id="investigation-title-hartman-farm">How Google got its tax break at Hartman Farm</h3>
-                  <p class="investigation-summary">At full tax, the campus would bring in more property revenue than either housing model. Columbus approved the exemption in a 6–1 vote.</p>
-                  <span class="investigation-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-              <li>
-                <a id="featured-investigation" class="investigation-link" href="./investigations/flock-emergency.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-flock-emergency" aria-describedby="investigation-link-target">
-                  <time datetime="2026-11-20">Nov 20, 2026</time>
-                  <h3 id="investigation-title-flock-emergency">Why did Columbus declare an emergency to lease Flock cameras?</h3>
-                  <p class="investigation-summary">City Council waived bidding for a two-year lease on 38 license plate readers. Three days later, the city placed its $228,000 order.</p>
-                  <span class="investigation-arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            </ul>
-            <span id="investigation-link-target" class="desk-sr">Opens in a new tab</span>
-          </section>
           <div class="entry-hero">
             <div class="entry-lead">
               <p class="entry-kicker">Columbus &amp; Ohio · Public records</p>
@@ -77,7 +56,7 @@
           <button id="dismiss-search" type="button" aria-label="Dismiss search results" hidden>×</button>
           <div id="starting-results" role="listbox" aria-label="Search results" hidden></div>
           <span id="search-status" class="desk-sr" role="status"></span>
-        </div></div><button id="random-start" type="button" title="Explore a random connected entity" disabled>RANDOM</button></div>
+        </div></div><button id="search-show-all" type="button">Browse the network</button><button id="random-start" type="button" title="Explore a random connected entity" disabled>RANDOM</button></div>
               <p id="entry-coverage"></p>
             </div>
             <figure id="entry-sample" class="entry-example" aria-labelledby="sample-caption" hidden>
@@ -108,8 +87,30 @@
               <span id="feature-announcement" class="desk-sr" role="status"></span>
             </figure>
           </div>
+          <section id="investigations" aria-labelledby="investigations-title">
+            <h2 id="investigations-title">Investigations</h2>
+            <ul id="investigation-list">
+              <li>
+                <a id="investigation-hartman-farm" class="investigation-link" href="./investigations/hartman-farm.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-hartman-farm" aria-describedby="investigation-link-target">
+                  <time datetime="2026-11-23">Nov 23, 2026</time>
+                  <h3 id="investigation-title-hartman-farm">How Google got its tax break at Hartman Farm</h3>
+                  <p class="investigation-summary">At full tax, the campus would bring in more property revenue than either housing model. Columbus approved the exemption in a 6–1 vote.</p>
+                  <span class="investigation-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a id="featured-investigation" class="investigation-link" href="./investigations/flock-emergency.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-flock-emergency" aria-describedby="investigation-link-target">
+                  <time datetime="2026-11-20">Nov 20, 2026</time>
+                  <h3 id="investigation-title-flock-emergency">Why did Columbus declare an emergency to lease Flock cameras?</h3>
+                  <p class="investigation-summary">City Council waived bidding for a two-year lease on 38 license plate readers. Three days later, the city placed its $228,000 order.</p>
+                  <span class="investigation-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+            <span id="investigation-link-target" class="desk-sr">Opens in a new tab</span>
+          </section>
           <section id="start-guide" aria-labelledby="start-guide-title">
-            <div class="entry-section"><h2 id="start-guide-title">Explore a research project</h2><button id="search-show-all" type="button">Browse the network</button></div>
+            <div class="entry-section"><h2 id="start-guide-title">Explore a research project</h2></div>
             <div id="starter-projects" class="start-cards"></div>
           </section>
         </div>
@@ -118,14 +119,13 @@
       <div id="desk-bar" hidden>
         <div id="desk-search-slot"></div>
         <nav class="desk-launchers" aria-label="Explorer panels">
-          <button id="record-open" data-desk-panel="record" aria-controls="record-dock" title="Focus the current record">Record</button>
+          <button id="legend-open" data-desk-panel="settings" aria-expanded="false" aria-controls="tools-panel">Map tools</button>
           <button id="mobile-filters" data-desk-panel="filters" aria-expanded="false" aria-controls="tools-panel">Filters</button>
           <button id="path-open" data-desk-panel="path" aria-expanded="false" aria-controls="tools-panel">Find path</button>
           <button id="research-open" data-desk-panel="research" aria-expanded="false" aria-controls="tools-panel">Research <span id="research-count"></span></button>
-          <button id="legend-open" data-desk-panel="settings" aria-expanded="false" aria-controls="tools-panel">Map tools</button>
         </nav>
       </div>
-      <div id="trail-bar" hidden><button id="undo-map" type="button" title="Undo last exploration step (Ctrl/Cmd+Z)" disabled>Undo</button>
+      <div id="trail-bar" hidden><button id="start-over" type="button">Start over</button><button id="undo-map" type="button" title="Undo last exploration step (Ctrl/Cmd+Z)" disabled>Undo</button>
         <span class="trail-label">Your trail</span><nav id="exploration-trail" aria-label="Exploration trail"></nav><span id="trail-empty">Network overview</span><button id="return-map" type="button" hidden>Return to map</button><button id="show-all-pins" type="button" hidden>SHOW PINNED</button></div>
       <div id="pins-banner" hidden><span id="pins-summary" role="status"></span><button id="leave-pins" type="button">Back to exploration</button></div>
       <div id="scope-bar" hidden><div id="active-tags" role="group" aria-label="Active tags" hidden></div><div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div></div>
@@ -146,9 +146,9 @@
           <h2 id="dock-title" tabindex="-1">Record</h2>
           <button id="record-toggle" type="button" aria-controls="dock-content" aria-expanded="false" hidden>Expand record</button>
           <span id="dock-placement" role="group" aria-label="Record panel position" tabindex="-1">
-            <button id="dock-place" type="button" title="Float the record panel">Float</button>
-            <button id="dock-left" type="button" aria-label="Dock left" title="Dock left" hidden><span class="control-chevron previous" aria-hidden="true"></span></button>
-            <button id="dock-right" type="button" aria-label="Dock right" title="Dock right" hidden><span class="control-chevron" aria-hidden="true"></span></button>
+            <button id="dock-left" type="button" aria-label="Collapse record panel" title="Collapse record panel"><span class="control-chevron previous" aria-hidden="true"></span></button>
+            <button id="dock-place" type="button" aria-label="Undock" title="Undock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M10 5H4v15h15v-6"/></svg></button>
+            <button id="dock-right" type="button" aria-label="Dock right" title="Dock right"><span class="control-chevron" aria-hidden="true"></span></button>
           </span>
         </header>
         <p id="record-preview" hidden></p>
@@ -192,7 +192,7 @@
         <div class="floating-panel-header" tabindex="0"><h2>Filters</h2><button data-close-floating="filters" aria-label="Close filters">×</button></div>
         <div class="distance-control"><div class="visibility-heading"><label for="connection-distance">Canvas visibility</label><output id="distance-value" for="connection-distance">1 · Direct links</output></div><input id="connection-distance" type="range" min="1" max="7" step="1" value="1" aria-describedby="distance-summary" aria-valuetext="1 connection step"><div class="distance-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>All</span></div><button id="distance-show-all" type="button">Show all</button><p id="distance-summary" role="status">Connection steps from the selected entity.</p></div>
         <label class="topic-control">Topic<select id="topic-select"><option value="all" selected>All topics</option><option value="campaigns2026">2026 political campaigns</option><option value="money">Money &amp; control</option><option value="jobsohio">JobsOhio</option><option value="media">Media &amp; information</option><option value="politics">State &amp; federal</option><option value="cityhall">City Hall</option><option value="sports">Sports &amp; development</option><option value="datacenters">Data centers</option><option value="alpr">ALPR</option><option value="hb6">HB 6</option><option value="epstein">Wexner–Epstein</option><option value="redflex">Redflex</option></select></label>
-        <label class="connection-filter">Connections<select id="connection-mode"><option value="all" selected>All connections</option><option value="ownership">Ownership / voting</option><option value="governance">Governance / appointments</option><option value="leadership">Leadership / public office</option><option value="money">Money / contracts</option><option value="content">Content / programming</option></select></label><button id="reset-filters" class="text-button">Reset filters</button>
+        <label class="connection-filter">Connections<select id="connection-mode"><option value="all" selected>All connections</option><option value="ownership">Ownership / voting</option><option value="governance">Governance / appointments</option><option value="leadership">Leadership / public office</option><option value="money">Money / contracts</option><option value="content">Content / programming</option><option value="scandal-corruption">Scandal/corruption</option><option value="conflict-of-interest">Conflicts of interest</option></select></label><button id="reset-filters" class="text-button">Reset filters</button>
         <details id="campaign-coverage" class="filter-section" hidden><summary>2026 campaign coverage</summary><p>Covered races: statewide executive offices and U.S. Senate, OH-03/OH-15, and Franklin County auditor/commissioner. The September 22 official roster includes other-party candidates and listed write-ins. Campaign money opens available 2025–2026 filings, totals, reported names and transaction sources. Filing gaps remain listed. The map and outside-spending records are selected connections.</p><ul id="campaign-coverage-list"></ul></details><details class="filter-section"><summary>Dates</summary><div class="date-filter-grid"><label>From<input id="valid-from" type="date"></label><label>Through<input id="valid-to" type="date"></label><label><input id="include-uncertain" type="checkbox" checked> Include unclear dates</label><label><input id="history" type="checkbox" checked> Include past records</label></div><p id="query-error" role="alert" hidden></p></details>
         <details class="filter-section"><summary>More filters</summary><div class="detailed-filter-grid"><fieldset><legend>People &amp; organizations</legend><div id="category-filters"></div></fieldset><fieldset><legend>Individual connection types</legend><div id="relationship-filters"></div></fieldset></div></details>
       </aside>
@@ -200,7 +200,7 @@
 
       <div class="workspace" data-current-view="network">
         <div id="network-view" class="network-view view-panel">
-          <section id="quick-menu" aria-label="Map actions"><div class="quick-controls"><button id="group-connections" type="button" aria-pressed="false">Group by connection type</button><button id="toggle-amounts" type="button" aria-pressed="false">Show dollar amounts</button><button id="selection-mode" type="button" aria-pressed="false">Drag to pan</button></div><strong id="quick-selection"></strong><div id="quick-actions"></div><p id="quick-hint"></p></section>
+          <section id="quick-menu" aria-label="Map actions"><div class="quick-controls"><label class="setting-switch"><span>Group by connection type</span><input id="group-connections" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></label><label class="setting-switch"><span>Show dollar amounts</span><input id="toggle-amounts" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></label><label class="setting-switch"><span>Drag to select</span><input id="selection-mode" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></label></div><strong id="quick-selection"></strong><div id="quick-actions"></div><p id="quick-hint"></p></section>
           <p id="starting-summary" class="starting-summary" role="status"></p>
           <p class="exploration-hint">Choose an entity to explore its connections. Follow a path and keep earlier steps in view. Pin records to save them in your research path.</p>
           <section id="connection-legend" class="connection-legend floating-panel" aria-label="Connection types currently shown" hidden><div class="floating-panel-header" tabindex="0"><h2>Connections shown</h2><button data-close-floating="connection-legend" aria-label="Close legend">×</button></div><div id="legend-controls"><label class="canvas-color-control" for="canvas-color-mode">Color by<select id="canvas-color-mode"><option value="type">Entity / connection type</option><option value="party">Political party</option></select></label><div id="party-color-key" hidden><div class="party-swatches"><span><i style="--color:#2463b4"></i>Democratic</span><span><i style="--color:#c43c3c"></i>Republican</span><span><i style="--color:#747b80"></i>Other / unrecorded</span></div><p>Entity colors use recorded affiliations. Links use the known endpoint’s party; links between different parties are gray. A colored link does not assign a party to its other endpoint.</p></div></div><details id="map-key"><summary id="legend-summary">Connection key</summary><ul id="legend-types"></ul><p id="legend-key"></p><p id="indirect-key" hidden><span class="indirect-swatch" aria-hidden="true"></span>Dotted line: indirect route · select it to reveal the recorded links.</p><p id="legend-context">Other visible nodes stay clickable at 50% opacity.</p></details></section>
@@ -209,7 +209,7 @@
             <div id="map-status" class="map-status"><div class="graph-heading"><div><span id="graph-title" class="eyebrow">Columbus network</span><button id="map-scope" class="node-details-link" aria-controls="inspector"></button></div><span id="visible-count" aria-live="polite"></span><small id="semantic-summary"></small></div><div class="overview-map"><canvas id="network-overview" width="184" height="96" aria-label="Network overview; click to pan"></canvas><svg viewBox="0 0 184 96" aria-hidden="true"><g id="overview-path"></g><rect id="overview-viewport"/></svg></div><div class="map-exploration-controls"><button id="map-full" class="explore-button">Browse the whole network</button></div></div>
 
             <div id="connection-tooltip" role="tooltip" hidden></div>
-            <div id="entity-tooltip" role="tooltip" hidden><strong></strong><span></span></div>
+            <div id="entity-tooltip" role="tooltip" hidden><strong></strong><p></p><span></span></div>
             <div id="graph-empty" class="graph-empty" hidden><span aria-hidden="true">⌕</span><h2>No entities found</h2><p>Try a different search or reset the filters.</p><button id="empty-reset" class="primary-button">Reset the map</button></div>
             <div id="selection-chip" class="selection-chip" hidden></div>
             <section id="entity-popover" aria-label="Connections of the selected entity" hidden>
@@ -226,7 +226,7 @@
             <div class="graph-controls" aria-label="Map controls"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><span></span><button id="fit" title="Fit all visible nodes" aria-label="Fit the network"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button id="reset-layout" title="Restore the original entity positions">Reset map layout</button></div>
           </div>
           </div>
-          <div class="graph-footer"><span>Select for evidence <span class="hint-separator">·</span> Drag to pan · Scroll to zoom · Shift-drag to select</span><button id="label-toggle" class="text-button" aria-label="Cycle node labels" title="Cycle automatic labels, more labels, and labels off">Labels auto</button></div>
+          <div class="graph-footer"><span>Select for evidence <span class="hint-separator">·</span> Drag to pan · Scroll to zoom · Shift-drag to select</span><label class="label-setting">Labels<select id="label-toggle" aria-label="Cycle node labels"><option value="auto">Labels auto</option><option value="all">More labels</option><option value="off">Labels off</option></select></label></div>
         </div>
 
         <section id="relations-view" class="relations-view view-panel" aria-label="Relationship ledger" hidden><div class="list-heading"><h2>Links</h2><span id="relations-count"></span></div><div id="relations-list"></div></section>
@@ -253,9 +253,8 @@
           <h2><button id="phone-handle" type="button" aria-controls="phone-sheet-body" aria-expanded="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"><span class="sheet-grip" aria-hidden="true"></span><span id="phone-title">Research projects</span><span data-phone-icon="chevron"></span></button></h2>
           <button id="phone-close" type="button" aria-label="Close panel" hidden><span data-phone-icon="close"></span></button>
         </header>
-        <div id="phone-investigations-slot" hidden></div>
         <div id="phone-sheet-body" hidden>
-          <div id="phone-projects" class="phone-page" hidden></div>
+          <div id="phone-projects" class="phone-page" hidden><div id="phone-investigations-slot" hidden></div></div>
           <div id="phone-search-page" class="phone-page" hidden>
             <div id="phone-search-slot"></div>
             <div class="phone-view-grid" id="phone-search-shortcuts">

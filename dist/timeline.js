@@ -101,9 +101,9 @@ const groups=[
 ];
 function laneFor(edge){
   if(edge.status==='audit'||edge.status==='finding'||/penalty/i.test(edge.unit||''))return 'oversight';
-  if(edge.type==='lobbying')return 'lobbying';
-  if(edge.type==='money'&&/campaign|PAC|contribution/i.test(edge.unit||''))return 'campaign';
-  if(edge.type==='money'||edge.type==='contract'||['authorized','commitment'].includes(edge.status))return 'contracts';
+  if((edge.originalType||edge.type)==='lobbying')return 'lobbying';
+  if((edge.originalType||edge.type)==='money'&&/campaign|PAC|contribution/i.test(edge.unit||''))return 'campaign';
+  if((edge.originalType||edge.type)==='money'||(edge.originalType||edge.type)==='contract'||['authorized','commitment'].includes(edge.status))return 'contracts';
   return null;
 }
 function moneyFor(edge){
@@ -113,7 +113,7 @@ function moneyFor(edge){
   if(/waiver/i.test(edge.unit||''))return 'waiver';
   if(edge.status==='authorized')return 'authorization';
   if(edge.status==='commitment')return 'commitment';
-  if(edge.type==='money'&&edge.amount)return edge.status==='reported'?'receipt':'paid';
+  if((edge.originalType||edge.type)==='money'&&edge.amount)return edge.status==='reported'?'receipt':'paid';
   return 'none';
 }
 function sourceObservation(edge,sourceById){
@@ -134,7 +134,7 @@ export function buildTimelineEvents(edgeList,sourceList){
     if(!lane)continue;
     let date=info.date;
     if(!date&&edge.transactionDate)date=day(edge.transactionDate,'Transaction date');
-    if(!date)date=edge.type==='lobbying'?sourceObservation(edge,sourceById):unknown();
+    if(!date)date=(edge.originalType||edge.type)==='lobbying'?sourceObservation(edge,sourceById):unknown();
     records.push({id:'event-'+edge.id,edgeIds:[edge.id],primaryEdgeId:edge.id,...info,lane,date});
   }
   return records.map(record=>{
