@@ -1,15 +1,26 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-01-county-finance",
+    "releaseId": "2026-12-04-cmc",
     "status": "published",
-    "preparedOn": "2026-12-01",
-    "publishedAt": "2026-12-01T06:19:09.333669+00:00",
-    "dataRevision": 27,
+    "preparedOn": "2026-12-04",
+    "publishedAt": "2026-12-04T16:52:22Z",
+    "dataRevision": 28,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": []
+    "sourceCheckIds": [
+      "cmc-board-2026",
+      "cmc-staff-2026",
+      "cmc-sponsors-2026",
+      "cmc-sponsor-benefits-2026",
+      "cmc-legacy-2026",
+      "cmc-history",
+      "cmc-vivek-forum-2026",
+      "cmc-builds-forum-2025",
+      "cmc-energy-forum-2026",
+      "cmc-civic-forum-2025"
+    ]
   },
-  "inputFingerprint": "8ad5e20db6b472104668baaeb05a265d1b217f008a14a4e104c4e398cf335eb9",
-  "manifest": "downloads/2026-12-01-county-finance/manifest.json"
+  "inputFingerprint": "aaa5141e11f719e6f16a2c57ceb81fe303d31af5dec5bcdaf1f382cbcb7112a3",
+  "manifest": "downloads/2026-12-04-cmc/manifest.json"
 }

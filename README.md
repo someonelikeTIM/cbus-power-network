@@ -18,13 +18,15 @@ The four research projects on the homepage open a finished map and its evidence 
 
 The **Investigations** section at the top of the homepage lists published stories, newest first. On phones the headlines appear in the collapsed Research projects panel. The [Flock investigation](https://cbuspower.org/investigations/flock-emergency.html) follows the camera lease from the speaking deadline through the vote and the city’s order.
 
-The [Hartman Farm land-use story](https://cbuspower.org/investigations/hartman-farm.html) compares Magellan’s paid 2025 parcel bill with housing, mixed use and the same campus without its exemption. The [Columbus abatement record](https://cbuspower.org/?map=explore&anchor=magellan-enterprises&record=relationship:hartman-farm-abatement) links the story to Council’s 2021 agreement. The current edition, **2026-12-01-county-finance**, contains **397 entities, 586 relationships, 212 sources and 244 event records**.
+The [Hartman Farm land-use story](https://cbuspower.org/investigations/hartman-farm.html) compares Magellan’s paid 2025 parcel bill with housing, mixed use and the same campus without its exemption. The [Columbus abatement record](https://cbuspower.org/?map=explore&anchor=magellan-enterprises&record=relationship:hartman-farm-abatement) links the story to Council’s 2021 agreement. The current edition, **2026-12-04-cmc**, contains **550 entities, 823 relationships, 222 sources and 285 event records**.
+
+Search **Columbus Metro Club** or **CMC**, or choose **Columbus Metro Club** under Topics, to explore the club’s disclosed board, sponsors, Legacy funds and four sampled forums. The December 4 original pages supply the roster and sponsor tiers. Advertised package rates are separate from verified payments; the December 9 energy forum remains scheduled programming. Five open leads identify the agreements, payment records and governance documents needed for further investigation.
 
 Evidence labels distinguish reporting, allegations, findings, registrations and authorizations. A connection alone establishes neither wrongdoing nor causation. Donation totals may summarize several reported receipts; spending ceilings are different from payments. Details preserve those distinctions and explain missing dates or records. See [methodology](docs/METHODOLOGY.md).
 
 ## Data and citations
 
-The explorer provides record links, current-view downloads and evidence packets. [Versioned JSON/CSV tables, schemas and checksums](https://cbuspower.org/downloads/2026-12-01-county-finance/manifest.json) are in `dist/downloads/`. Join records using stable IDs and cite the edition. See the [data dictionary](docs/DATA-DICTIONARY.md).
+The explorer provides record links, current-view downloads and evidence packets. [Versioned JSON/CSV tables, schemas and checksums](https://cbuspower.org/downloads/2026-12-04-cmc/manifest.json) are in `dist/downloads/`. Join records using stable IDs and cite the edition. See the [data dictionary](docs/DATA-DICTIONARY.md).
 
 ## Explorer views
 

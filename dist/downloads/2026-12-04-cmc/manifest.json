@@ -1,0 +1,148 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-04-cmc",
+    "status": "published",
+    "preparedOn": "2026-12-04",
+    "publishedAt": "2026-12-04T16:52:22Z",
+    "dataRevision": 28,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "cmc-board-2026",
+      "cmc-staff-2026",
+      "cmc-sponsors-2026",
+      "cmc-sponsor-benefits-2026",
+      "cmc-legacy-2026",
+      "cmc-history",
+      "cmc-vivek-forum-2026",
+      "cmc-builds-forum-2025",
+      "cmc-energy-forum-2026",
+      "cmc-civic-forum-2025"
+    ]
+  },
+  "inputFingerprint": "aaa5141e11f719e6f16a2c57ceb81fe303d31af5dec5bcdaf1f382cbcb7112a3",
+  "counts": {
+    "entities": 550,
+    "relationships": 823,
+    "sources": 222,
+    "events": 285,
+    "leads": 12
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "cmc-board-2026",
+    "cmc-staff-2026",
+    "cmc-sponsors-2026",
+    "cmc-sponsor-benefits-2026",
+    "cmc-legacy-2026",
+    "cmc-history",
+    "cmc-vivek-forum-2026",
+    "cmc-builds-forum-2025",
+    "cmc-energy-forum-2026",
+    "cmc-civic-forum-2025"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 2481276,
+      "sha256": "6cda66b0f36d9d42263a9ab52326dac37dd15f3edf4827b63b1adf6a75d16493"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 326910,
+      "sha256": "60e1af6c1c355f0bd4849e659c4561b8601f1c26175f8e32bd163c3529148df7"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 479051,
+      "sha256": "29b8bca29e6dc7ef4aa267b5fc968dc703b9d2b96e229462aafcbbd16eb4195a"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11452,
+      "sha256": "5261821c3fe483bcb93476bb5e817a9f42b7d5c08ee8cacd0dc87a5bfe79eb68"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 127146,
+      "sha256": "477aa424dd8deb6311e0967385c50ed1eedf6fb5228ce9351d98494b8d1b865e"
+    },
+    {
+      "path": "events.json",
+      "bytes": 236689,
+      "sha256": "162de07f740d2f9d470579dcff7f741d3a4a4db84ba66373a53617720216750f"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11447,
+      "sha256": "a91890a4b6d0239239338187224f8b1339c74ee1b0322868ecca3fca0a43dfaf"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 8571,
+      "sha256": "9bc476100761fa8ed474b67f0772f39192dc2223657ff4a5a15231b20f038c7e"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 12255,
+      "sha256": "065672cb7e0d2a4e2c1a85d9031c062b6da8ede679b4c053b951936d33c00465"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11444,
+      "sha256": "7a12e42bbcaf464bd879e1b957f198a53e86b8535d105e442092cb319189ad2e"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20857,
+      "sha256": "91605fe00a63112b07041f74f259197da852b09553b8b080001a4c083e9d6466"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14045,
+      "sha256": "477a1dd4d3f939e766154889ae09885676d5b73a463c43172036be045a1c3a06"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8548,
+      "sha256": "2aaa149574cf40fad48bb74763f07ef26ced4e649dad366be86c75c306dda59f"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 1113342,
+      "sha256": "74c57668ea8f8ebb6123e43f185cb6eedacb78a40a05313938ad2f9ec87c8450"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 1439249,
+      "sha256": "0ab8566b060a0a0fb3a161eedffbbac377023074f7dc63a1d7333058e6c276b1"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 11468,
+      "sha256": "a97f2ab1a6dec680d58b04bf1ab5b09a63295594c256d46ebb58f03ddcb48a0f"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12018,
+      "sha256": "c7210d6f42a50d5b52cd10af52e2de4cdf3a623c69bb1646a3921c051db00926"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 211097,
+      "sha256": "a8a014c8fddb72439772e3b6805448b4842f0cab331edc933651b03d6f26d713"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 314254,
+      "sha256": "d0445fbcbb564329135d649e772d85ddefd918f8d7dcc6b152c97d073b980b4a"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11450,
+      "sha256": "57ca6d29edcfc048047fcbaa1aa9cc0865a91fe9fbbe94c756b6c8d2696257b2"
+    }
+  ]
+}

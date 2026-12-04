@@ -9,8 +9,9 @@ import { acceptedCorrections } from './corrections.js';
 import { inheritedEntityIds,inheritedRelationshipIds } from './inherited.js';
 import { validISO } from './timeline.js';
 import {policySources} from './policy-records.js';
+import {cmcSources,cmcLeads} from './cmc-enrichment.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-01-county-finance',status:'published',preparedOn:'2026-12-01',publishedAt:'2026-12-01T06:19:09.333669+00:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[] };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-04-cmc',status:'published',preparedOn:'2026-12-04',publishedAt:'2026-12-04T16:52:22Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:cmcSources.map(source=>source.id) };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;
@@ -19,7 +20,7 @@ export function publicSource(source) {
     contentCheck:{verified:!!check?.contentVerified,checkedAt:check?.checkedAt||null,method:check?.contentCheckMethod|| (archiveUrl?'Archived content retrieval with source-specific checks':'Method not recorded'),reviewer:check?.reviewer||{type:'unknown',identity:null},sha256:check?.sha256||null,checks:check?.contentChecks||[],note:check?.contentCheckNote||'This check records what source content was retrieved or observed.'},
     archiveCapture:source.archiveTimestamp||null};
 }
-export const leads = mediaLeads.map((question,index)=>({id:`lead-media-${String(index+1).padStart(2,'0')}`,question,...leadDetails[index],identifiers:leadDetails[index].identifiers||[],status:'open',lastAttempt:null,resultingRecordIds:[],note:'Research question, not an accepted relationship. No new retrieval was performed for this release preparation.'}));
+export const leads = [...mediaLeads.map((question,index)=>({id:`lead-media-${String(index+1).padStart(2,'0')}`,question,...leadDetails[index],identifiers:leadDetails[index].identifiers||[],status:'open',lastAttempt:null,resultingRecordIds:[],note:'Research question, not an accepted relationship. No new retrieval was performed for this release preparation.'})),...cmcLeads];
 export function datasetFor(graph={nodes,edges}, events=null) {
   const links=graph.edges.map(e=>({...e,publicationState:e.publicationState||'accepted',claimReview:reviewFor(e),validity:validityFor(e),evidenceStatus:{code:e.status,label:evidenceStatuses[e.status]},evidenceEntries:e.evidenceEntries||e.sourceIds.map(sourceId=>({sourceId,role:'support',locator:e.locator||null,excerpt:null,note:e.locator?'Inherited source reference; see qualification text.':'Precise locator not recorded; follow-up needed.'}))}));
   const entities=graph.nodes.map(n=>({...n,externalIdentifiers:entityIdentifiers[n.id]||n.externalIdentifiers||[],publicationState:n.publicationState||'accepted',claimReview:reviewFor(n)}));

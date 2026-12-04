@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Columbus Metropolitan Club
+
+Added 153 entities, 237 relationships and ten checked primary sources covering the club’s live December 4 board and staff rosters, all 116 sponsor listings, 15 named Legacy funds, its advertised sponsorship program and four sampled forums. The existing CMC entity and Doug Buchanan board-service record keep their IDs; the latter adds the club’s current chair disclosure and preserves the earlier outlet citation. The topic and search aliases include Columbus Metro Club and CMC.
+
+Sponsorship has a separate relationship type. Listed support and advertised package rates do not establish actual payments or cash/in-kind allocations. Employer disclosures, governance, forum participation and livestream roles remain distinct. The October 14 Ramaswamy forum retains CMC’s nonpartisan statement, its account of equivalent invitations and the uncommitted Acton invitation. The December 9 energy forum is future programming as of the check. Similar names, employer brands, named funds and the two different Nationwide logos retain separate identities.
+
+Edition `2026-12-04-cmc` contains 550 entities, 823 relationships, 222 sources, 285 event records and 12 open leads. Five new leads identify missing payment agreements, candidate-forum terms, programming safeguards, Legacy gift documents and the full financial return. Earlier source-check dates, finance ledgers and downloadable editions are retained. This is a source-backed enrichment of a selected forum sample; it establishes no wrongdoing or editorial influence.
+
 ## 2026-12-01 — Crawley pre-general financial report
 
 Added the non-amended Friends of Erica Crawley pre-general report received and signed October 22. All seven original page images were checked. The reduced transcription contains 49 contribution rows totaling $40,000 and 53 expenditure rows totaling $74,756.34. Beginning cash of $64,520.16 reconciles to ending cash of $29,763.82; the explicitly zero other-income field and blank in-kind field retain separate meanings.

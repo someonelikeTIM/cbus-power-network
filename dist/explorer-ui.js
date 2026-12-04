@@ -10,6 +10,7 @@ export const relationshipIcons={
   leadership:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 22v-3a8 8 0 0 1 16 0v3',
   board:'M5 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6M19 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6M1 19v-3a4 4 0 0 1 8 0v3M15 19v-3a4 4 0 0 1 8 0v3M9 12h6',
   partnership:'M3 8h5l4 4 4-4h5M3 16h5l4-4 4 4h5M3 5v14M21 5v14',
+  sponsorship:'M3 5h18v14H3zM3 9h18M8 14h3M15 13l1 2 2-2',
   affiliation:'M9 15l6-6M8 17l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0M16 7l1-1a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0',
   money:'M18 6c-1-2-10-3-11 1-2 5 12 4 11 9-1 4-10 4-12 1M12 1v22',
   contract:'M6 2h9l4 4v16H6zM14 2v5h5M9 11h7M9 15h7M9 19h4',

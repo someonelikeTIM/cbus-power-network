@@ -2596,5 +2596,168 @@ export const sourceLiveEvidence = {
       "Data center"
     ],
     "missingChecks": []
+  },
+  "cmc-board-2026": {
+    "originalUrl": "https://columbusmetroclub.org/board/",
+    "finalUrl": "https://columbusmetroclub.org/board/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:16:59.363404+00:00",
+    "sha256": "948f96bec0058c0d46a8f922f9017cc5fbe1f6634f71f5b747a132373125957b",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Todd Bailey",
+      "Governance Committee Chair",
+      "Doug Buchanan",
+      "Anduril Industries",
+      "Amelia Robinson"
+    ],
+    "missingChecks": [],
+    "contentCheckNote": "The live original lists 14 trustees, Doug Buchanan as chair, Jordan Davis as vice chair, Todd Bailey as governance chair and Matt Barnes as secretary. Search-index snapshots list different officers and extra members; those snapshots were not used for the current roster."
+  },
+  "cmc-staff-2026": {
+    "originalUrl": "https://columbusmetroclub.org/staff/",
+    "finalUrl": "https://columbusmetroclub.org/staff/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:16:59.170407+00:00",
+    "sha256": "1c9fdbfc170ba79cfd4b8c0e3276c91d12b672d370a1a13ebf5ee7eee81ee57d",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Sophia Fifner",
+      "Doug Buchanan, Jr.",
+      "VP Programming",
+      "Lanie Cuthbert"
+    ],
+    "missingChecks": []
+  },
+  "cmc-sponsors-2026": {
+    "originalUrl": "https://columbusmetroclub.org/sponsors/",
+    "finalUrl": "https://columbusmetroclub.org/sponsors/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:16:59.827939+00:00",
+    "sha256": "447c8b1ba9748595b79ead4f1d905f0f221bcadf7248f4b8cc5d840148cefca3",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Visionary Sponsors",
+      "Columbus City Council",
+      "Vivek Ramaswamy and Ron McColley for Ohio",
+      "Edwards Companies"
+    ],
+    "missingChecks": [],
+    "contentCheckNote": "Use the December 4 original snapshot: indexed sponsor and board pages differ. Two images both have nationwide alt text: visual inspection identifies Nationwide and Nationwide Children’s separately. Main-Logo is Ian Alexander Photography; Brand_Logo_Stack is Ohio State. Sponsor listing and tier do not verify payment amount or cash versus in-kind support. The campaign entry spells McColley’s first name Ron; identity is resolved to the existing Vivek campaign record, with the source spelling retained in the locator."
+  },
+  "cmc-sponsor-benefits-2026": {
+    "originalUrl": "https://columbusmetroclub.org/sponsor-benefits/",
+    "finalUrl": "https://columbusmetroclub.org/sponsor-benefits/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:17:00.074365+00:00",
+    "sha256": "2de23277b8ba3fbc3854f515deee1214fea977222d7c18788486048861d80901",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "25,000",
+      "17,500",
+      "12,500",
+      "6,000",
+      "4,000",
+      "2,500",
+      "1,500",
+      "2 seats at speaker table",
+      "Introduction/Closing"
+    ],
+    "missingChecks": []
+  },
+  "cmc-legacy-2026": {
+    "originalUrl": "https://columbusmetroclub.org/legacy/",
+    "finalUrl": "https://columbusmetroclub.org/legacy/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:17:00.269142+00:00",
+    "sha256": "670095576d5c94764f08dc7ba4e7c593e5654c3bcf7a50ffc39549a73ebab8c2",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Funds are managed at the Columbus Foundation",
+      "Peter H. Edwards Fund",
+      "Robert Weiler Fund",
+      "annual forum"
+    ],
+    "missingChecks": []
+  },
+  "cmc-history": {
+    "originalUrl": "https://columbusmetroclub.org/history/",
+    "finalUrl": "https://columbusmetroclub.org/history/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:17:01.178218+00:00",
+    "sha256": "a2c1767dbef4fc2d8910595ea7f48f29497ef2e1e61c825a4a4f5f0e6d1047a1",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "In 1976",
+      "13 forward-thinking women",
+      "Mary Lazarus"
+    ],
+    "missingChecks": []
+  },
+  "cmc-vivek-forum-2026": {
+    "originalUrl": "https://columbusmetroclub.org/event/ohios-future-a-conversation-with-vivek-ramaswamy/",
+    "finalUrl": "https://columbusmetroclub.org/event/ohios-future-a-conversation-with-vivek-ramaswamy/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:18:01.288767+00:00",
+    "sha256": "73d9619c979cdb343aeb5ba09b9bd632539b321448624b0a978b76bd535934c3",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Wednesday, October 14, 2026",
+      "Karen Kasler",
+      "Public Sector Consulting, LLC",
+      "Vivek Ramaswamy and Ron McColley for Ohio",
+      "did not receive a commitment",
+      "nonpartisan 501(c)(3)"
+    ],
+    "missingChecks": []
+  },
+  "cmc-builds-forum-2025": {
+    "originalUrl": "https://columbusmetroclub.org/event/central-ohio-builds-big/",
+    "finalUrl": "https://columbusmetroclub.org/event/central-ohio-builds-big/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:18:56.888133+00:00",
+    "sha256": "ddb8f4e68a54b55f4b3ed867b9fb106d224f0ff2121a96734745cd321691a98f",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Wednesday, April 2, 2025",
+      "Connor Brogan",
+      "Anduril",
+      "Turner Construction",
+      "Barton Marlow",
+      "Angela An"
+    ],
+    "missingChecks": []
+  },
+  "cmc-energy-forum-2026": {
+    "originalUrl": "https://columbusmetroclub.org/event/ohios-high-stakes-race-for-affordable-energy/",
+    "finalUrl": "https://columbusmetroclub.org/event/ohios-high-stakes-race-for-affordable-energy/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:17:01.032338+00:00",
+    "sha256": "7625255fe8872502dbf11c86dd4ce8df553676b420dcdccef7bf449c84ad2abe",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Wednesday, December 9, 2026",
+      "Kenny McDonald",
+      "Maureen Willis",
+      "Marc Reitter",
+      "Fifth Third Bank"
+    ],
+    "missingChecks": []
+  },
+  "cmc-civic-forum-2025": {
+    "originalUrl": "https://columbusmetroclub.org/event/strengthening-partnerships-that-power-civic-engagement/",
+    "finalUrl": "https://columbusmetroclub.org/event/strengthening-partnerships-that-power-civic-engagement/",
+    "contentVerified": true,
+    "checkedAt": "2026-12-04T16:18:56.860339+00:00",
+    "sha256": "95d93cb7d5f30c9d62212ca061130a723a4b107bbea16880cbba67156410e92e",
+    "contentCheckMethod": "Original HTML retrieval with claim-specific checks; sponsor logos inspected where text labels were ambiguous",
+    "contentChecks": [
+      "Wednesday, September 17, 2025",
+      "Sophia Fifner",
+      "Meghan Cummings",
+      "Sandy Doyle-Ahern",
+      "Downtown Columbus"
+    ],
+    "missingChecks": []
   }
 };
