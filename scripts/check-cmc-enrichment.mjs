@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {nodes,edges,sources,categories,relationships,meta} from '../dist/data.js';
 import {cmcNodes,cmcEdges,cmcSources,cmcLeads,cmcRelease} from '../dist/cmc-enrichment.js';
 import {sourceLiveEvidence} from '../dist/live-sources.js';
@@ -75,5 +75,6 @@ for(const [table,changed] of [['entities',new Set(['columbus-metropolitan-club']
  for(const record of previous[table])if(!changed.has(record.id))assert.deepEqual(current.get(record.id),record,`Unintended inherited change: ${table}/${record.id}`);
 }
 const result={releaseId:release.releaseId,added:{entities:cmcNodes.length,relationships:cmcEdges.length,sources:cmcSources.length},counts:Object.fromEntries(['entities','relationships','sources','events','leads'].map(k=>[k,data[k].length])),sponsors:116,trustees:14,staff:5,legacyFunds:15,sampledForums:4,priorRecordsPreserved:true,sourceGates:true,amountAndDateQualifications:true,publicationPerformed:false};
+await mkdir('artifacts/cmc-2026-12-04',{recursive:true});
 await writeFile('artifacts/cmc-2026-12-04/checks-result.json',JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify(result));
