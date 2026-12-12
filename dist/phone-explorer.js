@@ -32,7 +32,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     [$('network-view'),surface],[$('record-dock'),pages.record],[$('tools-panel'),pages.tool],
     [$('list-search-row'),pages.library],[document.querySelector('.workspace'),pages.library],
     [document.querySelector('.desk-launchers'),$('phone-tool-buttons')],[$('trail-bar'),$('phone-trail')],[$('pins-banner'),$('phone-trail')],[$('scope-bar'),$('phone-trail')],
-    [$('investigations'),investigationsSlot],[$('starter-projects'),pages.projects],[$('random-start'),pages.projects],[$('search-show-all'),pages.projects],
+    [$('investigations'),investigationsSlot],[$('starter-projects'),pages.projects],[$('reading-room'),pages.projects],[$('random-start'),pages.projects],[$('search-show-all'),pages.projects],
     [document.querySelector('.graph-controls'),$('phone-zoom')]
   ].map(([element,parent])=>{
     const marker=document.createComment(element.id||element.className);

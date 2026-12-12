@@ -8,6 +8,7 @@ import {phoneViewport} from './phone-explorer.js';
 import {routeKey} from './routing.js';
 
 const ids = new Set(nodes.map(node => node.id));
+const homeTitle=document.title;
 const names = new Map(nodes.map(node => [node.id,node.name]));
 const projects = starterProjects(nodes,edges,sources);
 const libraryKey = 'columbus-network:saved-views-v1';
@@ -124,7 +125,7 @@ function syncNavigation(view){
     if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   }
   const current=document.querySelector('.view-nav .active')?.childNodes[0]?.textContent.trim();
-  document.title=(home?'Columbus connections':tabLabel(view).startsWith('Exploration ')?current:tabLabel(view)+' · '+current)+' | CBUS Power';
+  document.title=home?homeTitle:(tabLabel(view).startsWith('Exploration ')?current:tabLabel(view)+' · '+current)+' | CBUS Power';
 }
 function renderTabs() {
   const narrow = narrowHost();

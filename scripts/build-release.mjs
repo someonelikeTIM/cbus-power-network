@@ -5,6 +5,7 @@ import { investigations } from '../dist/investigations.js';
 import { findPaths } from '../dist/reporting.js';
 import { toCSV } from './csv.mjs';
 import { filesUnder,hash,inputFingerprint } from './public-files.mjs';
+import {buildDiscovery} from './build-discovery.mjs';
 
 const projectConfig=JSON.parse(await readFile('public-release.config.json','utf8'));
 const owner=projectConfig.repositoryOwner,name=projectConfig.repositoryName;
@@ -75,6 +76,7 @@ for(const path of(await filesUnder('docs'))){
   }
   await writeFile(`dist/docs/${name}`,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(text.split('\n')[0].replace(/^# /,''))}</title><link rel="stylesheet" href="../styles.css"></head><body><main class="resource-page"><a href="../index.html">Explore the network</a>${markdown(text)}</main></body></html>\n`);
 }
+await buildDiscovery(projectConfig,data);
 await writeFile('dist/.nojekyll','');
 const input=await inputFingerprint();
 const manifest={release,inputFingerprint:input.fingerprint,counts:Object.fromEntries(Object.keys(definitions).map(k=>[k,data[k].length])),sourceChecksReperformed:!!release.sourceCheckIds?.length,sourceCheckScope:release.sourceCheckIds||[],thirdPartyDocumentsIncluded:false,files:[]};

@@ -90,6 +90,7 @@ body[data-phone-canvas] #phone-sheet .story-dates {display:none}
 #entry .project-card strong {font-size:1.02rem}
 #entry .project-teaser {font-size:.91rem;line-height:1.45}
 #entry .project-card small {font-size:.78rem;color:var(--scarlet-dark)}
+#reading-room {display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;font:600 .91rem/1.45 var(--sans);color:var(--scarlet-dark);text-underline-offset:3px}
 /* The map is also browsable by keyboard and by name. */
 #desk-bar {padding-block:7px}
 #trail-bar {background:#f5f6f6}

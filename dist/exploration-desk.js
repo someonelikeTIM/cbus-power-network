@@ -36,6 +36,8 @@ function makeEntry(nodes,edges,sources,openEntity,openConnection,projects,openPr
     examples.append(button);
   }
   $('entry-coverage').textContent=nodes.length+' entities  ·  '+edges.length+' connections  ·  '+sources.length+' sources';
+  // The initial HTML contains ordinary links to the text guides.
+  $('starter-projects').replaceChildren();
   for(const project of projects.values()){
     const card=document.createElement('a'),symbol=document.createElement('span'),title=document.createElement('strong');
     const teaser=document.createElement('span'),count=document.createElement('small');
