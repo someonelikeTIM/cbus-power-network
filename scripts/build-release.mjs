@@ -33,19 +33,22 @@ const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 
 // Publish ordinary homepage links from the same catalog used by network records and search.
 const publicationDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-const storyItems=[...investigations].sort((a,b)=>b.publishedOn.localeCompare(a.publishedOn)).map(story=>{
+const storyItems=(await Promise.all([...investigations].sort((a,b)=>b.publishedOn.localeCompare(a.publishedOn)).map(async story=>{
   const titleId='investigation-title-'+escape(story.id);
   const anchor=escape(story.homepageAnchor||'investigation-'+story.id);
   const date=publicationDate.format(new Date(story.publishedOn+'T00:00:00Z'));
+  const page=await readFile('dist/'+story.href,'utf8');
+  const updated=page.match(/Updated\s+<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const update=updated?' · Updated <time datetime="'+updated+'">'+publicationDate.format(new Date(updated+'T00:00:00Z'))+'</time>':'';
   return `              <li>
                 <a id="${anchor}" class="investigation-link" href="${escape(story.href)}" target="_blank" rel="noopener noreferrer" aria-labelledby="${titleId}" aria-describedby="investigation-link-target">
-                  <time datetime="${escape(story.publishedOn)}">${date}</time>
+                  <span class="story-dates"><time datetime="${escape(story.publishedOn)}">${date}</time>${update}</span>
                   <h3 id="${titleId}">${escape(story.title)}</h3>
                   <p class="investigation-summary">${escape(story.summary)}</p>
                   <span class="investigation-arrow" aria-hidden="true">↗</span>
                 </a>
               </li>`;
-}).join('\n');
+}))).join('\n');
 const homepage='dist/index.html',originalHome=await readFile(homepage,'utf8');
 const listing=/<ul id="investigation-list">[\s\S]*?<\/ul>/;
 if(!listing.test(originalHome))throw Error('Homepage is missing the Investigations list');

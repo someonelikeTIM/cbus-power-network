@@ -1,7 +1,27 @@
 import {explorerSearch} from './explorer-search.js';
-import {discoveryText,discoveryRank} from './search.js';
+import {discoveryText,discoveryRank,sourceMatches} from './search.js';
 import {readerField} from './reader-copy.js';
 import {investigations} from './investigations.js';
+import {leads} from './contract.js';
+
+// Match the release contract. Some sources support an open question only,
+// without supporting any relationship that can be drawn on the map.
+export function sourcesForGraph(graph,sources){
+  const entities=new Set(graph.nodes.map(node=>node.id));
+  const cited=new Set([...graph.edges.flatMap(edge=>edge.sourceIds),...graph.nodes.flatMap(node=>node.sourceIds||[])]);
+  for(const lead of leads){
+    if(lead.entityIds.length&&lead.entityIds.every(id=>entities.has(id))){
+      for(const id of lead.sourceIds)cited.add(id);
+    }
+  }
+  return sources.filter(source=>cited.has(source.id));
+}
+export function filterSources(graph,sources,query){
+  const available=sourcesForGraph(graph,sources);
+  const exact=sources.find(source=>source.id===query.trim().toLowerCase());
+  if(exact)return available.includes(exact)?[exact]:[];
+  return available.filter(source=>sourceMatches(source,query));
+}
 
 // A tool result opens its control. Search never applies a setting on its own.
 export const deskCommands = [
@@ -40,8 +60,7 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
   const matches=explorerSearch(graph,query,tags);
   const entities=matches.filter(item=>item.kind==='entity').map(item=>({...item,description:item.role}));
   const topics=matches.filter(item=>item.kind==='tag').map(item=>({...item,description:item.entityCount+' entities · '+item.connectionCount+' connections'}));
-  const sourceIds=new Set([...graph.edges.flatMap(edge=>edge.sourceIds),...graph.nodes.flatMap(node=>node.sourceIds||[])]);
-  const documents=sources.filter(source=>sourceIds.has(source.id)).map(source=>({
+  const documents=sourcesForGraph(graph,sources).map(source=>({
     kind:'source',id:source.id,label:source.title,description:source.publisher,
     rank:discoveryRank(words,source.title,[source.id,source.publisher,readerField(source,'note')])
   }));
@@ -63,9 +82,17 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
     kind:'investigation',id:report.id,label:report.title,description:'CBUS Power '+(report.category||'investigation')+' · opens in a new tab',
     rank:discoveryRank(words,report.title,report.terms)
   }));
-  const groups=[entities,topics,bestThree(reports),bestThree(findings),bestThree(links),bestThree(documents)].filter(group=>group.length);
+  // A name mentioned only in a description should not bury a matching
+  // investigation or project. Keep every result available further down.
+  const names=entities.filter(hit=>hit.rank<=2);
+  const mentions=entities.filter(hit=>hit.rank>2);
+  const lead=[names,bestThree(reports),bestThree(findings)].filter(group=>group.length);
+  const groups=[topics,mentions,bestThree(links),bestThree(documents)].filter(group=>group.length);
+  const primary=lead.filter(group=>group[0].rank<=2);
+  groups.push(...lead.filter(group=>group[0].rank>2));
+  primary.sort((a,b)=>a[0].rank-b[0].rank);
   groups.sort((a,b)=>a[0].rank-b[0].rank);
-  const records=groups.flat();
-  if(entities.some(hit=>hit.rank===0))return [...records,...tools];
+  const records=[...primary,...groups].flat();
+  if(names.length||reports.some(hit=>hit.rank<=3)||findings.length)return [...records,...tools];
   return [...tools,...records];
 }

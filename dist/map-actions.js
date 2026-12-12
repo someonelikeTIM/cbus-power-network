@@ -61,5 +61,6 @@ export function dollarLabel(edge){
 export function wheelZoomFactor(delta,mode=0,phone=false){
   if(phone)return Math.exp(-delta*.0015);
   const pixels=delta*(mode===1?16:mode===2?800:1);
-  return Math.exp(Math.max(-1.5,Math.min(1.5,-pixels*.015)));
+  // Preserve fine trackpad motion. A single wheel notch used to jump 4.5×.
+  return Math.exp(Math.max(-.45,Math.min(.45,-pixels*.015)));
 }

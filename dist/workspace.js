@@ -5,6 +5,7 @@ import {parseWorkspace, validateView, workspaceFile, maximumViews} from './saved
 import {researchFormat,researchSnapshot} from './research-paths.js';
 import {starterProjects} from './starter-projects.js';
 import {phoneViewport} from './phone-explorer.js';
+import {routeKey} from './routing.js';
 
 const ids = new Set(nodes.map(node => node.id));
 const names = new Map(nodes.map(node => [node.id,node.name]));
@@ -116,11 +117,14 @@ function tabLabel(view){
   return current&&current!==origin?origin+' / '+current:origin;
 }
 function syncNavigation(view){
-  const kind=new URLSearchParams(view.snapshot.query).get('view')||'network';
-  for(const button of document.querySelectorAll('.view-nav [data-view]')){
-    const selected=button.dataset.view===kind;button.classList.toggle('active',selected);
+  const home=frames.get(view.id)?.entryHeight>0;
+  const kind=home?'home':new URLSearchParams(view.snapshot.query).get('view')||'network';
+  for(const button of document.querySelectorAll('.view-nav button')){
+    const selected=(button.dataset.view||'home')===kind;button.classList.toggle('active',selected);
     if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
   }
+  const current=document.querySelector('.view-nav .active')?.childNodes[0]?.textContent.trim();
+  document.title=(home?'Columbus connections':tabLabel(view).startsWith('Exploration ')?current:tabLabel(view)+' · '+current)+' | CBUS Power';
 }
 function renderTabs() {
   const narrow = narrowHost();
@@ -161,6 +165,22 @@ function renderTabs() {
   }
   persist();
 }
+// Keep the last 30 places in memory. Only an opaque index goes into
+// history.state, never notes or full layouts. Old entries fall back to URLs.
+const stops=new Map();
+const historyPrefix=crypto.randomUUID();
+let stopSerial=0;
+function rememberLocation(view,allowPush){
+  const previous=stops.get(history.state?.stop);
+  const key=routeKey(view.snapshot.query);
+  const push=allowPush&&previous?.id===view.id&&previous.key!==key;
+  const stop=push||!previous?historyPrefix+'-'+(++stopSerial):history.state.stop;
+  stops.set(stop,{id:view.id,key,snapshot:view.snapshot});
+  if(stops.size>30)stops.delete(stops.keys().next().value);
+  const url=location.pathname+view.snapshot.query;
+  if(push)history.pushState({stop},'',url);
+  else if(!previous||url!==location.pathname+location.search)history.replaceState({stop},'',url);
+}
 function activate(id) {
   if (!views.some(view => view.id === id)) return;
   if(workspaceDialog.open)workspaceDialog.close();
@@ -169,7 +189,7 @@ function activate(id) {
     if (activeId === secondaryId) secondaryId = id; else primaryId = id;
   }
   activeId = id; renderTabs();syncNavigation(currentView());
-  history.replaceState(null, '', location.pathname + currentView().snapshot.query);
+  rememberLocation(currentView(),false);
   send(id, 'measure');
 }
 function addView(snapshot = emptySnapshot(), name = 'View ' + (serial + 1)) {
@@ -285,7 +305,7 @@ window.addEventListener('message', event => {
       const wasEntry = frame.entryHeight > 0;
       frame.entryHeight = Math.max(0, Math.min(150000, height));
       frame.frame.style.height = (phoneScreen.matches?baseHeight():Math.max(baseHeight(),frame.entryHeight)) + 'px';
-      if (wasEntry && !height && id === activeId && narrowHost()) window.scrollTo(0, 0);
+      if(id===activeId&&wasEntry!==!!height){window.scrollTo(0,0);syncNavigation(view);}
     }
     return;
   }
@@ -301,6 +321,7 @@ window.addEventListener('message', event => {
   }
   if (event.data.type === 'state') {
     try { view.snapshot = validateView(event.data.snapshot, ids); } catch { return; }
+    const ready=frame.pane.dataset.ready==='true';
     frame.pane.dataset.ready='true';
     const tab=$('tab-'+id),label=tabLabel(view);
     if(tab&&tab.textContent!==label){
@@ -310,16 +331,18 @@ window.addEventListener('message', event => {
     }
     const pending=captures.get(event.data.requestId);if(pending){captures.delete(event.data.requestId);pending.resolve(view.snapshot);}
     if (id === activeId) {
-      history.replaceState(null, '', location.pathname + view.snapshot.query);
+      rememberLocation(view,ready);
       syncNavigation(view);
     }
     persist();
   }
 });
-document.querySelector('.view-nav').addEventListener('click', event => {
-  const button = event.target.closest('[data-view]'); if (!button) return;
-  for (const entry of frames.values()) entry.frame.style.height = baseHeight() + 'px';
-  send(activeId, 'navigate', {view: button.dataset.view});
+document.querySelector('.masthead').addEventListener('click', event => {
+  const button=event.target.closest('[data-view],[data-home],.brand');
+  if(!button||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  window.scrollTo(0,0);
+  send(activeId,'navigate',{view:button.dataset.view||'home'});
 });
 document.addEventListener('click', event => {
   const link = event.target.closest('[data-project-dialog]');
@@ -358,5 +381,13 @@ window.visualViewport?.addEventListener('scroll', measurePanes);
 const chromeSize = new ResizeObserver(measurePanes);
 chromeSize.observe(bar);
 chromeSize.observe(masthead);
-window.addEventListener('popstate', () => { currentView().snapshot = {...emptySnapshot(), query: location.search}; send(activeId, 'restore', {snapshot: currentView().snapshot}); });
+window.addEventListener('popstate',event=>{
+  const stop=stops.get(event.state?.stop);
+  const view=views.find(item=>item.id===stop?.id)||currentView();
+  const saved=stop?.id===view.id?stop.snapshot:{...emptySnapshot(),query:location.search};
+  // Research belongs to the active workspace, independent of the reading route.
+  view.snapshot={...saved,research:view.snapshot.research};
+  if(view.id!==activeId)activate(view.id);
+  send(view.id,'restore',{snapshot:view.snapshot});
+});
 renderTabs();

@@ -8,7 +8,7 @@ export function networkPositions(graph){
   for(let pass=0;pass<150;pass++){
     const forces=points.map(()=>({x:0,y:0})),cool=.8*(1-pass/180);
     for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
-      const a=points[i],b=points[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.max(1,Math.hypot(dx,dy));
+      const a=points[i],b=points[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.max(1,Math.sqrt(dx*dx+dy*dy));
       const push=Math.min(28,4200/(d*d));
       forces[i].x+=dx/d*push;forces[i].y+=dy/d*push;forces[j].x-=dx/d*push;forces[j].y-=dy/d*push;
     }
@@ -22,6 +22,26 @@ export function frameNetwork(ids,positions,{width,height,padding=55}={}){
   const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x)),top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y));
   const z=Math.max(.04,Math.min(2,(width-padding*2)/Math.max(100,right-left),(height-padding*2)/Math.max(100,bottom-top)));
   return {z,x:width/2-(left+right)/2*z,y:height/2-(top+bottom)/2*z};
+}
+// All fitting calculations use the unobstructed rectangle, in canvas pixels.
+// The phone sheet can cover more than half of the underlying SVG.
+export function frameViewport(ids,positions,space,{padding=48,maxZoom=2}={}){
+  const inset=Math.min(padding,space.width*.22,space.height*.22);
+  const fit=frameNetwork(ids,positions,{...space,padding:inset});
+  const z=Math.min(fit.z,maxZoom);
+  const x=space.width/2,y=space.height/2;
+  return {z,x:space.left+x-(x-fit.x)*z/fit.z,y:space.top+y-(y-fit.y)*z/fit.z};
+}
+
+// Resizing the record dock can interrupt the first animation frame of a
+// selection. Retain the intended destination even when the flight is cancelled.
+export function resizeDestination(current,destination,previous,next,anchor){
+  return resizeCamera(destination||current,previous,next,anchor);
+}
+
+// Labels and badges share a collision grid with the circles actually on screen.
+export function pointBox(x,y,r){
+  return {left:x-r,top:y-r,right:x+r,bottom:y+r};
 }
 // A record click always leaves the overview at a readable scale. Preserve a
 // closer manual zoom and move only the camera, centered in the available space.
@@ -44,16 +64,28 @@ export function directConnections(graph,id,type=''){
   return {edges,nodes:new Set([id,...edges.flatMap(e=>[e.source,e.target])])};
 }
 // Labels yield to one another; entity positions never participate in decluttering.
-export function labelPlacements(items,{width,height,obstacles=[],gap=3}={}){
+export function labelPlacements(items,{width,height,obstacles=[],gap=3,callouts=0}={}){
   const grid=new Map(),placed=new Map(),cell=64;
   const keys=b=>{const out=[];for(let x=Math.floor(b.left/cell);x<=Math.floor(b.right/cell);x++)for(let y=Math.floor(b.top/cell);y<=Math.floor(b.bottom/cell);y++)out.push(x+':'+y);return out;};
   const overlaps=(a,b)=>a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;
+  const occupy=box=>{
+    for(const k of keys(box)){if(!grid.has(k))grid.set(k,[]);grid.get(k).push(box);}
+  };
+  for(const box of obstacles)occupy(box);
   for(const item of [...items].sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id))){
     const {x,y,r,w,h}=item,candidates=[[x-w/2,y+r+5],[x-w/2,y-r-h-5],[x+r+7,y-h/2],[x-r-w-7,y-h/2],[x+r+8,y+r+3],[x-r-w-8,y+r+3],[x-w/2,y+r+h+10],[x-w/2,y-r-h*2-10]];
-    for(const [left,top]of candidates){const box={left,top,right:left+w,bottom:top+h};
-      if(left<8||top<8||box.right>width-8||box.bottom>height-8||obstacles.some(o=>overlaps(box,o)))continue;
+    if(callouts&&placed.size<callouts&&x>0&&x<width&&y>0&&y<height){
+      const angle=Math.atan2(y-height/2,x-width/2);
+      for(const distance of [54,85,120,160,205])for(const delta of [0,.45,-.45,1,-1]){
+        const dx=Math.cos(angle+delta),dy=Math.sin(angle+delta);
+        candidates.push([x+dx*distance+(dx<-.2?-w:dx>.2?0:-w/2),y+dy*distance-h/2,true]);
+      }
+    }
+    for(const [left,top,leader]of candidates){const box={left,top,right:left+w,bottom:top+h};
+      if(left<8||top<8||box.right>width-8||box.bottom>height-8)continue;
       const cells=keys(box),near=new Set(cells.flatMap(k=>grid.get(k)||[]));if([...near].some(o=>overlaps(box,o)))continue;
-      placed.set(item.id,box);for(const k of cells){if(!grid.has(k))grid.set(k,[]);grid.get(k).push(box);}break;
+      if(leader)box.leader=true;
+      placed.set(item.id,box);occupy(box);break;
     }
   }
   return placed;

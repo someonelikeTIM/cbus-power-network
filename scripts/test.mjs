@@ -27,6 +27,7 @@ const checks = [
   'check-focused-explorer',
   'check-map-actions',
   'check-map-refinements',
+  'check-map-reader',
   'check-readable-exploration',
   'check-public-files',
 ];

@@ -1,4 +1,19 @@
 body {background:var(--white)}
+.report-masthead {border-top:4px solid #b51224;flex-wrap:wrap}
+.report-masthead a,.report footer a,.story-nav a,.report-calculation summary {display:inline-flex;align-items:center;min-height:44px}
+.story-nav {display:flex;flex-wrap:wrap;gap:0 20px;margin:24px 0;padding:14px 20px 8px;background:#f4f6f6;border-left:3px solid #b51224}
+.story-nav strong {flex-basis:100%;font:600 .82rem var(--sans);color:#49545a}
+.story-nav a {color:var(--scarlet-dark);font:600 .95rem var(--sans);text-decoration:underline;text-underline-offset:3px}
+.report footer {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.report :target {scroll-margin-top:20px}
+.report :is(h2,details):target {outline:2px solid var(--scarlet-line);outline-offset:5px}
+.report a {overflow-wrap:anywhere}
+.report .report-cites a {max-width:100%}
+@media (max-width:600px) {
+  .report-masthead {gap:0 14px;padding:6px 18px}
+  .report-masthead a {font-size:.92rem}
+  .report .report-cites a {display:inline-flex;align-items:center;min-height:44px}
+}
 .report-masthead {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:13px max(5vw, 24px);border-bottom:1px solid var(--line)}
 .report-masthead a,.report footer a {color:var(--scarlet-dark);font-weight:650;text-underline-offset:.18em}
 .report-masthead .report-brand {display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:700 1.3rem var(--sans);text-decoration:none}
@@ -23,8 +38,14 @@ body {background:var(--white)}
 .report-charge-figure figcaption a {color:var(--scarlet-dark);text-underline-offset:.17em}
 .report-charge-compact {display:none}
 .report-calculation {border-top:1px solid var(--line);padding-top:1rem}
-.report-calculation summary {color:var(--scarlet-dark);font-weight:650;cursor:pointer}
+.report-calculation summary {display:list-item;color:var(--scarlet-dark);font-weight:650;cursor:pointer}
 @media (max-width:600px) {
+  .report {padding:24px 18px}
+  .report h1 {font-size:clamp(1.85rem,8.3vw,2.35rem)}
+  .report h2 {font-size:1.5rem}
+  .report .report-lede {font-size:1.1rem;line-height:1.5}
+  .story-nav {padding:13px 14px 7px;column-gap:14px}
+  .story-nav a {font-size:.89rem}
   .report-chart-image {display:none}
   .report-charge-compact {display:block}
   .report-charge-compact h2 {font-size:1.5rem}

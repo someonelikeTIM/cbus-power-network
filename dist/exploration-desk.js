@@ -25,6 +25,16 @@ function icon(name){
   path.setAttribute('d',icons[name]);svg.append(path);return svg;
 }
 function makeEntry(nodes,edges,sources,openEntity,openConnection,projects,openProject){
+  const examples=$('entry-examples');
+  examples.append('Try');
+  for(const id of ['flock','jobsohio','columbus-metropolitan-club']){
+    const node=nodes.find(item=>item.id===id);
+    if(!node)continue;
+    const button=document.createElement('button');
+    button.type='button';button.textContent=node.name;
+    button.addEventListener('click',()=>openEntity(id));
+    examples.append(button);
+  }
   $('entry-coverage').textContent=nodes.length+' entities  ·  '+edges.length+' connections  ·  '+sources.length+' sources';
   for(const project of projects.values()){
     const card=document.createElement('a'),symbol=document.createElement('span'),title=document.createElement('strong');
@@ -298,7 +308,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
   dock.addEventListener('pointerdown',()=>{movedHeader=false;},true);
   dock.addEventListener('click',event=>{
     if(event.target.closest('a')&&(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey))return;
-    if(!movedHeader&&!event.target.closest('#dock-resize,#record-toggle,#dock-header'))focusWidth(true);
+    if(!movedHeader&&!event.target.closest('#dock-resize,#record-toggle,#dock-header,button,a,input,summary,select,label'))focusWidth(true);
   });
   function begin(event,mode){
     if(phone.enabled||smallPane.matches||event.button!==0||mode==='move'&&(!floating||event.target.closest('button')))return;
@@ -376,7 +386,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
       button.append(name,description);container.append(button);
     });
     if(!hits.length){const p=document.createElement('p');p.textContent='No matches in this view. Try fewer words or check your filters.';results.append(p);}
-    sizeResults();
+    sizeResults();results.scrollTop=0;
     $('search-status').textContent=hits.length?hits.length+(hits.length===1?' suggestion.':' suggestions.')+' Use the arrow keys to choose.':'No matches.';
   }
   input.addEventListener('input',suggest);
@@ -401,6 +411,7 @@ export function mountDesk({nodes,edges,sources,search,choose,start,launch,change
     side=saved?.side==='right'?'right':'left';floating=saved?.floating||false;collapsed=firstRestore?true:(saved?.collapsed??true);firstRestore=false;width=saved?.width||360;height=saved?.height||500;left=saved?.left??null;top=saved?.top??14;paint();
   }
   return {sync,setPanel,closeTool,showRecord,dismiss,restore,focusWidth,focusSearch:()=>{if(phone.enabled)phone.search();input.focus({preventScroll:true});input.select();},
+    showResults(){if(phone.enabled)phone.showLibrary();else if(smallPane.matches)focusWidth(false);},
     setVisibleBottom(value){visibleBottom=value;if(!results.hidden)sizeResults();},get stacked(){return smallPane.matches||phone.enabled;},get phone(){return phone.enabled;},
     get readingPlace(){const expanded=phone.enabled?phone.expanded:reading;return {expanded,scroll:expanded?$('dock-content').scrollTop:readingScroll,...(phone.enabled?{fraction:phone.fraction}:{})};},
     get tool(){return Object.hasOwn(toolPages,active)?active:'';},get section(){return section;},

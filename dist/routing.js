@@ -6,6 +6,12 @@ import {normalizeTags} from './tags.js';
 import {normalizeColorMode} from './party-colors.js';
 import {normalizeIssues} from './record-issues.js';
 const views=['network','relations','directory','sources'];
+// Only changes of destination belong in browser history. Searches within a
+// list, pins, camera movement and display preferences update the current stop.
+export function routeKey(query){
+  const params=new URLSearchParams(query);
+  return JSON.stringify(['view','map','intro','record','project','step','path','tag','tags','pinsView'].map(key=>params.get(key)));
+}
 const eventEdges=new Map(buildTimelineEvents(edges,sources).map(event=>[event.id,event.primaryEdgeId]));
 function currentSelection(selection){return selection?.kind==='event'?(eventEdges.has(selection.id)?{kind:'edge',id:eventEdges.get(selection.id)}:null):selection;}
 const kinds={entity:'node',relationship:'edge',source:'source',event:'event'};
@@ -26,6 +32,7 @@ export function encodeState(base,state,releaseId) {
   if(state.explorationSeeds){values.seeded=[...state.explorationSeeds].sort().join(',');values.expanded=[...(state.openNodes||[])].sort().join(',');}
   if(state.startingIds?.size)values.starts=[...state.startingIds].join(',');
   if(state.customStart)values.startOnly='1';
+  if(state.cityIntro)values.intro='city';
   if(state.connectionDistance!=null)values.distance=normalizeConnectionDistance(state.connectionDistance);
   values.colors=normalizeColorMode(state.colorMode);
   if(state.pinnedIds?.size)values.pins=[...state.pinnedIds].sort().join(',');
@@ -73,6 +80,7 @@ export function decodeState(base,defaults) {
   state.exploreRoot=p.get('anchor')||p.get('starts')?.split(',').filter(Boolean)[0]||((p.has('starts')&&!p.get('starts'))||p.get('startOnly')==='1'?'':defaults.exploreRoot||'city');
   state.startingIds=new Set((p.has('starts')?p.get('starts'):p.get('startOnly')==='1'?'':state.exploreRoot).split(',').filter(Boolean));
   state.customStart=p.get('startOnly')==='1';
+  state.cityIntro=p.get('intro')==='city';
   if(['all','money',...Object.keys(cases)].includes(p.get('case')))state.caseId=p.get('case');
   state.view=views.includes(p.get('view'))?p.get('view'):views.includes(defaults.view)?defaults.view:'network';
   for(const [param,key]of [['q','query'],['from','from'],['to','to']])if(p.has(param))state[key]=p.get(param);

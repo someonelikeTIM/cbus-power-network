@@ -17,7 +17,7 @@ const paths={
 };
 const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
 const viewNames={network:'Network',relations:'Links',directory:'Entities',sources:'Sources'};
-const noticeKey='cbus-power:desktop-notice-dismissed';
+const noticeKey='cbus-power:map-tip-dismissed';
 const $=id=>document.getElementById(id);
 
 export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompact,layoutChanged}){
@@ -39,6 +39,10 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     element.before(marker);return {element,parent,marker};
   });
   let enabled=false,page='projects',expanded=false,fraction=.53,transientReturn=null,drag=null,ignoreClick=false;
+  // List reading and map reading have separate heights. Switching to a
+  // directory must not carry a nearly full-screen sheet back onto the map.
+  let libraryFraction=.9;
+  const inLibrary=()=>context.view!=='network'&&['library','record'].includes(page);
   let context={view:'network',title:'',selected:false,project:false,tool:''},lastTool='',lastView='',restoringPanel=null;
   let dismissed=false;
   try{dismissed=localStorage.getItem(noticeKey)==='1';}catch{}
@@ -55,15 +59,15 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   }
   function closeZoom(){mapButton.setAttribute('aria-expanded','false');$('phone-zoom').hidden=true;}
   function applyHeight({height,min,max}=limits()){
-    const size=expanded?Math.max(min,Math.min(max,Math.round(fraction*height))):min;
+    const size=expanded?Math.max(min,Math.min(max,Math.round((inLibrary()?libraryFraction:fraction)*height))):min;
     document.documentElement.style.setProperty('--phone-sheet-height',size+'px');
-    $('phone-map-controls').hidden=(expanded&&['search','menu','tool','library'].includes(page))||height-size<140;
+    $('phone-map-controls').hidden=context.view!=='network'||(expanded&&['search','menu','tool','library'].includes(page))||height-size<140;
   }
   function paint(){
     if(!enabled)return;
     sheet.dataset.page=page;
     investigationsSlot.hidden=page!=='projects';
-    const title={menu:'Explore',search:'Search',projects:'Research projects',library:viewNames[context.view],tool:$('tools-title').textContent,record:context.title}[page];
+    const title={menu:'Explore',search:'Search',projects:'Investigations & guided maps',library:viewNames[context.view],tool:$('tools-title').textContent,record:context.title}[page];
     $('phone-title').textContent=title;
     handle.setAttribute('aria-label',(expanded?'Collapse ':'Expand ')+title);
     handle.setAttribute('aria-expanded',String(expanded));
@@ -79,7 +83,8 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     for(const button of $('phone-menu-page').querySelectorAll('[data-phone-view]')){
       if(button.dataset.phoneView===context.view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     }
-    $('phone-notice').hidden=dismissed||expanded;
+    $('phone-notice').hidden=dismissed||expanded||document.body.dataset.emptyStart!=='true';
+    $('map-actions').hidden=context.view!=='network'||expanded&&page!=='record';
   }
   function open(name,large=true){
     closeZoom();page=name;expanded=large;paint();
@@ -115,13 +120,15 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   function resizeTo(pixels){
     const bounds=limits(),size=Math.max(bounds.min,Math.min(bounds.max,pixels));
     const next=size>bounds.min+12;
-    if(next)fraction=size/bounds.height;
+    if(next){
+      if(inLibrary())libraryFraction=size/bounds.height;else fraction=size/bounds.height;
+    }
     if(expanded===next)applyHeight(bounds);
     else setExpanded(next);
   }
   handle.addEventListener('pointerdown',event=>{
     if(!enabled||event.button!==0||!event.isPrimary)return;
-    ignoreClick=false;drag={id:event.pointerId,y:event.clientY,height:sheet.offsetHeight,expanded,fraction,moved:false};
+    ignoreClick=false;drag={id:event.pointerId,y:event.clientY,height:sheet.offsetHeight,expanded,fraction,libraryFraction,moved:false};
     handle.setPointerCapture(event.pointerId);
   });
   handle.addEventListener('pointermove',event=>{
@@ -135,7 +142,8 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   function endDrag(event,cancelled){
     if(drag?.id!==event.pointerId)return;
     ignoreClick=drag.moved;
-    if(cancelled){expanded=drag.expanded;fraction=drag.fraction;}
+    if(cancelled){expanded=drag.expanded;fraction=drag.fraction;libraryFraction=drag.libraryFraction;}
+    else if(drag.moved&&!expanded&&inLibrary())libraryFraction=.9;
     else if(drag.moved&&!expanded)fraction=drag.expanded?Math.max(.35,drag.fraction):.53;
     drag=null;paint();
   }
@@ -202,7 +210,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     lastView='';lastTool='';
     for(const {element,parent,marker} of moves){if(enabled)parent.append(element);else if(marker.nextSibling!==element)marker.after(element);}
     if(enabled){transientReturn=null;open(basePage(),!!(context.selected||context.project||context.view!=='network'));}
-    else{$('network-view').hidden=context.view!=='network';document.documentElement.style.removeProperty('--phone-sheet-height');}
+    else{$('map-actions').hidden=false;$('network-view').hidden=context.view!=='network';document.documentElement.style.removeProperty('--phone-sheet-height');}
   }
   mode();
   media.addEventListener('change',()=>{mode();layoutChanged();});
@@ -211,6 +219,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
   return {
     get enabled(){return enabled;},get expanded(){return expanded;},get fraction(){return fraction;},
     search,handle,setExpanded,
+    showLibrary(){transientReturn=null;open('library');},
     sync(next){
       context=next;
       if(enabled){
