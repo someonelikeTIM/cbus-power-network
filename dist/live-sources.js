@@ -1,6 +1,30 @@
 // Original sources checked when a dated archive is unavailable. Archives stay preferred.
 import {cmcFundingEvidence} from './cmc-funding.js';
 export const sourceLiveEvidence = {
+  "er26-ohio-certified-20261206": {
+  "originalUrl": "https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf",
+  "finalUrl": "https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf",
+  "contentVerified": true,
+  "checkedAt": "2026-12-14T23:22:52.621135+00:00",
+  "sha256": "c71be8d453b7ec51f78385e5c09aba6530b6d6de328315ec20704b87b3652d56",
+  "contentCheckMethod": "Original PDF saved through Chrome Download control; all six page images read; eight scoped races transcribed, shared tickets counted once and prior snapshots retained",
+  "contentChecks": [
+    "AMENDED CANVASS OF VOTES",
+    "Certified on December 6, 2026",
+    "Acton and Pepper: 2,460,474",
+    "Brown: 2,354,302",
+    "Beatty: 240,996",
+    "Leonard: 153,303",
+    "Carey: 131,908",
+    "Auditor of State certified separately by Assistant Secretary",
+    "Page 6: pending further reconciliation of Lucas County records"
+  ],
+  "missingChecks": [],
+  "reviewer": {
+    "type": "unknown",
+    "identity": null
+  }
+},
   ...cmcFundingEvidence,
   "flock-contract-2024": {
     "originalUrl": "https://columbus.legistar.com/LegislationDetail.aspx?From=RSS&FullText=1&GUID=76B3DB80-9EF4-4657-A21F-24773FB0E5DD&ID=7043675",

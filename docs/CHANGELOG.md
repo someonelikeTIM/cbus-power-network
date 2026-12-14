@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — Amended certified election results
+
+Updated the eight covered statewide and full congressional-district races from the signed December 6 amended Ohio canvass. Official results include Acton–Pepper 2,460,474, Brown 2,354,302, Beatty 240,996 and Leonard 153,303. Shared-ticket totals count once; absent candidate rows remain unknown. The canvass explicitly retains further reconciliation of Lucas County records, and certification does not establish assumption of office or completed audits.
+
+The prior November 4 unofficial vote snapshots and November 7 checks remain with the updated records and in earlier editions. The two county offices retain their November 19 official results and November 23 checks. Stable IDs, graph positions, officeholding records, all campaign-finance payloads and existing investigations are unchanged.
+
+Edition `2026-12-14-certified-results`, data revision 31, contains 551 entities, 839 connections, 230 sources and 298 event records. One new source records the checked amended canvass; earlier source dates and unknown checker attribution are retained. This edition does not include a financial-ledger refresh.
+
 ## 2026-12-04 — Canvas settings and panel layout
 
 Canvases load with the record panel collapsed. Connection-type grouping uses round clusters, and visibility can be reduced from Show all without first selecting a record. Visibility, color and label settings stay within their exploration tab rather than becoming defaults for new canvases.

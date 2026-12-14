@@ -1,15 +1,17 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-04-canvas-settings",
+    "releaseId": "2026-12-14-certified-results",
     "status": "published",
-    "preparedOn": "2026-12-04",
-    "publishedAt": "2026-12-04T21:03:58Z",
-    "dataRevision": 30,
+    "preparedOn": "2026-12-14",
+    "publishedAt": "2026-12-14T23:22:52.641273+00:00",
+    "dataRevision": 31,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": []
+    "sourceCheckIds": [
+      "er26-ohio-certified-20261206"
+    ]
   },
-  "inputFingerprint": "0272f6ccead7cda1349d268dd09af054d43fd30b659bf43b9a328847b062dd2f",
-  "manifest": "downloads/2026-12-04-canvas-settings/manifest.json"
+  "inputFingerprint": "2cd0769d5a34b572964aa5ffd566c73085d48e81c526bd2ba4e8c9951b473a30",
+  "manifest": "downloads/2026-12-14-certified-results/manifest.json"
 }

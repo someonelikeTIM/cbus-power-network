@@ -21,7 +21,7 @@ import {policySources,policyRelease} from './policy-records.js';
 import {cmcSources,cmcRelease,cmcCase,applyCmcUpdates} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingRelease} from './cmc-funding.js';
 export const meta = {
-  title: 'CBUS Power', reviewed: '2026-12-04', version: 30,
+  title: 'CBUS Power', reviewed: '2026-12-14', version: 31,
   scope: 'Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.',
   limitations: 'Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.'
 };
