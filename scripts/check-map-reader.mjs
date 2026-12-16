@@ -18,6 +18,10 @@ assert.ok(searchDesk(graph,sources,byId,leadSource).some(hit=>hit.kind==='source
 assert.ok(!edges.some(edge=>edge.sourceIds.includes(leadSource)),'The 2026 snapshot alone does not document a transfer');
 const hits=searchDesk(graph,sources,byId,'Flock',[],starterProjects(nodes,edges,sources).values());
 assert.equal(hits[0].id,'flock');
+for(const id of ['flock-emergency','columbus-after-flock']){
+  assert.equal(hits.filter(row=>row.kind==='investigation'&&row.id===id).length,1);
+}
+assert.equal(searchDesk(graph,sources,byId,'Axon Fusus').find(row=>row.kind==='investigation')?.id,'columbus-after-flock');
 for(const kind of ['investigation','project'])assert.ok(hits.slice(0,4).some(row=>row.kind===kind));
 assert.ok(hits.some(row=>row.id==='a16z'),'Keep matches in descriptions available');
 const sample=new Set(['ginther','city','council','linkus','smart-columbus']);
@@ -64,7 +68,7 @@ assert.equal(decodeState('https://example.org/?map=full',state).cityIntro,false)
 assert.equal(routeKey('?view=directory&q=city'),routeKey('?view=directory&q=abc&labels=all'));
 assert.notEqual(routeKey('?view=network'),routeKey('?view=network&intro=city'));
 assert.notEqual(routeKey('?record=entity:city'),routeKey('?record=entity:council'));
-for(const story of ['flock-emergency','hartman-farm']){
+for(const story of ['flock-emergency','columbus-after-flock','hartman-farm']){
   const html=await readFile('dist/investigations/'+story+'.html','utf8');
   for(const [,id]of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),story+' missing '+id);
 }

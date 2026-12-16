@@ -4,10 +4,19 @@ export const investigations = [
     title: 'Why did Columbus declare an emergency to lease Flock cameras?',
     href: './investigations/flock-emergency.html',
     publishedOn: '2026-11-20',
-    summary: 'City Council waived bidding for a two-year lease on 38 license plate readers. Three days later, the city placed its $228,000 order.',
+    summary: 'City Council waived bidding for a two-year lease on 38 license plate readers. Two payments totaling $135,937 cleared against the $228,000 order.',
     homepageAnchor: 'featured-investigation',
     records: ['e179', 'e181'],
     terms: 'public comment speaking deadline public scrutiny December 2024 grant deadline bid waiver license plate readers ALPR police council vote payment PO483191 ordinance 3181-2024'
+  },
+  {
+    id: 'columbus-after-flock',
+    title: 'Columbus said no to Flock. What did it say yes to?',
+    href: './investigations/columbus-after-flock.html',
+    publishedOn: '2026-12-16',
+    summary: 'Council approved a five-year Axon package while privacy rules were still being drafted. We traced the vote, $26 million in city payments and campaign contributions from Flock’s lobbyist.',
+    records: ['e171', 'e179', 'e180', 'e184'],
+    terms: 'Axon Fusus public safety private cameras data sharing 3360-2026 Flock nonrenewal contracts campaign money Louis Capobianco Emmanuel Remy Tiara Ross Shannon Hardin Ginther lobbyist surveillance plate readers Insight Public Sector police records privacy impact report'
   },
   {
     id: 'hartman-farm',

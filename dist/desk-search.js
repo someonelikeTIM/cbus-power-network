@@ -86,7 +86,9 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
   // investigation or project. Keep every result available further down.
   const names=entities.filter(hit=>hit.rank<=2);
   const mentions=entities.filter(hit=>hit.rank>2);
-  const lead=[names,bestThree(reports),bestThree(findings)].filter(group=>group.length);
+  // Let the guided project appear alongside the leading investigation when a topic has several stories.
+  const rankedReports=bestThree(reports);
+  const lead=[names,rankedReports.slice(0,1),bestThree(findings),rankedReports.slice(1)].filter(group=>group.length);
   const groups=[topics,mentions,bestThree(links),bestThree(documents)].filter(group=>group.length);
   const primary=lead.filter(group=>group[0].rank<=2);
   groups.push(...lead.filter(group=>group[0].rank>2));

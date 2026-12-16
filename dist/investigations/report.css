@@ -55,3 +55,20 @@ body {background:var(--white)}
   .report-charge-compact li::after {content:"";grid-column:1/-1;width:calc(var(--amount) / var(--maximum) * 100%);height:.65rem;background:var(--fill)}
   .report-charge-compact .unabated-charge::after {background:linear-gradient(to right,#245c93 0 calc(1452100.18 / var(--maximum) * 100%),#adcbe0 calc(1452100.18 / var(--maximum) * 100%) 100%)}
 }
+
+.report.after-flock h3{font:650 1.22rem/1.3 var(--sans);color:var(--ink);margin:1.55rem 0 .55rem;text-wrap:balance}
+.after-flock .money-list{padding:0;margin:1.2rem 0;font-variant-numeric:tabular-nums}
+.after-flock .money-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.36rem 1.25rem;border-top:1px solid var(--line);padding:.84rem 0;align-items:baseline}
+.after-flock .money-list dt{font:600 1rem/1.45 var(--sans);min-width:0}
+.after-flock .money-list dd{font:650 1.07rem/1.35 var(--sans);margin:0;white-space:nowrap;text-align:right;letter-spacing:-.02em}
+.after-flock .money-list small{display:block;font:400 .88rem/1.5 var(--sans);color:var(--muted);margin-top:.24rem}
+.after-flock .money-list a,.after-flock details a{color:var(--scarlet-dark);text-underline-offset:.17em}
+.after-flock .money-list .total{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);color:var(--scarlet-dark)}
+.after-flock details{margin:1rem 0}
+.after-flock .report-calculation summary{line-height:1.5}
+.after-flock .report-calculation p{font-size:.96rem}
+.after-flock .report-calculation li{padding:.52rem 0;line-height:1.45;overflow-wrap:anywhere}
+.after-flock .report-calculation ul{padding-left:1.15rem}
+.after-flock .report-requests dt{line-height:1.4}
+@media(max-width:540px){.after-flock .money-list>div{gap:.42rem .7rem}.after-flock .money-list dt,.after-flock .money-list dd{font-size:.97rem}.after-flock .money-list small{font-size:.83rem}.after-flock .report-requests dt small{margin-left:0;display:block}.after-flock .money-list .total{grid-template-columns:1fr}.after-flock .money-list .total dd{text-align:left;font-size:1.25rem}}
+@media(max-width:370px){.after-flock .money-list>div{grid-template-columns:1fr}.after-flock .money-list dd{text-align:left}}
