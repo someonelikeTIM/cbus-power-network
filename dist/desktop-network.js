@@ -4,7 +4,11 @@ export function networkPositions(graph){
   const ordered=[...graph.nodes].sort((a,b)=>a.id.localeCompare(b.id));
   const points=ordered.map((node,i)=>({id:node.id,x:(node.x||0)*1.15+Math.sin(i*2.399)*19,y:(node.y||0)*1.15+Math.cos(i*2.399)*19}));
   const index=new Map(points.map((p,i)=>[p.id,i]));
-  const links=graph.edges.map(edge=>[index.get(edge.source),index.get(edge.target)]).filter(pair=>pair.every(i=>i!==undefined));
+  // Accumulate forces in a stable order, including when a pair has many payment records.
+  const links = graph.edges
+    .map(edge => [index.get(edge.source), index.get(edge.target)])
+    .filter(([from, to]) => from !== undefined && to !== undefined)
+    .sort(([fromA, toA], [fromB, toB]) => fromA - fromB || toA - toB);
   for(let pass=0;pass<150;pass++){
     const forces=points.map(()=>({x:0,y:0})),cool=.8*(1-pass/180);
     for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){

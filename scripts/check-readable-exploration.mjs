@@ -32,8 +32,22 @@ assert.deepEqual(restored.interaction.walk,walk);assert.equal(restored.interacti
 assert.throws(()=>validateView({...snapshot,interaction:{walk:[walk[0],{id:'wcmh',via:'m20'}]}},entityIds));
 
 const world=networkPositions({nodes,edges}),sun={...world.get('ginther-fund')},first=orbitalBranch({nodes,edges},'ginther-fund',world);
-assert.equal(first.positions.size,10);assert.deepEqual(world.get('ginther-fund'),sun,'The anchor never moves');
-for(const [id,p]of first.positions){assert.ok(Math.abs(Math.hypot(p.x-sun.x,p.y-sun.y)-240)<.02);world.set(id,p);}
+const neighbors = new Set(edges.flatMap(edge => {
+  if (edge.source === 'ginther-fund') return [edge.target];
+  if (edge.target === 'ginther-fund') return [edge.source];
+  return [];
+}));
+assert.deepEqual(new Set(first.positions.keys()), neighbors);
+assert.deepEqual(world.get('ginther-fund'), sun, 'The anchor never moves');
+const radii = [];
+for (const [id, point] of first.positions) {
+  const distance = Math.hypot(point.x - sun.x, point.y - sun.y);
+  assert.ok(Math.min(Math.abs(distance - 240), Math.abs(distance - 380)) < .02);
+  radii.push(Math.round(distance));
+  world.set(id, point);
+}
+assert.equal(radii.filter(radius => radius === 240).length, 13, 'The first orbit fills before the second');
+assert.ok(radii.includes(380), 'Additional donors use a second orbit');
 const frozen=new Map([...first.placed].map(id=>[id,{...world.get(id)}]));
 const repeat=orbitalBranch({nodes,edges},'ginther-fund',world,first.placed);assert.equal(repeat.positions.size,0,'Repeated expansion never runs another layout');
 const next=orbitalBranch({nodes,edges},'alison-marker',world,first.placed,{parent:'ginther-fund'});

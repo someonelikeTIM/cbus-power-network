@@ -20,8 +20,9 @@ import { affiliationSources,applyPartyAffiliations } from './party-affiliations.
 import {policySources,policyRelease} from './policy-records.js';
 import {cmcSources,cmcRelease,cmcCase,applyCmcUpdates} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingRelease} from './cmc-funding.js';
+import {investigationSources, investigationRelease} from './investigation-records.js';
 export const meta = {
-  title: 'CBUS Power', reviewed: '2026-12-14', version: 31,
+  title: 'CBUS Power', reviewed: '2026-12-17', version: 32,
   scope: 'Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.',
   limitations: 'Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.'
 };
@@ -97,7 +98,7 @@ export const allDeclaredSources = [
   {id:'redflex-plea',title:'Finley guilty plea: camera-contract bribery scheme',publisher:'U.S. Department of Justice',url:'https://www.justice.gov/archives/opa/pr/former-ceo-pleads-guilty-bribery-and-fraud-scheme-involving-red-light-camera-contracts',date:'2015-06-19',note:'Finley admitted conduit contributions, false invoices, and contracts in Columbus and Cincinnati.'},
   {id:'redflex-npa',title:'Redflex non-prosecution agreement; Raphael extortion plea',publisher:'U.S. Department of Justice',url:'https://www.justice.gov/usao-sdoh/pr/redflex-traffic-systems-enters-non-prosecution-agreement-united-states',date:'2016-12-27',note:'DOJ identifies John Raphael and his guilty plea; corporate non-prosecution agreement.'},
   {id:'redflex-ginther',title:'Ginther campaign donation crosscheck and response',publisher:'WOSU Public Media',url:'https://www.wosu.org/news/2015-06-22/ginther-im-not-a-target-of-a-redflex-investigation',date:'2015-06-22',kind:'Reporting / campaign-finance crosscheck',note:'Reported $21,000 ODP contribution in 2011. Ginther denied requesting that contribution; acknowledged asking Redflex for support. Court record did not name him.'},
-  ...cityHallSources, ...enrichmentSources, ...infrastructureSources, ...politicalSources, ...flowSources, ...trailSources, ...mediaSources, ...civicSources, ...donationSources, ...campaignSources, ...epsteinSources, ...redflexSources, ...electionResultSources, ...affiliationSources, ...policySources, ...cmcSources, ...cmcFundingSources
+  ...cityHallSources, ...enrichmentSources, ...infrastructureSources, ...politicalSources, ...flowSources, ...trailSources, ...mediaSources, ...civicSources, ...donationSources, ...campaignSources, ...epsteinSources, ...redflexSources, ...electionResultSources, ...affiliationSources, ...policySources, ...cmcSources, ...cmcFundingSources, ...investigationSources
 ].map((s,index) => {
   const archived = sourceArchives[s.id];
   const pinned = archived?.contentVerified === true && archived.originalUrl === s.url && /^\d{14}$/.test(archived.timestamp || '') && archived.url?.startsWith(`https://web.archive.org/web/${archived.timestamp}/`);
@@ -110,7 +111,7 @@ export const sources=allDeclaredSources.filter(s=>s.archiveUrl||s.liveVerified);
 const verifiedSourceIds=new Set(sources.map(s=>s.id));
 const release=enrichmentRelease(verifiedSourceIds);
 meta.enrichmentState=release.complete?'complete':'verified subset';
-meta.pendingSourceIds=[...enrichmentSources,...infrastructureSources,...politicalSources,...flowSources,...trailSources,...mediaSources,...civicSources,...donationSources,...epsteinSources,...redflexSources,...electionResultSources,...affiliationSources,...policySources,...cmcSources,...cmcFundingSources].filter(s=>!verifiedSourceIds.has(s.id)).map(s=>s.id);
+meta.pendingSourceIds=[...enrichmentSources,...infrastructureSources,...politicalSources,...flowSources,...trailSources,...mediaSources,...civicSources,...donationSources,...epsteinSources,...redflexSources,...electionResultSources,...affiliationSources,...policySources,...cmcSources,...cmcFundingSources,...investigationSources].filter(s=>!verifiedSourceIds.has(s.id)).map(s=>s.id);
 const capitalReady=verifiedSourceIds.has('city-capital-2025');
 
 // Positions are an editorial layout only; distance does not encode relationship strength.
@@ -303,6 +304,9 @@ const cmcIntake=cmcRelease(verifiedSourceIds,nodes.map(node=>node.id));
 nodes.push(...cmcIntake.nodes);edges.push(...cmcIntake.edges);
 const cmcFundingIntake=cmcFundingRelease(verifiedSourceIds,nodes.map(node=>node.id));
 nodes.push(...cmcFundingIntake.nodes);edges.push(...cmcFundingIntake.edges);
+const investigationIntake = investigationRelease(verifiedSourceIds, nodes.map(node => node.id));
+nodes.push(...investigationIntake.nodes);
+edges.push(...investigationIntake.edges);
 applyCmcUpdates(nodes,edges,verifiedSourceIds);
 meta.cmcState=cmcIntake.complete?'complete':'verified subset';
 if(verifiedSourceIds.has('flow-jobs-finance')){

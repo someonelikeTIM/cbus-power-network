@@ -81,7 +81,9 @@ for(const node of nodes){
   assert.ok(summary.sourceIds.length && summary.sourceIds.every(id=>publishedSources.has(id)),'Uncited introduction for '+node.id);
 }
 assert.match(summaries.get('pizzuti-solutions').text,/Michael B\. Coleman/);
-assert.deepEqual(summaries.get('pizzuti-solutions').sourceIds,['pizzuti-solutions']);
+assert.deepEqual(summaries.get('pizzuti-solutions').sourceIds,['pizzuti-solutions','inv-ord-2111-2025']);
+assert.match(summaries.get('axon').text, /Flock/);
+assert.match(summaries.get('aecom').text, /West Broad/);
 assert.match(summaries.get('george-mccue').text,/Pizzuti Solutions/);
 const ticket=byId.get('don-kissick');
 const candidateWithNoTotal={...ticket,electionResult:{...ticket.electionResult,votes:null,standing:'not-reported',selectionCandidateIds:[]}};

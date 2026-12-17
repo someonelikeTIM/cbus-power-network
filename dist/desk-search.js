@@ -67,7 +67,7 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
   const links=graph.edges.map(edge=>{
     const label=readerField(edge,'label'),ends=byId.get(edge.source).name+' · '+byId.get(edge.target).name;
     return {kind:'edge',id:edge.id,label,description:ends,
-      rank:discoveryRank(words,label,[ends,edge.id,edge.label,readerField(edge,'evidence')])};
+      rank:discoveryRank(words,label,[ends,edge.id,edge.label,readerField(edge,'evidence'),edge.locator])};
   });
   const bestThree=list=>list.filter(hit=>Number.isFinite(hit.rank)).sort((a,b)=>a.rank-b.rank).slice(0,3);
   const visibleEdges=new Set(graph.edges.map(edge=>edge.id));
@@ -80,7 +80,7 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
   }
   const reports=investigations.filter(report=>report.records.some(id=>visibleEdges.has(id))).map(report=>({
     kind:'investigation',id:report.id,label:report.title,description:'CBUS Power '+(report.category||'investigation')+' · opens in a new tab',
-    rank:discoveryRank(words,report.title,report.terms)
+    rank:discoveryRank(words,report.title,report.terms,report.searchAliases)
   }));
   // A name mentioned only in a description should not bury a matching
   // investigation or project. Keep every result available further down.
@@ -88,13 +88,13 @@ export function searchDesk(graph, sources, byId, query, tags, projects=[]) {
   const mentions=entities.filter(hit=>hit.rank>2);
   // Let the guided project appear alongside the leading investigation when a topic has several stories.
   const rankedReports=bestThree(reports);
-  const lead=[names,rankedReports.slice(0,1),bestThree(findings),rankedReports.slice(1)].filter(group=>group.length);
+  const lead=[names.slice(0,2),rankedReports.slice(0,1),bestThree(findings),rankedReports.slice(1)].filter(group=>group.length);
   const groups=[topics,mentions,bestThree(links),bestThree(documents)].filter(group=>group.length);
   const primary=lead.filter(group=>group[0].rank<=2);
   groups.push(...lead.filter(group=>group[0].rank>2));
   primary.sort((a,b)=>a[0].rank-b[0].rank);
   groups.sort((a,b)=>a[0].rank-b[0].rank);
-  const records=[...primary,...groups].flat();
+  const records=[...primary,names.slice(2),...groups].flat();
   if(names.length||reports.some(hit=>hit.rank<=3)||findings.length)return [...records,...tools];
   return [...tools,...records];
 }

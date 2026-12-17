@@ -45,8 +45,10 @@ export function entityTags(node){
 }
 export function connectionTags(edge){
   const tags=['connection-'+edge.type],label=edge.label||'';
-  if(edge.type==='money'&&campaignRecipient(nodeById.get(edge.target))&&/contribut|receipt|donation/i.test(label)&&!/charity/i.test(label))tags.push('topic-donations');
-  if(/independent.spending|opposition.media|supporting.messaging/i.test(label))tags.push('topic-spending');
+  const campaignDonation = edge.timeline?.moneyKind === 'contribution' ||
+    (campaignRecipient(nodeById.get(edge.target)) && /contribut|receipt|donation/i.test(label));
+  if(edge.type==='money' && campaignDonation && !/charity/i.test(label))tags.push('topic-donations');
+  if(/independent.spending|opposition.media|supporting.messaging/i.test(label) || /reported campaign (spending|expenditure)/i.test(edge.unit))tags.push('topic-spending');
   if(/bidding.{0,24}\bwaived\b|\bwaived\b.{0,24}bidding/i.test(label)&&!/\b(?:not|never)\s+waived\b/i.test(label))tags.push('topic-bidding');
   if(/\bgrants?\b/i.test(label))tags.push('topic-grants');
   if(/tax.credit|tax abatement|property abatement/i.test(label))tags.push('topic-incentives');

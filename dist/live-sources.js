@@ -1,6 +1,8 @@
 // Original sources checked when a dated archive is unavailable. Archives stay preferred.
 import {cmcFundingEvidence} from './cmc-funding.js';
+import {investigationEvidence} from './investigation-records.js';
 export const sourceLiveEvidence = {
+  ...investigationEvidence,
   "er26-ohio-certified-20261206": {
   "originalUrl": "https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf",
   "finalUrl": "https://www.ohiosos.gov/assets/2026-11-03-certified-election-results.pdf",

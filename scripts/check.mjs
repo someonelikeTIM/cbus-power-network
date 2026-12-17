@@ -16,6 +16,7 @@ import {redflexRelease} from '../dist/redflex-enrichment.js';
 import {policyRelease} from '../dist/policy-records.js';
 import {cmcRelease} from '../dist/cmc-enrichment.js';
 import {cmcFundingRelease} from '../dist/cmc-funding.js';
+import {investigationRelease} from '../dist/investigation-records.js';
 import {electionResults} from '../dist/election-results-2026.js';
 import { buildTimelineEvents, filterTimelineEvents, validateEventDate, validISO, sortTimelineEvents } from '../dist/timeline.js';
 import { filterGraph, shortestPath, matches } from '../dist/core.js';
@@ -31,9 +32,19 @@ const full = filterGraph(options); assert.ok(full.nodes.length>=104); assert.ok(
 const infrastructurePublished=infrastructureRelease(sourceIds,nodeIds);
 const politicalPublished=politicalRelease(sourceIds,nodes.filter(n=>!politicalNodes.some(p=>p.id===n.id)).map(n=>n.id));
 const flowsPublished=flowRelease(sourceIds,nodeIds);
-if(meta.enrichmentState==='complete'){assert.equal(full.edges.length,170+infrastructurePublished.edges.length+politicalPublished.edges.length+flowsPublished.edges.length+trailRelease(sourceIds,nodeIds).edges.length+mediaRelease(sourceIds,nodeIds).edges.length+civicRelease(sourceIds,nodeIds).edges.length+donationRelease(sourceIds,nodeIds).edges.length+campaignRelease(sourceIds,nodeIds).edges.length+epsteinRelease(sourceIds,nodeIds).edges.length+redflexRelease(sourceIds,nodeIds).edges.length+policyRelease(sourceIds,nodeIds).edges.length+cmcRelease(sourceIds,nodeIds).edges.length+cmcFundingRelease(sourceIds,nodeIds).edges.length+electionResults.races.filter(race=>sourceIds.has(race.sourceId)&&sourceIds.has('er26-results-notice')).length);}
+if(meta.enrichmentState==='complete'){assert.equal(full.edges.length,170+infrastructurePublished.edges.length+politicalPublished.edges.length+flowsPublished.edges.length+trailRelease(sourceIds,nodeIds).edges.length+mediaRelease(sourceIds,nodeIds).edges.length+civicRelease(sourceIds,nodeIds).edges.length+donationRelease(sourceIds,nodeIds).edges.length+campaignRelease(sourceIds,nodeIds).edges.length+epsteinRelease(sourceIds,nodeIds).edges.length+redflexRelease(sourceIds,nodeIds).edges.length+policyRelease(sourceIds,nodeIds).edges.length+cmcRelease(sourceIds,nodeIds).edges.length+cmcFundingRelease(sourceIds,nodeIds).edges.length+investigationRelease(sourceIds,nodeIds).edges.length+electionResults.races.filter(race=>sourceIds.has(race.sourceId)&&sourceIds.has('er26-results-notice')).length);}
 const current = filterGraph({ ...options, history: false }); assert.ok(current.edges.every(e => !e.historical)); assert.ok(!current.nodes.some(n => ['abigail', 'foundation', 'lbrands'].includes(n.id)));assert.ok(current.nodes.some(n=>n.id==='les'));
-const search = filterGraph({ ...options, query: 'Ginther' }); assert.deepEqual(search.matches, ['ginther','ginther-campaign','ginther-fund']); assert.ok(search.nodes.some(n => n.id === 'city')); assert.ok(!search.nodes.some(n => n.id === 'les'));
+const search = filterGraph({ ...options, query: 'Ginther' });
+assert.deepEqual(search.matches, [
+  'ginther', 'ginther-campaign', 'ginther-fund', 'brian-kooperman',
+  'matthew-roberts', 'ryan-crossley', 'todd-yaross', 'ginther-june-event'
+]);
+assert.ok(search.nodes.some(n => n.id === 'city'));
+assert.ok(!search.nodes.some(n => n.id === 'les'));
+const axon = filterGraph({ ...options, query: 'Axon' });
+assert.ok(axon.matches.includes('axon') && axon.matches.includes('fusus'));
+assert.ok(axon.edges.some(edge => edge.source === 'axon' && edge.target === 'flock'));
+assert.ok(axon.edges.some(edge => edge.source === 'axon' && edge.target === 'fusus'));
 assert.equal(filterGraph({ ...options, query: 'not-an-entity-xyz' }).nodes.length, 0);
 assert.ok(matches(nodes.find(n => n.id === 'monica'), 'Tellez'));
 const route = shortestPath(full, 'ginther', 'nationwide'); assert.ok(route); assert.equal(route.nodes[0], 'ginther'); assert.equal(route.nodes.at(-1), 'nationwide'); assert.equal(route.edges.length, 3);

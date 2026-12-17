@@ -15,7 +15,8 @@ export const investigations = [
     href: './investigations/columbus-after-flock.html',
     publishedOn: '2026-12-16',
     summary: 'Council approved a five-year Axon package while privacy rules were still being drafted. We traced the vote, $26 million in city payments and campaign contributions from Flock’s lobbyist.',
-    records: ['e171', 'e179', 'e180', 'e184'],
+    records: ['e171', 'e179', 'e180', 'e184', 'axon-five-year', 'axon-fusus-acquisition', 'police-fusus', 'axon-flock-investment-2020-03'],
+    searchAliases: ['Axon', 'Fusus', 'Axon Enterprise', 'Axon Fusus', '3360-2026'],
     terms: 'Axon Fusus public safety private cameras data sharing 3360-2026 Flock nonrenewal contracts campaign money Louis Capobianco Emmanuel Remy Tiara Ross Shannon Hardin Ginther lobbyist surveillance plate readers Insight Public Sector police records privacy impact report'
   },
   {

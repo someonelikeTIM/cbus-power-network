@@ -7,9 +7,10 @@ import {pathCamera} from '../dist/exploration-paths.js';
 import {encodeState,decodeState} from '../dist/routing.js';
 import {explorerSearch} from '../dist/explorer-search.js';
 import {donationEdges} from '../dist/donation-enrichment.js';
+import {investigationConnections} from '../dist/investigation-facts.js';
 const defaults={view:'network',caseId:'all',connectionMode:'all',history:true,categories:new Set(Object.keys(categories)),relationships:new Set(Object.keys(relationships)),tag:''},full=filterGraph(defaults),before=JSON.stringify(full);
 assert.deepEqual(explorerSearch(full,'  '),[]);
-for(const query of ['Lobbyist','  # LOBBYIST  ']){const result=explorerSearch(full,query)[0];assert.equal(result.kind,'tag');assert.equal(result.id,'topic-lobbyist');assert.equal(result.entityCount,14);}
+for(const query of ['Lobbyist','  # LOBBYIST  ']){const result=explorerSearch(full,query)[0];assert.equal(result.kind,'tag');assert.equal(result.id,'topic-lobbyist');assert.equal(result.entityCount,19);}
 assert.ok(explorerSearch(full,'lobby').some(result=>result.id==='topic-lobbyist'),'Partial tag names are searchable');
 for(const query of ['campaign donations','donations campaign','campaign donation']){const result=explorerSearch(full,query)[0];assert.equal(result.id,'topic-donations');assert.equal(result.connectionCount,tagMatches(full,'topic-donations').edges.size);}
 assert.equal(explorerSearch(full,'waived competitive bidding')[0].id,'topic-bidding');
@@ -34,7 +35,10 @@ const restored=decodeState(encodeState('https://example.test/',state,'local'),de
 const tagOnly=decodeState('https://example.test/?tag=topic-lobbyist',defaults);assert.equal(tagOnly.caseId,'all');assert.equal(tagOnly.connectionMode,'all');assert.equal(tagOnly.startingIds.size,0);assert.deepEqual([...tagOnly.tags],['topic-lobbyist']);
 assert.equal(decodeState('https://example.test/?tag=unknown',defaults).tags.size,0);
 assert.deepEqual(normalizeTags(['topic-lobbyist','unknown','topic-lobbyist','__proto__']),['topic-lobbyist']);
-const pair=['topic-lobbyist','topic-donations'],legacyFixture={...full,edges:full.edges.filter(edge=>!donationEdges.some(added=>added.id===edge.id))},combined=taggedGraph(legacyFixture,pair),selection=tagSelection(legacyFixture,pair);
+const pair=['topic-lobbyist','topic-donations'];
+const addedIds = new Set([...donationEdges, ...investigationConnections].map(edge => edge.id));
+const legacyFixture = {...full, edges: full.edges.filter(edge => !addedIds.has(edge.id))};
+const combined=taggedGraph(legacyFixture,pair),selection=tagSelection(legacyFixture,pair);
 assert.deepEqual(combined.nodes.map(node=>node.id),['raphael','ohio-democrats','ginther-campaign']);assert.deepEqual(combined.edges.map(edge=>edge.id),['e72','e73']);assert.deepEqual([...selection.matches.nodes],['raphael']);assert.deepEqual([...selection.matches.edges],['e73']);assert.deepEqual([...selection.connectors],['e72']);
 assert.deepEqual(taggedGraph(legacyFixture,[...pair].reverse()).edges,combined.edges,'Tag order cannot alter matched paths');
 assert.deepEqual(taggedGraph(full,['entity-person','topic-lobbyist']).matches,[...tagMatches(full,'topic-lobbyist').nodes],'Two entity tags apply to the same entity');

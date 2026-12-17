@@ -12,8 +12,9 @@ import {policySources} from './policy-records.js';
 import {cmcSources,cmcLeads} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingLeads} from './cmc-funding.js';
 import {issueDefinitions} from './record-issues.js';
+import {investigationSources} from './investigation-records.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-14-certified-results',status:'published',preparedOn:'2026-12-14',publishedAt:'2026-12-14T23:22:52.641273+00:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:['er26-ohio-certified-20261206'] };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-17-investigations',status:'published',preparedOn:'2026-12-17',publishedAt:'2026-12-17T18:11:20Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:investigationSources.map(source => source.id) };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

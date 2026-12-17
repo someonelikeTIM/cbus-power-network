@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-17 — Columbus investigation records
+
+Added 229 entities, 697 connections and 219 sources. The new records trace Axon’s investments in Flock, its acquisition of Fusus, city contracts, cleared payments and Council votes. They also cover COTA appointments, construction and utility awards, local campaign finance, three data center ballot campaigns, Hartman Farm and city development incentives.
+
+The map links the records to the related investigations. Each payment identifies its accounting stage. Roll calls distinguish separate votes from consent agendas. Earlier editions retain their original records and download paths.
+
+Edition `2026-12-17-investigations`, data revision 32, contains 780 entities, 1,536 connections, 449 sources and 573 event records.
+
 ## 2026-12-14 — Amended certified election results
 
 Updated the eight covered statewide and full congressional-district races from the signed December 6 amended Ohio canvass. Official results include Acton–Pepper 2,460,474, Brown 2,354,302, Beatty 240,996 and Leonard 153,303. Shared-ticket totals count once; absent candidate rows remain unknown. The canvass explicitly retains further reconciliation of Lucas County records, and certification does not establish assumption of office or completed audits.
