@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-21 — Targeted Levy financial report
+
+Added original Greg Levy for Senate F3T filing 2060734, received December 10 and covering November 24–December 5. The cover reports $0 receipts, $2,546.03 disbursements and $12,379.59 ending cash, reconciling from $14,925.62 beginning cash. Two itemized expenses total $2,489.67; the $56.36 difference stays an unnamed summary remainder. A termination report is a filing classification; approval of termination or closure is not established.
+
+This targeted addition retains all 173 prior reports and payloads, 101 earlier financial source records, older check dates, 104 supplementary disclosures, three unparsed F3X records and eight financial coverage gaps. Levy’s preceding post-general period and other pending reports/amendments remain unindexed; missing periods do not become zero. The campaign guide now correctly describes the existing December 6 amended certified election snapshot; no election totals or check dates changed.
+
+Edition `2026-12-21-levy-report`, data revision 33, includes 174 financial reports and 1,913,814 transaction/memo/balance rows across 29 committees. The graph retains 780 entities, 1,536 connections, 449 sources and 573 event records. Earlier editions and investigations remain available. No new graph-source checks are claimed; the new financial source has its own December 21 check in the finance catalog.
+
 ## 2026-12-17 — Columbus investigation records
 
 Added 229 entities, 697 connections and 219 sources. The new records trace Axon’s investments in Flock, its acquisition of Fusus, city contracts, cleared payments and Council votes. They also cover COTA appointments, construction and utility awards, local campaign finance, three data center ballot campaigns, Hartman Farm and city development incentives.

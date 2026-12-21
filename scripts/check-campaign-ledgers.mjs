@@ -98,3 +98,13 @@ assert.ok(identicalRows>0,'Real repeated transactions were dropped');assert.ok(m
 assert.ok(financeCSV(['name','amount'],[['=formula',-125]]).includes("'=formula"));assert.ok(financeCSV(['name'],[['a"b']]).includes('a""b'));
 const result={committees:catalog.units.length,reports:catalog.reports.length,rows,memos,identicalRowsRetained:identicalRows,sourceFiles:catalog.sources.length,blankSummaryFieldsRetained:blankFields,unattributedReceiptCents:unattributed,coverage:catalog.candidateCoverage.filter(r=>r.status!=='Filings indexed')};
 await mkdir('artifacts/campaign-ledger',{recursive:true});await writeFile('artifacts/campaign-ledger/checks.json',JSON.stringify(result,null,2)+'\n');console.log('PASS campaign ledgers: '+JSON.stringify({...result,coverageGaps:result.coverage.length,coverage:undefined}));
+
+// The original F3T is scoped to its filing period; cover and itemized cash differ.
+const levyTermination=reports.get('fec-2060734');assert.ok(levyTermination);
+assert.deepEqual(levyTermination.period,{start:'2026-11-24',end:'2026-12-05'});assert.equal(levyTermination.filedAt,'2026-12-10');
+assert.equal(levyTermination.metrics.receipts,0);assert.equal(levyTermination.metrics.beginningCash,1492562);assert.equal(levyTermination.metrics.disbursements,254603);assert.equal(levyTermination.metrics.endingCash,1237959);
+assert.equal(levyTermination.rowCount,2);assert.equal(levyTermination.reconciliation.disbursements.itemizedCents,248967);assert.equal(levyTermination.reconciliation.disbursements.differenceCents,5636);
+const levySource=sources.get(levyTermination.sourceId);assert.equal(levySource.sha256,'96c5078249a13084ce376f42da9fdeb5318497db2c4f1eec3fe7f4a55d492b9a');assert.ok(levySource.checkedAt.startsWith('2026-12-21'));
+const levyRows=JSON.parse(gunzipSync(await readFile(root+levyTermination.path))).rows;
+assert.deepEqual(levyRows.map(row=>[row[1],row[2],row[3],row[4]]),[['2026-12-02','spending','Integrated Solutions: Political',57500],['2026-12-04','spending','Henry Gottschlich',191467]]);
+assert.ok(catalog.freshnessNote.includes('does not establish FEC approval'));assert.ok(catalog.freshnessNote.includes('$56.36 summary remainder'));

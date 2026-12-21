@@ -14,7 +14,7 @@ import {cmcFundingSources,cmcFundingLeads} from './cmc-funding.js';
 import {issueDefinitions} from './record-issues.js';
 import {investigationSources} from './investigation-records.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-17-investigations',status:'published',preparedOn:'2026-12-17',publishedAt:'2026-12-17T18:11:20Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:investigationSources.map(source => source.id) };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-21-levy-report',status:'published',preparedOn:'2026-12-21',publishedAt:'2026-12-21T14:13:38.487769+00:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

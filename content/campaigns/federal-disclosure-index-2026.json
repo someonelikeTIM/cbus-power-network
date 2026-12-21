@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-01",
-  "basis": "Original FEC inventory, October 19/26 financial additions and November 2 county transcription retained. November 9 official OpenFEC filing metadata checked for all twelve covered federal committees; no new financial F3 report appeared in those retrieved listings. Twenty-three new original F6 notices, including one amendment, were checked for committee identity and form and remain supplementary only. Original indexes for the two unresolved federal committees returned HTTP 403; Ohio bulk access met a security challenge. County report retrieval remains incomplete. Prior financial input dates are retained; this is not a synchronized full financial refresh. November 16 coverage review identified and checked three earlier C00895276 F3X originals that the current F3-only financial parser does not ingest. They are listed separately as unparsed financial filings, excluded from totals and supplementary-notice counts; historical committee designation and full ingestion remain pending. December 1 targeted county addition: Crawley pre-general original filed October 22, seven page images transcribed and cash categories reconciled. Earlier financial inventories/source-check dates and the three unparsed F3X reports remain unchanged; no complete post-general/election-cycle totals are asserted.",
+  "asOf": "2026-12-21",
+  "basis": "Original FEC inventory, October 19/26 financial additions and November 2 county transcription retained. November 9 official OpenFEC filing metadata checked for all twelve covered federal committees; no new financial F3 report appeared in those retrieved listings. Twenty-three new original F6 notices, including one amendment, were checked for committee identity and form and remain supplementary only. Original indexes for the two unresolved federal committees returned HTTP 403; Ohio bulk access met a security challenge. County report retrieval remains incomplete. Prior financial input dates are retained; this is not a synchronized full financial refresh. November 16 coverage review identified and checked three earlier C00895276 F3X originals that the current F3-only financial parser does not ingest. They are listed separately as unparsed financial filings, excluded from totals and supplementary-notice counts; historical committee designation and full ingestion remain pending. December 1 targeted county addition: Crawley pre-general original filed October 22, seven page images transcribed and cash categories reconciled. Earlier financial inventories/source-check dates and the three unparsed F3X reports remain unchanged; no complete post-general/election-cycle totals are asserted. December 21 targeted addition: original Greg Levy for Senate F3T 2060734, filed December 10 for November 24-December 5, checked against official filing metadata, original cover and two itemized expenditure rows. Earlier report inventories, original source-check dates, supplementary notices and unparsed F3X records are retained. Other discovered post-general reports/amendments remain unindexed in this targeted edition.",
   "financialFilingIds": [
     2020004,
     1994422,
@@ -68,7 +68,8 @@
     2036208,
     2038041,
     2039016,
-    2039763
+    2039763,
+    2060734
   ],
   "financialFilings": [
     {
@@ -950,6 +951,19 @@
       "amendmentChain": [
         2039763
       ]
+    },
+    {
+      "committeeId": "C00918839",
+      "file": 2060734,
+      "start": "2026-11-24",
+      "end": "2026-12-05",
+      "filedAt": "2026-12-10",
+      "form": "F3T",
+      "title": "TERMINATION REPORT",
+      "url": "https://docquery.fec.gov/csv/734/2060734.csv",
+      "amendmentChain": [
+        2060734
+      ]
     }
   ],
   "supplementary": [
@@ -1828,7 +1842,7 @@
       "bytes": 244,
       "checkedAt": "2026-10-26T13:08:32.595022+00:00",
       "form": "F3LN",
-      "title": "Lobbyist bundling disclosure \u00b7 pre-general"
+      "title": "Lobbyist bundling disclosure · pre-general"
     },
     {
       "committeeId": "C00916288",
@@ -2171,7 +2185,7 @@
     }
   ],
   "note": "Lobbyist-bundling disclosures and 48-hour contribution notices can describe amounts already included in the financial reports. These links are retained for context and are not additional receipts in the totals.",
-  "freshnessNote": "Crawley's pre-general county report checked December 1. Stinziano retains its November 2 check; other county/state inputs retain October 15 baselines. Federal financial inputs retain the targeted October 26 inventory (Ronan earlier), with supplementary notices checked November 9. Post-general/full-cycle coverage remains incomplete; three F3X reports are unparsed and excluded.",
+  "freshnessNote": "Levy F3T 2060734 checked December 21, covering November 24-December 5 only. The termination-report classification does not establish FEC approval of termination or closure; the cover reports $12,379.59 ending cash. It reports $2,546.03 disbursements, including $2,489.67 in two itemized rows and a $56.36 summary remainder without named attribution. Levy's October 15-November 23 report and other pending post-general reports/amendments remain unindexed; missing periods are not zero. Crawley's pre-general county report checked December 1. Stinziano retains its November 2 check; other county/state inputs retain October 15 baselines. Federal financial inputs retain the targeted October 26 inventory (Ronan earlier), with supplementary notices checked November 9. Post-general/full-cycle coverage remains incomplete; three F3X reports are unparsed and excluded.",
   "unindexedFinancialFilings": [
     {
       "committeeId": "C00895276",
