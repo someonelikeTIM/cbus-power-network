@@ -10,8 +10,8 @@ export const investigations = [
     summary: 'We traced 47 containers to two U.S. ports. In Ohio, village records show how a showroom permit came into question and why the mayor’s abstention still matters.',
     records: lordstownConnections.map(record => record.id),
     searchAliases: ['Lordstown', 'SkyVault', 'SoftBank', 'Foxconn', 'Crescent Dune', 'Jackie Woodward', 'Jaclyn Woodward', 'Hallock Young',
-      'Chris Kogelnik', 'Phil McAuley', 'Great Way Trading', 'Four Season Logistics', 'Shenzhen Hanki', 'SZQI', 'FSGT', 'GTQU', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
-    terms: 'Ohio Trumbull County modular data center pilot shipments 42 MW permit showroom recusal abstention conflict of interest 1260H Chinese military companies China CIMC CSCEC CIMU GTQU FOHU ZIM Coral ONE Friendship Qiangshi Maher Terminal Long Beach Verdantas truck logistics plan arrival notice authorization document'
+      'Chris Kogelnik', 'Phil McAuley', 'Great Way Trading', 'Four Season Logistics', 'Shenzhen Hanki', 'SZQI', 'FSGT', 'Y309', 'ITS Long Beach', 'International Transportation Service', 'GTQU', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
+    terms: 'Ohio Trumbull County modular data center pilot shipments 42 MW permit showroom recusal abstention conflict of interest 1260H Chinese military companies China CIMC CSCEC CIMU GTQU FOHU ZIM Coral ONE Friendship Qiangshi Maher Terminal Long Beach Verdantas truck logistics plan arrival notice authorization document unloading Pier G terminal'
   },
   {
     id: 'flock-emergency',

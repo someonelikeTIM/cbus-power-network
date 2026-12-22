@@ -16,7 +16,7 @@ import {investigationSources} from './investigation-records.js';
 import {lordstownDocuments} from './lordstown-sources.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-22-lordstown-freight',status:'published',preparedOn:'2026-12-22',publishedAt:'2026-12-22T20:50:02Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:lordstownDocuments.map(source=>source.id) };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-22-long-beach',status:'published',preparedOn:'2026-12-22',publishedAt:'2026-12-22T21:04:37Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:lordstownDocuments.map(source=>source.id) };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

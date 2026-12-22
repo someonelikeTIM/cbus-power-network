@@ -1,11 +1,11 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-22-lordstown-freight",
+    "releaseId": "2026-12-22-long-beach",
     "status": "published",
     "preparedOn": "2026-12-22",
-    "publishedAt": "2026-12-22T20:50:02Z",
-    "dataRevision": 35,
+    "publishedAt": "2026-12-22T21:04:37Z",
+    "dataRevision": 36,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
@@ -57,9 +57,10 @@
       "ls-law-102-03",
       "ls-mayor-advice",
       "ls-correspondence",
-      "ls-notify"
+      "ls-notify",
+      "ls-its"
     ]
   },
-  "inputFingerprint": "6927053b370e52af061e58ef898a333db0af5c640dcc36f343492d7f50e7e008",
-  "manifest": "downloads/2026-12-22-lordstown-freight/manifest.json"
+  "inputFingerprint": "f2f31dfe93babbf68f8e28003513fd043fc11a37516d55d86d45af6c7e150e22",
+  "manifest": "downloads/2026-12-22-long-beach/manifest.json"
 }

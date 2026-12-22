@@ -352,10 +352,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8747700&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "10 container rows list Long Beach vessel arrival on December 16. Detail for CIMU3359407 gives November 21 departure from Yantian.",
-    "checkedAt": "2026-12-22T19:02:00Z",
+    "note": "The vessel arrived December 16. All ten rows subsequently showed unloading on December 22. The history for CIMU3359407 marked unloading as actual and gate-out as estimated.",
+    "checkedAt": "2026-12-22T21:01:47Z",
     "sha256": null,
-    "method": "Read the complete result table and a container history in the public tracker. Counted the latest recorded event separately from scheduled handling."
+    "method": "Matched the ten container numbers from the earlier check. Read the latest event, then checked the history and release fields on CIMU3359407. Both facility fields showed Y309."
   },
   {
     "id": "ls-one12",
@@ -364,10 +364,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8656600&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "12 container rows list Long Beach vessel arrival on December 16. Detail for CIMU3359264 gives November 21 departure from Yantian.",
-    "checkedAt": "2026-12-22T19:02:50Z",
+    "note": "The vessel arrived December 16. All twelve rows subsequently showed unloading on December 22. The history for CIMU3359710 marked unloading as actual and gate-out as estimated.",
+    "checkedAt": "2026-12-22T21:02:02Z",
     "sha256": null,
-    "method": "Read the complete result table and a container history in the public tracker. Counted the latest recorded event separately from scheduled handling."
+    "method": "Compared both pages with the original twelve numbers. Read the departure for CIMU3359264 and the later timeline and release fields for CIMU3359710. Both facility fields showed Y309."
   },
   {
     "id": "ls-report",
@@ -550,5 +550,16 @@ export const lordstownDocuments = [
     "checkedAt": "2026-12-22T20:48:22Z",
     "sha256": null,
     "method": "Read the public carrier field guide. Compared fields 3 and 5 with the separate consignee and notify fields on the trade records."
+  },
+  {
+    "id": "ls-its",
+    "title": "Long Beach terminal and FIRMS code Y309",
+    "publisher": "International Transportation Service, LLC",
+    "url": "https://www.itslb.com/contact-2/",
+    "date": null,
+    "kind": "Terminal directory",
+    "note": "The terminal operator lists a Pier G address in Long Beach and FIRMS code Y309. The directory identifies the facility. It contains no individual delivery records.",
+    "checkedAt": "2026-12-22T21:03:08Z",
+    "sha256": "3d8ec1048b538116557503d1bbe288b0a37a050645637ac7bf2f659fc766efaf"
   }
 ];

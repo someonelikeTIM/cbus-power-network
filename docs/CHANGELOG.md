@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Long Beach unloading update
+
+On a second check, Ocean Network Express reported unloading for all 22 battery containers on the two Long Beach bills. Those same containers arrived by ship on December 16. The [carrier comparison](https://cbuspower.org/investigations/lordstown.html#cargo) distinguishes actual handling from estimates. Onward transport remains unverified.
+
+Edition `2026-12-22-long-beach`, data revision 36, adds the ITS terminal operator, two connections, a terminal source and one event. Totals are 825 entities, 1,609 relationships, 499 sources, 617 events and 19 open questions. The worksheet includes unloading date and count when verified. The [prior worksheet](https://cbuspower.org/downloads/2026-12-22-lordstown-freight/lordstown-shipments.csv) preserves the earlier check.
+
 ## 2026-12-22 — Lordstown freight follow-up, map controls and story contributions
 
 The [Lordstown follow-up](https://cbuspower.org/investigations/lordstown.html#inland) adds the trucking plan described in September, the arrival contacts and the house bill carrier codes. A separate section compares the mayor’s questions about the funding agreement with her earlier abstention. The underlying interest and the final destination of the December shipments remain open.
