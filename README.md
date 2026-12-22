@@ -22,9 +22,11 @@ The four research projects on the homepage open a finished map and its evidence 
 
 The **Investigations** section at the top of the homepage lists published stories, newest first. On phones, open **Investigations & guided maps** to see the headlines. The [Flock investigation](https://cbuspower.org/investigations/flock-emergency.html) follows the camera lease from the speaking deadline through the vote and the city’s order.
 
+Choose **Contribute to this story** below any investigation to share information, a public document, a lead, a correction or a question about that article. The link opens a public GitHub issue form and requires a GitHub account. Leave out private information and confidential material.
+
 The [Hartman Farm land-use story](https://cbuspower.org/investigations/hartman-farm.html) compares Magellan’s paid 2025 parcel bill with housing, mixed use and the same campus without its exemption. The [Columbus abatement record](https://cbuspower.org/?map=explore&anchor=magellan-enterprises&record=relationship:hartman-farm-abatement) links the story to Council’s 2021 agreement.
 
-The [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html) traces the documented movements of 47 containers, the village permit dispute and the mayor’s abstention. [Explore the freight records](https://cbuspower.org/?map=explore&anchor=skyvault-freight&record=relationship:ls-freight) or [download the eight-bill worksheet](https://cbuspower.org/downloads/2026-12-22-lordstown/lordstown-shipments.csv). The current edition, **2026-12-22-lordstown**, contains **819 entities, 1,597 relationships, 491 sources, 611 event records and 19 open leads**.
+The [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html) traces the documented movements of 47 containers, the village permit dispute and the mayor’s abstention. [Read the trucking plan described to council](https://cbuspower.org/investigations/lordstown.html#inland), [explore the freight records](https://cbuspower.org/?map=explore&anchor=skyvault-freight&record=relationship:ls-freight) or [download the eight-bill worksheet](https://cbuspower.org/downloads/2026-12-22-lordstown-freight/lordstown-shipments.csv). The current edition, **2026-12-22-lordstown-freight**, contains **824 entities, 1,607 relationships, 498 sources, 616 event records and 19 open leads**.
 
 Search **Columbus Metro Club** or **CMC**, or choose **Columbus Metro Club** under Topics, to explore the club’s disclosed board, sponsors, Legacy funds and four sampled forums. The December 4 original pages supply the roster and sponsor tiers. Advertised package rates are separate from verified payments; the December 9 energy forum remains scheduled programming. City ledger entries identify twelve reported payments totaling $21,730 in 2024–2025. A separate $23,000 CMC Next grant is an authorization with disbursement unverified. Open leads identify the remaining agreements, remittances and governance documents.
 
@@ -46,7 +48,11 @@ The **Record** panel starts collapsed on the left, with the overview map in the 
 
 **Filters**, **Find path**, **Research** and **Map tools** open in a separate tools panel. You can inspect the current record while using a tool. Close the tool with its × button or Escape.
 
-**Map tools** includes color mode, connection distance, labels, dollar amounts, layout and selection actions. Distance can show one through six steps or all connected entities in the current filters. Party colors use recorded affiliations. Links with different known parties appear gray. Each dollar label retains its own payment, commitment, ceiling or range qualification.
+Use the **Links** slider on the canvas to change the number of visible connections. The count includes distinct records between the same two names. Use the arrow keys for one link at a time or End for **ALL**. Switch the control to **Steps** to change the distance from your starting points. The step settings run from one through 16 and then **ALL**.
+
+**Find path** searches the full set of records in your current filters, even when the canvas shows only a few links. **Maximum separations** starts at **ALL**, so a route eight or more steps long can appear. Drag the slider to limit the length and see the results change. The search returns up to three shortest routes without revisiting a name. **Show this path** reveals the complete route.
+
+**Map tools** includes color mode, connection distance, labels, dollar amounts, layout and selection actions. Party colors use recorded affiliations. Links with different known parties appear gray. Each dollar label retains its own payment, commitment, ceiling or range qualification.
 
 On a phone, the map fills the screen. Tap a point to read its record, or use the floating search button to find a person, connection or project. Drag the bottom panel by its title to choose a reading height. Tapping the title opens or collapses it. With the title focused, the arrow keys resize the panel and Home and End select its smallest and largest sizes.
 

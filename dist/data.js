@@ -22,7 +22,7 @@ import {cmcSources,cmcRelease,cmcCase,applyCmcUpdates} from './cmc-enrichment.js
 import {cmcFundingSources,cmcFundingRelease} from './cmc-funding.js';
 import {investigationSources, investigationRelease} from './investigation-records.js';
 export const meta = {
-  title: 'CBUS Power', reviewed: '2026-12-22', version: 34,
+  title: 'CBUS Power', reviewed: '2026-12-22', version: 35,
   scope: 'Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.',
   limitations: 'Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.'
 };

@@ -1,0 +1,236 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-22-lordstown-freight",
+    "status": "published",
+    "preparedOn": "2026-12-22",
+    "publishedAt": "2026-12-22T20:50:02Z",
+    "dataRevision": 35,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-plan",
+      "ls-pilot",
+      "ls-april",
+      "ls-aug",
+      "ls-oct5",
+      "ls-oct19",
+      "ls-review",
+      "ls-follow",
+      "ls-ord1",
+      "ls-ord29",
+      "ls-ord40",
+      "ls-agreement",
+      "ls-oldfees",
+      "ls-newfees",
+      "ls-officials",
+      "ls-estate",
+      "ls-halt",
+      "ls-launch",
+      "ls-sites",
+      "ls-law-733-24",
+      "ls-law-731-14",
+      "ls-law-735-272",
+      "ls-law-102-02",
+      "ls-zoning",
+      "ls-epa",
+      "ls-meeting",
+      "ls-hearing",
+      "ls-court",
+      "ls-trade",
+      "ls-batteries",
+      "ls-zim",
+      "ls-one10",
+      "ls-one12",
+      "ls-report",
+      "ls-gtqu",
+      "ls-cimu",
+      "ls-fohu",
+      "ls-code",
+      "ls-green",
+      "ls-parent",
+      "ls-cimc",
+      "ls-list",
+      "ls-fsgt",
+      "ls-szqi",
+      "ls-ethics",
+      "ls-law-102-03",
+      "ls-mayor-advice",
+      "ls-correspondence",
+      "ls-notify"
+    ]
+  },
+  "inputFingerprint": "6927053b370e52af061e58ef898a333db0af5c640dcc36f343492d7f50e7e008",
+  "counts": {
+    "entities": 824,
+    "relationships": 1607,
+    "sources": 498,
+    "events": 616,
+    "leads": 19
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "ls-plan",
+    "ls-pilot",
+    "ls-april",
+    "ls-aug",
+    "ls-oct5",
+    "ls-oct19",
+    "ls-review",
+    "ls-follow",
+    "ls-ord1",
+    "ls-ord29",
+    "ls-ord40",
+    "ls-agreement",
+    "ls-oldfees",
+    "ls-newfees",
+    "ls-officials",
+    "ls-estate",
+    "ls-halt",
+    "ls-launch",
+    "ls-sites",
+    "ls-law-733-24",
+    "ls-law-731-14",
+    "ls-law-735-272",
+    "ls-law-102-02",
+    "ls-zoning",
+    "ls-epa",
+    "ls-meeting",
+    "ls-hearing",
+    "ls-court",
+    "ls-trade",
+    "ls-batteries",
+    "ls-zim",
+    "ls-one10",
+    "ls-one12",
+    "ls-report",
+    "ls-gtqu",
+    "ls-cimu",
+    "ls-fohu",
+    "ls-code",
+    "ls-green",
+    "ls-parent",
+    "ls-cimc",
+    "ls-list",
+    "ls-fsgt",
+    "ls-szqi",
+    "ls-ethics",
+    "ls-law-102-03",
+    "ls-mayor-advice",
+    "ls-correspondence",
+    "ls-notify"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 5220280,
+      "sha256": "450132f7c6f337a5268b6e4fdcf03fe69a42ed34a4c9805a4b1ec783a2585b9f"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 531860,
+      "sha256": "18e64f4a2f54273f3273e5402efddf4e8733e0da67ce2600c17bf73b8ad46850"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 799161,
+      "sha256": "796d9c0ccf154ecea42fdbe595b6eb2809782d8177058a4d14f094cc4529af14"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 288226,
+      "sha256": "d7c8f871a537efa113e6a8e1c8eb51eaa0da6eafe0ac854e9659b4527d8c00e0"
+    },
+    {
+      "path": "events.json",
+      "bytes": 515766,
+      "sha256": "4895870306bd4a381d0d06abc8532ac4e1c2a4a4ec378504baf9d0b0df43ff8e"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 14664,
+      "sha256": "ff3b17dfab52e8731149164d6d8f2d1894eeea9c6ffeebbf1bbed3db99d52d94"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 21140,
+      "sha256": "35d4e3e3f011bf180ba8ec7e199636c8a2403882151713da0a661f5065c3bb3c"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 3115,
+      "sha256": "df183fac66d1ccdee25b9d013977105634a9544d04cd3819a2d3debaf7aa1e41"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 21844,
+      "sha256": "36ddf5fbe03f83c8446a6d1a651feedaed54d291f71e250c63361a86693b7146"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14930,
+      "sha256": "887e8071549bf401ddd65a2b191e2a6a5e9cd56d6c0ea72a0db03effac3d2a69"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 55197,
+      "sha256": "dbfd9211a01fbaaf62b28bd846d01add7b3e1f1e71e8c99917c51a268d413764"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 9403,
+      "sha256": "88c47ab5a2c4e52e5f49c2c923618c854037d032de7f88535b92aac8ceceee1a"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2448610,
+      "sha256": "5981b74f7a6fcab7f304b79f489bced9bf83edc6e6b7792aaa14501c118fb4b1"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3187477,
+      "sha256": "9e55008466eaa8fd9b8e7306a7c035ed5548a34458eb97a64c2837c8fbab3be4"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 483914,
+      "sha256": "ba7fc566305596f862258a53e7f2d8596bf9009a7e6820c88d72bc55deac6d92"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 699470,
+      "sha256": "f1e7374083813ed7b56af26bb3cd8e0fb16550816764c3f59e033bff50048d16"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

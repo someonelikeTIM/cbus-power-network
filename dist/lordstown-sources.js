@@ -472,5 +472,83 @@ export const lordstownDocuments = [
     "note": "Notice 2026-11571 names CSCEC and CIMC. These entries concern the named companies. They make no finding about the Lordstown project.",
     "checkedAt": "2026-12-22T18:19:47Z",
     "sha256": "06532a215a4ae8d50fc74941fac6e5a95343cd86b916cbc0d618e8719fc9f76f"
+  },
+  {
+    "id": "ls-fsgt",
+    "title": "Four Season Logistics Corporation · FSGT",
+    "publisher": "Panjiva",
+    "url": "https://panjiva.com/scac_profiles/profile/FSGT",
+    "date": null,
+    "kind": "Shipping company directory",
+    "note": "The profile matches the FSGT carrier code in three refrigeration records to Four Season Logistics Corporation. It does not identify an inland hauler.",
+    "checkedAt": "2026-12-22T20:46:41Z",
+    "sha256": "6f29e8f5e7c3d8c01e6249066c3b945031dfd4eddd8d69270b44a4110921b52a"
+  },
+  {
+    "id": "ls-szqi",
+    "title": "Shenzhen Hanki Logistics Co Ltd · SZQI",
+    "publisher": "Panjiva",
+    "url": "https://panjiva.com/scac_profiles/profile/SZQI",
+    "date": null,
+    "kind": "Shipping company directory",
+    "note": "The profile pairs SZQI with Shenzhen Hanki Logistics Co Ltd. A code match does not identify an inland hauler or prove delivery.",
+    "checkedAt": "2026-12-22T20:47:24Z",
+    "sha256": "538dfbeb8c83b5d460ed8d5af20fd8bc6b505e06b0d1760ac7190334405006e5"
+  },
+  {
+    "id": "ls-ethics",
+    "title": "Conflicts of interest and withdrawal from a matter",
+    "publisher": "Ohio Ethics Commission",
+    "url": "https://ethics.ohio.gov/ethicslaw/conflictsofinterest.html",
+    "date": null,
+    "kind": "State guidance",
+    "note": "The commission describes a direct and definite effect and the need to step aside when a conflict exists. This is general guidance.",
+    "checkedAt": "2026-12-22T20:46:41Z",
+    "sha256": "010ff6807635f0a008bee47185d2582294686ac90c3402a4a8270619c814a9b1"
+  },
+  {
+    "id": "ls-law-102-03",
+    "title": "Ohio Revised Code §102.03 · Use of public authority",
+    "publisher": "Ohio Legislative Service Commission",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-102.03",
+    "date": "2023-04-04",
+    "kind": "Statute · effective date",
+    "note": "Division (D) concerns the use of public authority or influence to secure something of value that could substantially and improperly influence official duties.",
+    "checkedAt": "2026-12-22T20:46:41Z",
+    "sha256": "1ceea9c2dcc88e55b7370e1275c8271265adb5f68c01edf9732cc9d214f18241"
+  },
+  {
+    "id": "ls-mayor-advice",
+    "title": "Village mayor and a personal lawsuit · 2001-INF-0223-3",
+    "publisher": "Ohio Ethics Commission",
+    "url": "https://ethics.ohio.gov/advice/informal/2001-INF-0223-3.pdf",
+    "date": "2001-02-23",
+    "kind": "Informal advisory opinion",
+    "note": "Pages 5–6 address presiding and withdrawal on specific issues directly related to a personal lawsuit. The opinion concerns another village mayor and does not address Lordstown.",
+    "checkedAt": "2026-12-22T20:46:41Z",
+    "sha256": "db78f024026a0003aab8619e167d569291ed705e6809d6bc57444c1e49769388"
+  },
+  {
+    "id": "ls-correspondence",
+    "title": "SoftBank’s September 25 response read into the village record",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/Council-10-6-25.docx.pdf",
+    "date": "2025-10-06",
+    "kind": "Council minutes",
+    "note": "Pages 4–5 reproduce an exchange addressed to the mayor and council. The questions came from council members. The response described a demonstration project.",
+    "checkedAt": "2026-12-22T18:20:20Z",
+    "sha256": "2971c858097c7e3401b9c3dd0bf8e30185c09adb086f11528eb11001721bf88a"
+  },
+  {
+    "id": "ls-notify",
+    "title": "Bill of lading roles and fields",
+    "publisher": "ZIM Integrated Shipping Services",
+    "url": "https://www.zim.com/help/bl-general-information",
+    "date": null,
+    "kind": "Carrier guide",
+    "note": "Field 5 explains the function of a notify party. This field records who should receive an arrival notice.",
+    "checkedAt": "2026-12-22T20:48:22Z",
+    "sha256": null,
+    "method": "Read the public carrier field guide. Compared fields 3 and 5 with the separate consignee and notify fields on the trade records."
   }
 ];

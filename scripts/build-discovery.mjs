@@ -118,7 +118,19 @@ ${cards}
   for(const story of investigations){
     const path=story.href.slice(2);
     pages.push(path);
-    const html=(await readFile('dist/'+path,'utf8')).replace(/  <!-- discovery -->[\s\S]*?<!-- end discovery -->\n/,'');
+    let html=(await readFile('dist/'+path,'utf8')).replace(/  <!-- discovery -->[\s\S]*?<!-- end discovery -->\n/,'');
+    // One public intake link per investigation, including stories added later.
+    const params=new URLSearchParams({template:'story-contribution.yml',title:'[Story] '+story.title,story:absolute(path)});
+    const issue='https://github.com/'+config.repositoryOwner+'/'+config.repositoryName+'/issues/new?'+params;
+    const contribution=`      <!-- story contribution -->
+      <aside class="story-contribution" aria-label="Reader contributions">
+        <a href="${esc(issue)}" target="_blank" rel="noopener noreferrer" aria-describedby="contribution-notice">Contribute to this story <span aria-hidden="true">↗</span></a>
+        <p id="contribution-notice">Share a lead, a public record, a correction or a question. This opens a public GitHub form in a new tab. Sign in to submit. Leave out confidential material and private contact details.</p>
+      </aside>
+      <!-- end story contribution -->`;
+    html=html.replace(/^[ \t]*<!-- story contribution -->[\s\S]*?<!-- end story contribution -->\n/m,'');
+    if(!/^[ \t]*<footer\b/m.test(html))throw Error('Missing investigation footer in '+path);
+    html=html.replace(/^[ \t]*<footer\b/m,footer=>contribution+'\n'+footer);
     const modified=html.match(/Updated\s+<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
     const image=html.match(/property="og:image" content="([^"]+)"/)?.[1];
     const tags=[meta('og:site_name','CBUS Power'),meta('og:url',absolute(path)),meta('og:description',story.summary),

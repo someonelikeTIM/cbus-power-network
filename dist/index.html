@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./phone-explorer.css">
   <link rel="stylesheet" href="./map-controls.css">
   <link rel="stylesheet" href="./reader.css">
+  <link rel="stylesheet" href="./map-limits.css">
   <noscript><style>.view-nav,.entry-search-row,#entry-examples,#entry-sample {display:none!important} #entry .entry-hero {display:block}</style></noscript>
   <script type="module" src="./bootstrap.js"></script>
 </head>
@@ -229,7 +230,7 @@
       </aside>
       <aside id="filters" class="filter-drawer floating-panel" aria-label="Network filters" hidden>
         <div class="floating-panel-header" tabindex="0"><h2>Filters</h2><button data-close-floating="filters" aria-label="Close filters">×</button></div>
-        <div class="distance-control"><div class="visibility-heading"><label for="connection-distance">Canvas visibility</label><output id="distance-value" for="connection-distance">1 · Direct links</output></div><input id="connection-distance" type="range" min="1" max="7" step="1" value="1" aria-describedby="distance-summary" aria-valuetext="1 connection step"><div class="distance-ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>All</span></div><button id="distance-show-all" type="button">Show all</button><p id="distance-summary" role="status">Connection steps from the selected entity.</p></div>
+        <div class="distance-control"><div class="visibility-heading"><label for="connection-distance">Canvas visibility</label><output id="distance-value" for="connection-distance">1 · Direct links</output></div><input id="connection-distance" type="range" min="1" max="17" step="1" value="1" aria-describedby="distance-summary" aria-valuetext="1 connection step"><div class="distance-ticks" aria-hidden="true"><span>1</span><span>5</span><span>9</span><span>13</span><span>ALL</span></div><button id="distance-show-all" type="button">Show all</button><p id="distance-summary" role="status">Connection steps from the selected entity.</p></div>
         <label class="topic-control">Topic<select id="topic-select"><option value="all" selected>All topics</option><option value="campaigns2026">2026 political campaigns</option><option value="money">Money &amp; control</option><option value="jobsohio">JobsOhio</option><option value="media">Media &amp; information</option><option value="politics">State &amp; federal</option><option value="cityhall">City Hall</option><option value="sports">Sports &amp; development</option><option value="datacenters">Data centers</option><option value="alpr">ALPR</option><option value="hb6">HB 6</option><option value="epstein">Wexner–Epstein</option><option value="redflex">Redflex</option></select></label>
         <label class="connection-filter">Connections<select id="connection-mode"><option value="all" selected>All connections</option><option value="ownership">Ownership / voting</option><option value="governance">Governance / appointments</option><option value="leadership">Leadership / public office</option><option value="money">Money / contracts</option><option value="content">Content / programming</option><option value="scandal-corruption">Scandal/corruption</option><option value="conflict-of-interest">Conflicts of interest</option></select></label><button id="reset-filters" class="text-button">Reset filters</button>
         <details id="campaign-coverage" class="filter-section" hidden><summary>2026 campaign coverage</summary><p>Covered races: statewide executive offices and U.S. Senate, OH-03/OH-15, and Franklin County auditor/commissioner. The September 22 official roster includes other-party candidates and listed write-ins. Campaign money opens available 2025–2026 filings, totals, reported names and transaction sources. Filing gaps remain listed. The map and outside-spending records are selected connections.</p><ul id="campaign-coverage-list"></ul></details><details class="filter-section"><summary>Dates</summary><div class="date-filter-grid"><label>From<input id="valid-from" type="date"></label><label>Through<input id="valid-to" type="date"></label><label><input id="include-uncertain" type="checkbox" checked> Include unclear dates</label><label><input id="history" type="checkbox" checked> Include past records</label></div><p id="query-error" role="alert" hidden></p></details>
@@ -250,6 +251,14 @@
               <button id="map-recenter" type="button" hidden>Recenter</button>
               <button id="map-guide" type="button" aria-haspopup="dialog" aria-controls="guide-dialog" aria-label="How to use the map" title="How to use the map">?</button>
             </nav>
+            <div id="canvas-limit" role="group" aria-label="Visible connections">
+              <select id="canvas-limit-mode" aria-label="Adjust number of links or steps" title="Adjust the number of visible links or the distance from a starting point">
+                <option value="links">Links</option><option value="steps">Steps</option>
+              </select>
+              <input id="canvas-limit-range" aria-label="Visible connections" type="range" min="1" max="1" value="1" step="1" aria-describedby="canvas-limit-help">
+              <output id="canvas-limit-value" for="canvas-limit-range">ALL</output>
+              <span class="desk-sr" id="canvas-limit-help">Limit the visible links on this map. Use End to show all, or choose Steps for distance from a starting point.</span>
+            </div>
             <p id="map-prompt" hidden></p>
             <div id="canvas-area"><svg id="graph" aria-label="Interactive map of documented Columbus relationships" aria-describedby="map-instructions" role="group" tabindex="0"><g id="graph-world"><g id="bucket-layer" aria-label="Connection type buckets"></g><g id="edge-layer"></g><g id="route-layer"></g><g id="connection-icon-layer"></g><g id="label-leaders" aria-hidden="true" pointer-events="none"></g><g id="node-layer"></g></g><rect id="selection-box" hidden x="0" y="0" width="0" height="0"/></svg>
             <span class="desk-sr" id="map-instructions">Arrow keys pan, plus and minus zoom, zero fits the map. Press L for the searchable list of mapped entities and links.</span>
@@ -354,7 +363,8 @@
     <p>Choose a dot for a person, organization, initiative or public record. A line between dots represents a documented connection. Arrows show direction and dashes mark historical links. Fine dotted lines point to names.</p>
     <div id="map-colors"></div>
     <p><strong>Choose a name</strong> to open its record. Follow another name under Connections or choose Evidence to check the claim and its source. A connection alone does not establish wrongdoing.</p>
-    <p><strong>Use List</strong> to browse the same dots and lines by name. Filters narrow the records. Find path connects two names through documented links.</p>
+    <p><strong>Links</strong> sets how many connections you see. Move the slider to ALL to restore the whole selection, or switch to <strong>Steps</strong> to explore farther from a starting point. <strong>List</strong> shows the same dots and lines by name.</p>
+    <p><strong>Find path</strong> searches the records in your filters, even when the map shows only a few links. Choose a maximum number of steps or leave it at ALL. You can open any of the three shortest routes available.</p>
     <p><strong>Drag</strong> to pan. Scroll or pinch to zoom. Fit brings the current group back into view. Undo restores the previous exploration step.</p>
     <p><strong>Keyboard</strong> &nbsp; / searches. With the map focused, use arrow keys to pan, + and − to zoom, 0 to fit and L to open the list.</p>
   </dialog>
@@ -365,7 +375,15 @@
     <p>A board roster can show that two people served together. A complaint records what someone alleged. For the court’s decision, look for its ruling.</p>
   </dialog>
   <dialog id="data-download" aria-labelledby="data-download-title"><form method="dialog"><button class="dialog-close" aria-label="Close data download">×</button></form><p class="eyebrow">Data export</p><h2 id="data-download-title">Download the records in this view</h2><p id="data-download-summary"></p><dl id="data-download-details" class="download-details"></dl><p class="download-note">The JSON includes the records and sources in this view. For complete versioned tables and schemas, use the <a id="data-download-manifest" href="./downloads/2026-11-20-research-projects/manifest.json" target="_blank" rel="noopener noreferrer">edition manifest</a>.</p><button id="data-download-confirm" class="primary-button" type="button">Download JSON</button></dialog>
-  <section id="path-dialog" class="floating-panel" aria-labelledby="path-title" hidden><div class="floating-panel-header" tabindex="0"><h2 id="path-title">Explore paths</h2><button data-close-floating="path-dialog" aria-label="Close paths">×</button></div><form id="path-form"><label for="path-from">From</label><input id="path-from" type="search" maxlength="240" list="path-entities" required placeholder="Search an entity…"><label for="path-to">To</label><input id="path-to" type="search" maxlength="240" list="path-entities" required placeholder="Search an entity…"><datalist id="path-entities"></datalist><label class="path-direction"><input id="path-directed" type="checkbox"> Follow recorded directions</label><button class="primary-button" type="submit">Find path</button></form><div id="path-result" aria-live="polite"></div></section>
+  <section id="path-dialog" class="floating-panel" aria-labelledby="path-title" hidden><div class="floating-panel-header" tabindex="0"><h2 id="path-title">Explore paths</h2><button data-close-floating="path-dialog" aria-label="Close paths">×</button></div><form id="path-form"><label for="path-from">From</label><input id="path-from" type="search" maxlength="240" list="path-entities" required placeholder="Search an entity…"><label for="path-to">To</label><input id="path-to" type="search" maxlength="240" list="path-entities" required placeholder="Search an entity…"><datalist id="path-entities"></datalist>
+    <div class="path-depth-control">
+      <label for="path-depth">Maximum separations</label>
+      <output for="path-depth" id="path-depth-value">ALL</output>
+      <input id="path-depth" type="range" min="1" max="17" step="1" value="17" aria-valuetext="All separations" aria-describedby="path-depth-help">
+      <div class="distance-ticks" aria-hidden="true"><span>1</span><span>5</span><span>9</span><span>13</span><span>ALL</span></div>
+      <p id="path-depth-help">Each link counts as one step. ALL searches without a step limit.</p>
+    </div>
+    <label class="path-direction"><input id="path-directed" type="checkbox"> Follow recorded directions</label><button class="primary-button" type="submit">Find path</button></form><div id="path-result" aria-live="polite"></div></section>
   <div id="toast" role="status"></div>
   <div id="tag-tooltip" role="tooltip" hidden></div>
   <noscript><p class="noscript">This interactive map needs JavaScript. The source data is available in <a href="./data.js">data.js</a>.</p></noscript>

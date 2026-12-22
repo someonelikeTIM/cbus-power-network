@@ -27,20 +27,20 @@ const cut={...chain,edges:chain.edges.filter(edge=>edge.id!=='link-3')};
 assert.deepEqual(ids(connectionNeighborhood(cut,'0',6)),['0','1','2','3'],'Unavailable/filtered connections do not bridge a gap');
 const seeds=new Set(ids(chain)),opened=new Set(['0','6']),history=branchExploration(chain,seeds,opened);
 connectionNeighborhood(chain,'0',1);assert.deepEqual(branchExploration(chain,seeds,opened),history,'Presentation changes leave protected seeds and open branches untouched');
-for(const value of [null,'',0,-1,7,12,13,1.5,'bogus'])assert.equal(normalizeConnectionDistance(value),6);
-for(const value of [1,2,3,4,5,6,'all'])assert.equal(normalizeConnectionDistance(value),value);
+for(const value of [null,'',0,-1,17,18,999,1.5,'bogus'])assert.equal(normalizeConnectionDistance(value),6);
+for(const value of [1,2,3,4,5,6,7,8,12,13,16,'all'])assert.equal(normalizeConnectionDistance(value),value);
 
 const defaults={view:'network',caseId:'all',history:true,categories:new Set(Object.keys(categories)),relationships:new Set(Object.keys(relationships)),connectionDistance:6};
-for(const distance of [1,2,3,4,5,6,'all']){
+for(const distance of [1,2,3,4,5,6,7,8,12,13,16,'all']){
   const state={...defaults,connectionDistance:distance,focus:true,selected:{kind:'node',id:'aep'},exploredIds:seeds,explorationSeeds:seeds,openNodes:opened};
   const restored=decodeState(encodeState('https://example.test/cbus-power-network/',state,'local'),defaults);
   assert.equal(restored.connectionDistance,distance);assert.deepEqual(restored.explorationSeeds,seeds);assert.deepEqual(restored.openNodes,opened);assert.equal(restored.selected.id,'aep');
 }
-for(const value of ['0','-1','7','12','13','1.5','bogus'])assert.equal(decodeState('https://example.test/?distance='+value,defaults).connectionDistance,6);
+for(const value of ['0','-1','17','18','999','1.5','bogus'])assert.equal(decodeState('https://example.test/?distance='+value,defaults).connectionDistance,6);
 assert.equal(decodeState('https://example.test/?distance=1',{...defaults,connectionDistance:3}).connectionDistance,1,'A shared URL overrides the local preference');
 assert.equal(decodeState('https://example.test/',{...defaults,connectionDistance:3}).connectionDistance,3,'Fresh views can use the saved preference without preloading nodes');
 
 assert.deepEqual(ids(connectionNeighborhood(chain,['0','8'],1)),['0','1','7','8'],'Multiple starting entities reveal the union of their neighborhoods');
-const full=filterGraph(defaults),actual=[1,2,3,4,5,6,'all'].map(distance=>{const visible=connectionNeighborhood(full,'aep',distance);return {distance,entities:visible.nodes.length,connections:visible.edges.length,hidden:full.nodes.length-visible.nodes.length};});
-const result={defaultDistance:6,adjustable:'1 through 6, or show all',traversal:'shortest undirected route in the filtered graph',boundary:'six included; seven hidden',records:'original IDs and objects',history:'preserved across center and distance changes',urls:'distance, seeds and open branches round-trip; invalid values fall back safely',aepWholeNetwork:actual};
+const full=filterGraph(defaults),actual=[1,2,3,4,5,6,8,12,16,'all'].map(distance=>{const visible=connectionNeighborhood(full,'aep',distance);return {distance,entities:visible.nodes.length,connections:visible.edges.length,hidden:full.nodes.length-visible.nodes.length};});
+const result={defaultDistance:6,adjustable:'1 through 16, or show all',traversal:'shortest undirected route in the filtered graph',boundary:'six by default, adjustable through sixteen or all',records:'original IDs and objects',history:'preserved across center and distance changes',urls:'distance, seeds and open branches round-trip; invalid values fall back safely',aepWholeNetwork:actual};
 await writeFile('artifacts/connection-distance-checks.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

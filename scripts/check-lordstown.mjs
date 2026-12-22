@@ -41,6 +41,25 @@ assert.equal(byId.get('jackie-woodward').party,'Democratic');
 assert.deepEqual(byEdge.get('ls-abstention').issues,['conflict-of-interest']);
 assert.equal(byEdge.get('ls-abstention').status,'acknowledged');
 assert.deepEqual(byEdge.get('ls-signature').issues,[]);
+for (const id of ['ls-funding-question','ls-authority-question','ls-written-scope','ls-notify-party','ls-logistics-question','ls-planned-trucking','ls-fsgt','ls-szqi']) {
+  const record=byEdge.get(id);
+  assert.deepEqual(record.issues,[],id);
+  assert.ok(record.evidenceEntries.some(entry=>entry.role==='support'));
+  if (id!=='ls-written-scope'&&id!=='ls-logistics-question') assert.ok(html.includes('record=relationship:'+id),id);
+}
+assert.equal(byEdge.get('ls-funding-question').target,'lordstown-water');
+assert.equal(byEdge.get('ls-authority-question').target,'phil-mcauley');
+assert.equal(byEdge.get('ls-planned-trucking').timeline.date.start,'2026-09-21');
+assert.equal(byEdge.get('ls-planned-trucking').status,'acknowledged');
+assert.equal(byEdge.get('ls-notify-party').target,'great-way-trading');
+assert.ok(byEdge.get('ls-funding-question').evidenceEntries.filter(e=>e.role==='support').every(e=>e.sourceId==='ls-pilot'));
+assert.ok(byEdge.get('ls-planned-trucking').context.includes('no December bill'));
+for(const id of ['fsgt','szqi','notify']){
+  const available=new Set(checked);
+  available.delete('ls-'+id);
+  const partial=investigationRelease(available,[]);
+  assert.ok(!partial.edges.some(e=>e.id==='ls-'+(id==='notify'?'notify-party':id)));
+}
 assert.ok(lordstownEntities.every(n=>!byId.get(n.id).issues.length));
 assert.equal(byEdge.get('ls-water-vote').source,'lordstown-council');
 assert.equal(byEdge.get('ls-signature').source,'jackie-woodward');
@@ -76,6 +95,9 @@ assert.equal(sum(bills,b=>b.fullExitsDec14||0),3);
 assert.equal(sum(bills,b=>b.fullExitsDec15||0),22);
 assert.ok(bills.every(b=>b.ohioReceipt==='Unverified'&&b.sourceIds.every(id=>checked.has(id))));
 assert.ok(bills.filter(b=>!b.masterBill).every(b=>!b.containers&&!b.code&&!b.portOrTerminal));
+assert.equal(bills.filter(b=>b.houseCarrierCode==='FSGT'&&b.notifyParty==='Great Way Trading & Transportation, Inc.'&&b.serviceType==='Pier to Pier'&&b.sourceIds.includes('ls-fsgt')).length,3);
+assert.equal(bills.filter(b=>b.houseCarrierCode==='SZQI'&&b.notifyParty===b.consignee&&b.serviceType==='Container Yard'&&b.sourceIds.includes('ls-szqi')).length,2);
+assert.ok(bills.filter(b=>!b.masterBill).every(b=>!b.houseCarrierCode&&!b.carrierDirectoryMatch&&!b.serviceType&&!b.notifyParty));
 assert.ok(matched.every(b=>b.sailing<'2026-12-01'&&b.sailing<b.arrival));
 const saved=parseCSV(await load(directory+'lordstown-shipments.csv'));
 assert.equal(saved.length,bills.length);
@@ -84,6 +106,7 @@ assert.deepEqual(articleRows.map(m=>m[1]),bills.map(b=>b.bill));
 for(const [i,b] of bills.entries()){
   assert.equal(saved[i].bill,b.bill);
   assert.equal(Number(saved[i].listedKg),b.listedKg);
+  for(const field of ['houseCarrierCode','carrierDirectoryMatch','serviceType','notifyParty'])assert.equal(saved[i][field],b[field]||'');
   assert.deepEqual(JSON.parse(saved[i].sourceIds),b.sourceIds);
   for(const text of [b.description, b.listedKg.toLocaleString('en-US')+' kg',b.masterBill||'Unverified','Dec '+b.arrival.slice(-2)])assert.ok(articleRows[i][2].includes(text),b.bill+' '+text);
 }

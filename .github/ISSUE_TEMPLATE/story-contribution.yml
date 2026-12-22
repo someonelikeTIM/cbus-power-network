@@ -1,0 +1,43 @@
+name: Contribute to a story
+description: Share a public lead, source, correction or question about an investigation.
+title: "[Story] "
+body:
+  - type: markdown
+    attributes:
+      value: "This is a **public** issue. Please leave out personal contact information, confidential tips and unredacted documents. Submissions are reviewed before any change to the story or map."
+  - type: input
+    id: story
+    attributes:
+      label: Investigation
+      description: Keep the linked article or paste its title or public URL here.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you contributing?
+      options:
+        - Information or context
+        - Research lead
+        - Public document or data
+        - Correction
+        - Question
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we check?
+      description: Identify the relevant statement, person, organization or map record and explain what you found. For a correction, include what should change and why.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources or next steps
+      description: Public links, dates, page numbers and agencies that may hold a record are helpful.
+  - type: input
+    id: credit
+    attributes:
+      label: Optional public credit
+      description: Use a public name or pseudonym. Leave this blank to request no credit in the article. Your GitHub username remains public here.

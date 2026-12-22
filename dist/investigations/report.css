@@ -5,6 +5,11 @@ body {background:var(--white)}
 .story-nav strong {flex-basis:100%;font:600 .82rem var(--sans);color:#49545a}
 .story-nav a {color:var(--scarlet-dark);font:600 .95rem var(--sans);text-decoration:underline;text-underline-offset:3px}
 .report footer {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.report .story-contribution {margin-top:2rem;padding:1.15rem 1.25rem;background:#f4f6f6;border-left:3px solid var(--scarlet)}
+.report .story-contribution a {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.65rem 1rem;border-radius:6px;background:var(--scarlet-dark);color:white;font:650 1rem/1.4 var(--sans);text-decoration:none}
+.report .story-contribution a:hover {background:var(--ink);color:white;text-decoration:underline;text-underline-offset:3px}
+.report .story-contribution a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.report .story-contribution p {font:400 .94rem/1.5 var(--sans);color:var(--muted);margin:.65rem 0 0}
 .report :target {scroll-margin-top:20px}
 .report :is(h2,details):target {outline:2px solid var(--scarlet-line);outline-offset:5px}
 .report a {overflow-wrap:anywhere}

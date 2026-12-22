@@ -1,0 +1,50 @@
+/* Keep both controls outside the draggable SVG so range gestures never pan the map. */
+#canvas-limit {
+  position:absolute;z-index:6;top:12px;right:12px;display:flex;align-items:center;
+  gap:9px;width:clamp(288px,32%,370px);max-width:calc(100% - 24px);
+  border:1px solid var(--line);border-radius:9px;background:var(--white);padding:0 11px 0 5px;
+  color:var(--ink);box-shadow:var(--shadow);font:600 .84rem/1.2 var(--sans);
+}
+#canvas-limit-mode {
+  min-height:38px;max-width:78px;padding:0 3px;background:var(--white);
+  border:0;border-radius:6px;font:inherit;color:inherit;cursor:pointer;
+}
+#canvas-limit-range, #path-depth {
+  display:block;min-width:0;accent-color:var(--scarlet-dark);cursor:pointer;
+  margin:0;height:36px;touch-action:pan-y;
+}
+#canvas-limit-range {flex:1;width:0}
+#canvas-limit-range:disabled {cursor:default}
+#canvas-limit-value, #path-depth-value {color:var(--scarlet-dark);white-space:nowrap;font:650 .8rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
+#canvas-limit-value {min-width:7.3em;text-align:right}
+#canvas-limit :is(input,select):focus-visible, #path-depth:focus-visible {outline:2px solid var(--scarlet-dark);outline-offset:2px}
+#map-prompt {top:65px}
+.path-depth-control {display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:8px 0}
+.path-depth-control label {font-weight:650}
+.path-depth-control :is(input,.distance-ticks,p) {grid-column:1/-1}
+.path-depth-control .distance-ticks {margin:0 2px}
+#path-depth {width:100%}
+#path-depth-help {color:var(--muted);font:.81rem/1.35 var(--sans);margin:7px 0 0}
+@container stage (max-width:670px) {
+  #canvas-limit {top:61px;left:12px;right:auto;max-width:calc(100% - 24px)}
+}
+body[data-phone-canvas] #phone-map-controls {left:calc(var(--phone-safe-left,0px) + 10px);right:calc(var(--phone-safe-right,0px) + 10px)}
+body[data-phone-canvas] #phone-map-controls #canvas-limit {
+  position:static;inset:auto;order:-1;min-width:0;width:auto;max-width:350px;flex:1;
+  padding-inline:5px 8px;gap:5px;min-height:44px;margin-right:auto;
+  font-size:.79rem;border-radius:12px;
+}
+body[data-phone-canvas] #canvas-limit-mode {font-size:.78rem;min-height:44px}
+body[data-phone-canvas] #canvas-limit-value {font-size:.72rem;min-width:4.9em}
+body[data-phone-canvas] :is(#canvas-limit-range,#path-depth) {height:44px}
+body[data-phone-canvas] #phone-map-controls:has(#phone-zoom:not([hidden])) #canvas-limit {
+  position:absolute;bottom:calc(100% + 6px);left:0;right:0;
+}
+body[data-phone-canvas] #phone-map-controls:has(#phone-zoom:not([hidden])) {justify-content:flex-end}
+/* Leave room for Undo to appear without moving the track under a finger. */
+@media(max-width:440px) {
+  body[data-phone-canvas] #phone-map-controls #canvas-limit {
+    position:absolute;bottom:calc(100% + 5px);left:0;right:0;max-width:100%;
+  }
+  body[data-phone-canvas] #phone-map-controls {justify-content:flex-end}
+}

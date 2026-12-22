@@ -9,6 +9,10 @@ export const lordstownShipments = [
     "masterBill": "ZIMUSNH7230555",
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": "FSGT",
+    "carrierDirectoryMatch": "Four Season Logistics Corporation",
+    "serviceType": "Pier to Pier",
+    "notifyParty": "Great Way Trading & Transportation, Inc.",
     "origin": "Shanghai",
     "vessel": "ZIM Coral 13/E",
     "sailing": "2026-11-05",
@@ -21,7 +25,9 @@ export const lordstownShipments = [
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
-      "ls-zim"
+      "ls-zim",
+      "ls-fsgt",
+      "ls-notify"
     ]
   },
   {
@@ -32,6 +38,10 @@ export const lordstownShipments = [
     "masterBill": "ZIMUSNH7230553",
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": "FSGT",
+    "carrierDirectoryMatch": "Four Season Logistics Corporation",
+    "serviceType": "Pier to Pier",
+    "notifyParty": "Great Way Trading & Transportation, Inc.",
     "origin": "Shanghai",
     "vessel": "ZIM Coral 13/E",
     "sailing": "2026-11-05",
@@ -44,7 +54,9 @@ export const lordstownShipments = [
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
-      "ls-zim"
+      "ls-zim",
+      "ls-fsgt",
+      "ls-notify"
     ]
   },
   {
@@ -55,6 +67,10 @@ export const lordstownShipments = [
     "masterBill": "ZIMUSNH7230554",
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": "FSGT",
+    "carrierDirectoryMatch": "Four Season Logistics Corporation",
+    "serviceType": "Pier to Pier",
+    "notifyParty": "Great Way Trading & Transportation, Inc.",
     "origin": "Shanghai",
     "vessel": "ZIM Coral 13/E",
     "sailing": "2026-11-05",
@@ -67,7 +83,9 @@ export const lordstownShipments = [
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
-      "ls-zim"
+      "ls-zim",
+      "ls-fsgt",
+      "ls-notify"
     ]
   },
   {
@@ -78,6 +96,10 @@ export const lordstownShipments = [
     "masterBill": null,
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": null,
+    "carrierDirectoryMatch": null,
+    "serviceType": null,
+    "notifyParty": null,
     "origin": null,
     "vessel": null,
     "sailing": null,
@@ -100,6 +122,10 @@ export const lordstownShipments = [
     "masterBill": null,
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": null,
+    "carrierDirectoryMatch": null,
+    "serviceType": null,
+    "notifyParty": null,
     "origin": null,
     "vessel": null,
     "sailing": null,
@@ -122,6 +148,10 @@ export const lordstownShipments = [
     "masterBill": null,
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": null,
+    "carrierDirectoryMatch": null,
+    "serviceType": null,
+    "notifyParty": null,
     "origin": null,
     "vessel": null,
     "sailing": null,
@@ -144,6 +174,10 @@ export const lordstownShipments = [
     "masterBill": "ONEYCANGA8656600",
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": "SZQI",
+    "carrierDirectoryMatch": "Shenzhen Hanki Logistics Co Ltd",
+    "serviceType": "Container Yard",
+    "notifyParty": "SkyVault AI LLC",
     "origin": "Yantian",
     "vessel": "ONE Friendship 013E",
     "sailing": "2026-11-21",
@@ -157,7 +191,9 @@ export const lordstownShipments = [
     "sourceIds": [
       "ls-trade",
       "ls-batteries",
-      "ls-one12"
+      "ls-one12",
+      "ls-szqi",
+      "ls-notify"
     ]
   },
   {
@@ -168,6 +204,10 @@ export const lordstownShipments = [
     "masterBill": "ONEYCANGA8747700",
     "shipper": "Qiangshi (Wuxi) Technology",
     "consignee": "SkyVault AI LLC",
+    "houseCarrierCode": "SZQI",
+    "carrierDirectoryMatch": "Shenzhen Hanki Logistics Co Ltd",
+    "serviceType": "Container Yard",
+    "notifyParty": "SkyVault AI LLC",
     "origin": "Yantian",
     "vessel": "ONE Friendship 013E",
     "sailing": "2026-11-21",
@@ -181,7 +221,9 @@ export const lordstownShipments = [
     "sourceIds": [
       "ls-trade",
       "ls-batteries",
-      "ls-one10"
+      "ls-one10",
+      "ls-szqi",
+      "ls-notify"
     ]
   }
 ];

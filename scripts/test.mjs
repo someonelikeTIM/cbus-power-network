@@ -16,6 +16,7 @@ const checks = [
   'check-exploration',
   'check-exploration-paths',
   'check-connection-distance',
+  'check-map-limits',
   'check-party-colors',
   'check-navigation',
   'check-exploration-desk',

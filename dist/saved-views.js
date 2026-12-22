@@ -1,5 +1,6 @@
 // A view stores presentation state only. Imported files cannot add data or code.
 import {edges} from './data.js';
+import {stepChoice} from './map-limits.js';
 import {validateResearch} from './research-paths.js';
 const relationshipIds=new Set(edges.map(edge=>edge.id)),relationshipsById=new Map(edges.map(edge=>[edge.id,edge]));
 export const workspaceFormat = 'columbus-network-views';
@@ -58,6 +59,11 @@ export function validateView(value, entityIds, allowReturnMap=true) {
     const {from,to,directed,submitted}=value.pathFinder;
     if(![from,to].every(name=>typeof name==='string'&&name.length<=240)||typeof directed!=='boolean'||typeof submitted!=='boolean')throw Error('This view contains invalid path finder fields.');
     pathFinder={from,to,directed,submitted};
+    if(value.pathFinder.maxDepth!=null){
+      const depth=value.pathFinder.maxDepth;
+      if(stepChoice(depth)!==depth)throw Error('This view contains an invalid path length.');
+      pathFinder.maxDepth=depth;
+    }
   }
   let returnMap=null;
   if(value.returnMap){
@@ -68,7 +74,7 @@ export function validateView(value, entityIds, allowReturnMap=true) {
   const interaction=value.interaction||{};
   for(const [key,allowed]of [['entities',entityIds],['connections',relationshipIds],['bucketIds',entityIds]])if(interaction[key]&&(!Array.isArray(interaction[key])||interaction[key].some(id=>!allowed.has(id))||interaction[key].length>allowed.size))throw Error('This view contains an invalid map selection.');
   if(interaction.walk!==undefined){
-    if(!Array.isArray(interaction.walk)||interaction.walk.length>30)throw Error('This view contains an invalid exploration path.');
+    if(!Array.isArray(interaction.walk)||interaction.walk.length>Math.max(30,entityIds.size))throw Error('This view contains an invalid exploration path.');
     interaction.walk.forEach((step,i)=>{if(!step||!entityIds.has(step.id)||typeof step.via!=='string')throw Error('This view contains an invalid exploration step.');if(step.via){const edge=relationshipsById.get(step.via),from=interaction.walk[i-1]?.id;if(!edge||!from||!((edge.source===from&&edge.target===step.id)||(edge.target===from&&edge.source===step.id)))throw Error('This exploration step does not follow its recorded relationship.');}});
   }
   if(interaction.showDirect!==undefined&&typeof interaction.showDirect!=='boolean')throw Error('This view contains an invalid connection display mode.');

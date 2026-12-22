@@ -36,14 +36,65 @@ export function pathDates(path, edgeById) {
   const start=starts.sort().at(-1)||null,end=ends.sort()[0]||null;
   return { start,end,status:start&&end&&start>end?'non-overlapping':records.length&&records.every(v=>v.certainty==='documented'&&v.start&&v.end&&v.startPrecision==='day'&&v.endPrecision==='day')?'established-overlap':'overlap-unknown', note:'A path joins separate records; it does not establish causation, wrongdoing or story control.' };
 }
-export function findPaths(graph,start,end,{directed=true,limit=3,maxDepth=6,maxVisits=10000}={}) {
-  const ids=new Set(graph.nodes.map(n=>n.id)); if(!ids.has(start)||!ids.has(end))return [];
-  const queue=[{nodes:[start],edges:[]}],results=[];let visits=0;
-  for(let i=0;i<queue.length&&results.length<limit&&visits++<maxVisits;i++){
-    const path=queue[i],last=path.nodes.at(-1);
-    if(last===end){results.push({...path,dates:pathDates(path,new Map(graph.edges.map(e=>[e.id,e])))});continue;}
-    if(path.edges.length>=maxDepth)continue;
-    for(const e of graph.edges){const next=e.source===last?e.target:e.target===last&&(!directed||!e.directional)?e.source:null;if(next&&!path.nodes.includes(next))queue.push({nodes:[...path.nodes,next],edges:[...path.edges,e.id]});}
+// Breadth-first searches keep one predecessor per vertex. Enumerating entire
+// walks before reaching the target used to exhaust the visit budget at hubs.
+function shortestSpur(adjacency, start, end, remaining, blockedNodes, blockedEdges) {
+  const queue = [start], previous = new Map([[start,null]]);
+  for (let i=0; i<queue.length && !previous.has(end); i++) {
+    const here=queue[i], depth=previous.get(here)?.depth || 0;
+    if (depth >= remaining) continue;
+    for (const step of adjacency.get(here)) {
+      if (blockedEdges.has(step.id) || blockedNodes.has(step.to) || previous.has(step.to)) continue;
+      previous.set(step.to, {from:here, id:step.id, depth:depth+1});
+      queue.push(step.to);
+      if (step.to===end) break;
+    }
   }
-  return results;
+  if (!previous.has(end)) return null;
+  const nodes=[end], edges=[];
+  for (let step=previous.get(end); step; step=previous.get(step.from)) {
+    nodes.push(step.from);
+    edges.push(step.id);
+  }
+  return {nodes:nodes.reverse(), edges:edges.reverse()};
+}
+
+// Yen's loopless paths, with edge IDs to distinguish parallel records.
+// ALL removes the hop limit. We still return at most the requested number of routes.
+export function findPaths(graph,start,end,{directed=true,limit=3,maxDepth='all'}={}) {
+  const adjacency=new Map(graph.nodes.map(n=>[n.id,[]]));
+  if (!adjacency.has(start) || !adjacency.has(end) || limit<=0) return [];
+  const depth=maxDepth==='all'||maxDepth===Infinity ? adjacency.size-1 : Number(maxDepth);
+  if (!Number.isInteger(depth) || depth<0) return [];
+  const byId=new Map();
+  for (const edge of graph.edges) {
+    if (!adjacency.has(edge.source) || !adjacency.has(edge.target)) continue;
+    byId.set(edge.id,edge);
+    adjacency.get(edge.source).push({id:edge.id,to:edge.target});
+    if (!directed || !edge.directional) adjacency.get(edge.target).push({id:edge.id,to:edge.source});
+  }
+  const first=shortestSpur(adjacency,start,end,depth,new Set(),new Set());
+  if (!first) return [];
+  const paths=[first], candidates=[], seen=new Set([JSON.stringify(first.edges)]);
+  while (paths.length<limit) {
+    const base=paths.at(-1), blockedNodes=new Set();
+    let matching=paths;
+    for (let i=0; i<base.edges.length; i++) {
+      const blockedEdges=new Set(matching.map(p=>p.edges[i]));
+      const spur=shortestSpur(adjacency,base.nodes[i],end,depth-i,blockedNodes,blockedEdges);
+      if (spur) {
+        const edges=base.edges.slice(0,i).concat(spur.edges), key=JSON.stringify(edges);
+        if (!seen.has(key)) {
+          seen.add(key);
+          candidates.push({edges,nodes:base.nodes.slice(0,i).concat(spur.nodes)});
+        }
+      }
+      blockedNodes.add(base.nodes[i]);
+      matching=matching.filter(p=>p.edges[i]===base.edges[i]);
+    }
+    if (!candidates.length) break;
+    candidates.sort((a,b)=>a.edges.length-b.edges.length);
+    paths.push(candidates.shift());
+  }
+  return paths.map(path=>({...path,dates:pathDates(path,byId)}));
 }

@@ -1,3 +1,4 @@
+import {stepMaximum} from './map-limits.js';
 // A presentation subset of existing records; expanding never creates a relationship.
 export function connectedNeighbors(graph,id,visible=new Set()){
   const ids=new Set(graph.nodes.map(n=>n.id));
@@ -16,7 +17,7 @@ export function exploredGraph(graph,ids){
 export function normalizeConnectionDistance(value,fallback=6){
   if(value==='all')return 'all';
   const distance=Number(value);
-  return Number.isInteger(distance)&&distance>=1&&distance<=6?distance:fallback;
+  return Number.isInteger(distance)&&distance>=1&&distance<=stepMaximum?distance:fallback;
 }
 // Distance is the shortest number of recorded links, regardless of their direction.
 // Restrict presentation only; the original graph and exploration history remain intact.

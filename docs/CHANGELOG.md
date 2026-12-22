@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — Lordstown freight follow-up, map controls and story contributions
+
+The [Lordstown follow-up](https://cbuspower.org/investigations/lordstown.html#inland) adds the trucking plan described in September, the arrival contacts and the house bill carrier codes. A separate section compares the mayor’s questions about the funding agreement with her earlier abstention. The underlying interest and the final destination of the December shipments remain open.
+
+Edition `2026-12-22-lordstown-freight`, data revision 35, adds five entities, ten relationships, seven sources and five events. Totals are 824 entities, 1,607 relationships, 498 sources, 616 events and 19 open questions. The eight-bill worksheet includes service, notification and carrier fields. The earlier edition remains available.
+
+Added a Links slider to the desktop and phone maps. Switch to Steps for distance from a starting point. Find path now offers one to 16 separations or ALL, which removes the step limit. It shows up to three shortest routes through the filtered records. Every investigation now ends with a link to a public GitHub form for information, documents, leads, corrections and questions.
+
 ## 2026-12-22 — Lordstown
 
 Published the [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html), eight selected bills of lading and a freight evidence packet. Five of the bills matched carrier histories for 47 containers. Terminal events leave the final inland destination unresolved. Separate records cover the mayor’s abstention, the permit discussion, council votes and infrastructure costs. Five public records requests were sent on December 22.

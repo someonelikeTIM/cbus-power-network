@@ -33,6 +33,7 @@ export function mountPhoneExplorer({navigate,closeTool,returnToList,beforeCompac
     [$('list-search-row'),pages.library],[document.querySelector('.workspace'),pages.library],
     [document.querySelector('.desk-launchers'),$('phone-tool-buttons')],[$('trail-bar'),$('phone-trail')],[$('pins-banner'),$('phone-trail')],[$('scope-bar'),$('phone-trail')],
     [$('investigations'),investigationsSlot],[$('starter-projects'),pages.projects],[$('reading-room'),pages.projects],[$('random-start'),pages.projects],[$('search-show-all'),pages.projects],
+    [$('canvas-limit'),$('phone-map-controls')],
     [document.querySelector('.graph-controls'),$('phone-zoom')]
   ].map(([element,parent])=>{
     const marker=document.createComment(element.id||element.className);

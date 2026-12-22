@@ -2,6 +2,7 @@ import { categories,relationships,cases,nodes,edges,sources } from './data.js';
 import {buildTimelineEvents} from './timeline.js';
 import { connectionModes,validateRange } from './reporting.js';
 import { normalizeConnectionDistance } from './exploration.js';
+import {linkLimit} from './map-limits.js';
 import {normalizeTags} from './tags.js';
 import {normalizeColorMode} from './party-colors.js';
 import {normalizeIssues} from './record-issues.js';
@@ -34,6 +35,8 @@ export function encodeState(base,state,releaseId) {
   if(state.customStart)values.startOnly='1';
   if(state.cityIntro)values.intro='city';
   if(state.connectionDistance!=null)values.distance=normalizeConnectionDistance(state.connectionDistance);
+  if(linkLimit(state.linkLimit)!=='all')values.linkLimit=state.linkLimit;
+  if(state.canvasMode==='steps')values.canvasMode='steps';
   values.colors=normalizeColorMode(state.colorMode);
   if(state.pinnedIds?.size)values.pins=[...state.pinnedIds].sort().join(',');
   if(state.pinOverview&&state.view==='network'&&state.research?.steps.length)values.pinsView='1';
@@ -64,6 +67,8 @@ export function decodeState(base,defaults) {
   state.projectId=p.get('project')||'';
   state.projectStep=state.projectId?(p.get('step')||''):'';
   state.connectionDistance=normalizeConnectionDistance(p.has('distance')?p.get('distance'):defaults.connectionDistance);
+  state.linkLimit=linkLimit(p.get('linkLimit'));
+  state.canvasMode=p.get('canvasMode')==='steps'?'steps':'links';
   state.colorMode=normalizeColorMode(p.has('colors')?p.get('colors'):defaults.colorMode);
   state.pinnedIds=new Set((p.get('pins')||'').split(',').filter(Boolean));
   state.requestedResearch=(p.get('research')||'').split('|').filter(Boolean).map(value=>{const split=value.indexOf(':');return {kind:value.slice(0,split),id:value.slice(split+1),note:''};});

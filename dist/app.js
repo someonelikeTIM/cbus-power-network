@@ -1,7 +1,7 @@
 import { meta, nodes, edges, sources, categories, relationships, cases, evidenceStatuses } from './data.js';
 import {mountCanvasContextMenu} from './canvas-context-menu.js';
 import { filterGraph, shortestPath, matches, normalize } from './core.js';
-import { seedExploration,exploredGraph,branchExploration,nodeNeighborhood,transitionCamera,normalizeConnectionDistance,connectionNeighborhood } from './exploration.js';
+import { seedExploration,exploredGraph,branchExploration,nodeNeighborhood,transitionCamera,connectionNeighborhood } from './exploration.js';
 import {partyColors,knownParty,connectionParty,normalizeColorMode} from './party-colors.js';
 import { repositoryURL } from './project-links.js';
 import { startingConnections,pathForeground,revealedPathPositions } from './exploration-paths.js';
@@ -31,6 +31,7 @@ import {bucketLayout,selectionGraph,segmentInBox,circleInBox,dollarLabel,wheelZo
 import {networkPositions,frameNetwork,entityFocusCamera,networkStyle,showNetworkLabel,connectedCanvas,directConnections,labelPlacements,appendWalk,walkConnection,orbitalBranch,explorationSpace,clearNodeCamera,resizeCamera} from './desktop-network.js';
 import {frameViewport,resizeDestination,pointBox} from './desktop-network.js';
 import {mountMapReader} from './map-reader.js';
+import {allStepPosition,stepPosition,stepChoice,limitConnections} from './map-limits.js';
 
 const $ = id => document.getElementById(id);
 const campaignMoneyUI=mountCampaignMoney({openEntity:id=>{resetFilters(false);toggleNode(id);state.detailsOpen=true;render();}});
@@ -57,7 +58,7 @@ const markerEls = new Map();
 const caseNodes = new Set(edges.filter(e => e.caseId).flatMap(e => [e.source, e.target]));
 const svgNS = 'http://www.w3.org/2000/svg';
 const state = { view: 'network', caseId: 'all', categories: new Set(Object.keys(categories)), relationships: new Set(Object.keys(relationships)), history: true, query: '', selected: null, focus: false, path: null, labels: 'auto' };
-Object.assign(state,{connectionMode:'all',from:'',to:'',includeUncertain:true,mapMode:'explore',exploreRoot:'',exploredIds:new Set(),explorationSeeds:new Set(),openNodes:new Set(),startingIds:new Set(),customStart:true,detailsOpen:false,connectionDistance:1});
+Object.assign(state,{connectionMode:'all',from:'',to:'',includeUncertain:true,mapMode:'explore',exploreRoot:'',exploredIds:new Set(),explorationSeeds:new Set(),openNodes:new Set(),startingIds:new Set(),customStart:true,detailsOpen:false,connectionDistance:1,linkLimit:'all',canvasMode:'links'});
 state.pinnedIds=new Set();state.pinnedEdgeIds=new Set();state.research=emptyResearch();
 state.trailNodes=new Set();state.trailEdges=new Set();state.collapsedNodes=new Set();
 state.walk=[];state.pinOverview=false;state.pinFrame=null;state.showDirect=false;state.orbitIds=new Set();
@@ -119,7 +120,7 @@ function startOver(){
   settleExpansion(false);stopCameraMotion();hideTagPreview();hideEntityTooltip();emphasizeConnection(null);
   rememberView('home');
   resetFilters(false);
-  Object.assign(state,{view:'network',mapMode:'explore',customStart:true,cityIntro:false,connectionDistance:1,exploreRoot:'',startingIds:new Set(),explorationSeeds:new Set(),exploredIds:new Set(),openNodes:new Set(),
+  Object.assign(state,{view:'network',mapMode:'explore',customStart:true,cityIntro:false,connectionDistance:1,linkLimit:'all',canvasMode:'links',exploreRoot:'',startingIds:new Set(),explorationSeeds:new Set(),exploredIds:new Set(),openNodes:new Set(),
     walk:[],trailNodes:new Set(),trailEdges:new Set(),collapsedNodes:new Set(),projectId:'',projectStep:'',projectPlace:null,path:null,selected:null,detailsOpen:false,
     pinOverview:false,pinFrame:null,focus:false,focusEntity:'',focusType:'',showDirect:false});
   networkReturn=null;pathContext=null;pathScope='';pathSubmitted=false;
@@ -257,6 +258,7 @@ function scopeProject(project,place=null){
   state.startingIds=new Set();state.exploredIds=new Set(project.route.nodes);state.openNodes=new Set();
   state.pinOverview=false;state.pinFrame=null;state.focusEntity='';state.focusType='';
   state.walk=[];state.trailNodes.clear();state.trailEdges.clear();state.collapsedNodes.clear();state.orbitIds.clear();
+  state.linkLimit='all';
   state.path={nodes:[...project.route.nodes],edges:[...project.route.edges]};state.detailsOpen=true;
   if(place){
     for(const [id,x,y] of place.positions)if(project.route.nodes.includes(id))positions.set(id,{x,y});
@@ -287,7 +289,39 @@ function arrangeCityIntro(){
   }
   miniSignature='';
 }
+let scopedMap=null;
 function networkGraph(){
+  scopedMap=unlimitedMap();
+  const selected=state.selected;
+  const roots=[selected?.kind==='node'?selected.id:'',...visibilityRoots(scopedMap)];
+  if(!roots.some(Boolean))roots.push(visibilityAnchor(scopedMap,[state.exploreRoot,topicRoots[state.caseId]]));
+  const first=[selected?.kind==='edge'?selected.id:'',...(state.path?.edges||[]),...state.multiEdges,...state.pinnedEdgeIds];
+  // Keep the path and pin anchors intact even when a reader hides some lines.
+  return limitConnections(scopedMap,state.linkLimit,roots,first,!!(scopedMap.pinNetwork||state.path));
+}
+
+function syncCanvasLimit(){
+  const range=$('canvas-limit-range'), output=$('canvas-limit-value');
+  const count=scopedMap?.edges.length||0, stepMode=state.canvasMode==='steps';
+  $('canvas-limit-mode').value=state.canvasMode;
+  range.disabled=stepMode?!baseGraph().edges.length:count<2;
+  range.max=String(stepMode?allStepPosition:Math.max(1,count));
+  const depth=state.path||scopedMap?.pinNetwork||scopedMap?.cityIntro?1:state.connectionDistance;
+  const value=stepMode?stepPosition(depth):state.linkLimit==='all'?count:Math.min(count,state.linkLimit);
+  range.value=String(Math.max(1,value));
+  const all=value===Number(range.max);
+  const amount=value.toLocaleString('en-US'), total=count.toLocaleString('en-US');
+  const description=stepMode?(all?'All steps':value+(value===1?' step':' steps')):
+    (all?'All '+total:amount+' of '+total)+' visible links';
+  range.setAttribute('aria-label',stepMode?'Connection steps':'Visible connections');
+  range.setAttribute('aria-valuetext',description);
+  output.textContent=stepMode?(all?'ALL':amount):(all?'ALL · '+total:amount+' / '+total);
+  range.title=description;
+  $('canvas-limit-help').textContent=stepMode
+    ? 'Show links by distance from the starting point. Moving this slider exits path or pin views.'
+    : 'Limit lines in the current map. Move to the right end for all links. Choose Steps to expand the map.';
+}
+function unlimitedMap(){
   if(state.pinOverview&&state.research.steps.length){
     hiddenByDistance=0;
     return {...networkForPins({nodes,edges},currentResearch().pinnedEntities,state.pinnedEdgeIds),pinNetwork:true,matches:[]};
@@ -315,7 +349,7 @@ function showAllPins(){
   if(state.view!=='network')navigateSection('network');
   settleExpansion(false);
   if(!state.pinOverview){
-    rememberView();state.pinFrame={camera:{...camera},dimensions:{...dimensions}};state.pinOverview=true;
+    rememberView();state.pinFrame={camera:{...camera},dimensions:{...dimensions}};state.pinOverview=true;state.linkLimit='all';
   }
   desk.dismiss();render();moveCamera(fittedCamera());
 }
@@ -426,7 +460,8 @@ function renderMapScope(){
 
   const roots=visibilityRoots(connectedCanvas(baseGraph()));document.querySelector('.distance-control').hidden=false;
   $('connection-distance').disabled=!baseGraph().nodes.length;
-  $('connection-distance').value=state.connectionDistance==='all'?'7':String(state.connectionDistance);
+  $('connection-distance').value=String(stepPosition(state.connectionDistance));
+  if(state.view==='network')syncCanvasLimit();
   $('connection-distance').setAttribute('aria-valuetext',state.connectionDistance==='all'?'Show all':state.connectionDistance+' connection step'+(state.connectionDistance===1?'':'s'));
   $('distance-value').textContent=state.connectionDistance==='all'?'Show all':state.connectionDistance===1?'1 · Direct links':state.connectionDistance+' steps';
   $('distance-summary').textContent=graph.pinNetwork?'The pin overview includes every research pin.':state.path?'Showing the selected path. Choose an entity to adjust visibility.':roots.length?(state.connectionDistance==='all'?'All entities in the current filters.':state.connectionDistance+' connection step'+(state.connectionDistance===1?'':'s')+' from '+roots.map(id=>nodeById.get(id).name).join(' + ')+'.')+' '+graph.nodes.length+' entities shown.':'Choose an entity to adjust visibility, or show all.';
@@ -459,7 +494,7 @@ function showExplorationPath(route,startingIds=null,{trace=true}={}){
   const trail=extendTrail({nodes:state.trailNodes,edges:state.trailEdges},{nodes,edges},{path:route});state.trailNodes=trail.nodes;state.trailEdges=trail.edges;
   state.pinOverview=false;state.pinFrame=null;
   if(startingIds)state.startingIds=new Set(startingIds);
-  state.query='';desk.dismiss();state.selected=null;state.focus=false;state.path=route;
+  state.query='';desk.dismiss();state.selected=null;state.focus=false;state.path=route;state.linkLimit='all';
   state.customStart=false;state.multiNodes.clear();state.multiEdges.clear();
   if(trace)state.walk=route.nodes.map((id,i)=>({id,via:i?route.edges[i-1]:''}));
   state.tags.clear();render(true);
@@ -591,7 +626,7 @@ function applyCaseLayout(){settleExpansion(false);}
 function setCase(id,{keepRecord=false}={}) {
   desk.dismiss();
   state.customStart=id==='campaigns2026';
-  state.caseId = id; state.mapMode=id==='campaigns2026'?'full':'explore';state.exploredIds=new Set();state.exploreRoot=topicRoots[id]||'city';state.query='';$('search').value='';$('list-search').value='';state.path=null;
+  state.caseId = id; state.linkLimit='all'; state.mapMode=id==='campaigns2026'?'full':'explore';state.exploredIds=new Set();state.exploreRoot=topicRoots[id]||'city';state.query='';$('search').value='';$('list-search').value='';state.path=null;
   if(!keepRecord){state.selected=null;state.focus=false;}
   $('topic-select').value=id;
   $('graph-title').textContent = id === 'money' ? 'Money & control' : id === 'all' ? 'Columbus network' : cases[id].title;
@@ -902,7 +937,7 @@ function ensureFocusVisible(anchor){
 function mapObstacles(){
   const canvas=$('canvas-area').getBoundingClientRect();
   const panels=desk.phone?[...document.querySelectorAll('#phone-sheet,#phone-menu,#phone-search,#phone-notice,#phone-map-controls')]:[$('map-status'),document.querySelector('.graph-controls')];
-  panels.push($('map-actions'),$('map-prompt'));
+  panels.push($('map-actions'),$('map-prompt'),$('canvas-limit'));
   if($('desk-body').dataset.dock==='floating')panels.push($('record-dock'));
   return panels.filter(el=>el.getClientRects().length).map(el=>{
     const r=el.getBoundingClientRect();
@@ -1500,8 +1535,9 @@ function render(refit = false) {
   if(state.view==='network')graph=networkGraph();
   else if(!desk.phone||!graph)graph=filterGraph(state);
   if(state.view==='network'&&!graph.pinNetwork){
-    state.multiNodes=new Set([...state.multiNodes].filter(id=>graph.nodes.some(node=>node.id===id)));
-    state.multiEdges=new Set([...state.multiEdges].filter(id=>graph.edges.some(edge=>edge.id===id)));
+    const selectionScope=scopedMap||graph;
+    state.multiNodes=new Set([...state.multiNodes].filter(id=>selectionScope.nodes.some(node=>node.id===id)));
+    state.multiEdges=new Set([...state.multiEdges].filter(id=>selectionScope.edges.some(edge=>edge.id===id)));
   }
   renderIndirectRoutes();renderGraph(false); renderInspector(); decorateInspector();renderMapScope();renderQuickMenu();updateRecordMenu();
   if(state.view!=='network'){renderLibrary();renderWalk();}
@@ -1729,7 +1765,7 @@ function scopeToConnection(edge){
   state.query='';state.tags.clear();state.pinOverview=false;state.pinFrame=null;
   state.focus=false;state.focusType='';state.showDirect=false;state.bucketMode=false;state.bucketIds=null;
   state.customStart=false;state.mapMode='explore';state.exploreRoot=edge.source;
-  state.startingIds=new Set([edge.source,edge.target]);state.path={nodes:[...state.startingIds],edges:[edge.id]};
+  state.startingIds=new Set([edge.source,edge.target]);state.path={nodes:[...state.startingIds],edges:[edge.id]};state.linkLimit='all';
   state.walk=walkConnection(state.walk,edge);
   for(const id of state.startingIds){state.trailNodes.add(id);state.explorationSeeds.add(id);}
   state.trailEdges.add(edge.id);state.selected={kind:'edge',id:edge.id};state.detailsOpen=true;
@@ -1769,6 +1805,7 @@ function clearFilterControls(){
   syncReportingControls();render();
 }
 function resetFilters(doRender = true) {
+  state.linkLimit='all';
   state.showDirect=false;state.cityIntro=false;
   state.multiNodes.clear();state.multiEdges.clear();state.bucketMode=false;state.bucketIds=null;
   state.categories = new Set(Object.keys(categories)); state.relationships = new Set(Object.keys(relationships)); state.history = true; state.query = ''; state.selected = null; state.path = null; state.focus = false;
@@ -1995,16 +2032,35 @@ document.addEventListener('focusin',event=>{const button=event.target.closest('[
 document.addEventListener('focusout',event=>{if(event.target===tagPreviewOwner)hideTagPreview();});
 window.addEventListener('scroll',()=>{if(previewTag)hideTagPreview();},true);
 
-$('path-form').addEventListener('input',()=>{
+function pathDepth(){
+  return stepChoice($('path-depth').value);
+}
+function syncPathDepth(){
+  const depth=pathDepth();
+  $('path-depth-value').textContent=depth==='all'?'ALL':String(depth);
+  $('path-depth').setAttribute('aria-valuetext',depth==='all'?'All separations':depth+(depth===1?' separation':' separations'));
+}
+$('path-form').addEventListener('input',event=>{
+  if(event.target.id==='path-depth'){
+    syncPathDepth();
+    if(pathSubmitted)$('path-form').requestSubmit();
+    else scheduleWorkspaceState();
+    return;
+  }
   pathSubmitted=false;$('path-result').replaceChildren();scheduleWorkspaceState();
 });
 $('path-form').addEventListener('submit', event => {
   event.preventDefault();pathSubmitted=true;scheduleWorkspaceState();const available=baseGraph(),resolve=value=>available.nodes.find(node=>normalize(node.name)===normalize(value)||node.id===value)?.id;
   const from=resolve($('path-from').value),to=resolve($('path-to').value);
   if(!from||!to||from===to){$('path-result').innerHTML='<p class="path-result" role="alert">Choose two different entities from the suggestions.</p>';return;}
-  const routes=findPaths(available,from,to,{directed:$('path-directed').checked});
-  if(!routes.length){$('path-result').innerHTML='<p class="path-result">No route found within six steps and the current case, mode, direction and dates. Longer paths may exist.</p>';return;}
-  $('path-result').innerHTML=routes.map((route,index)=>`<div class="path-result"><strong>Route ${index+1} · ${route.edges.length} ${route.edges.length===1?'link':'links'}</strong><p>${escape(route.edges.length===1?'Recorded link period: '+edgeById.get(route.edges[0]).period:'Overlapping date range: '+overlapLabel(route.dates.status))}</p>${route.nodes.map((id,i)=>`${i?`<div class="path-edge-label">${escape(edgeById.get(route.edges[i-1]).type)} · ${escape(readerField(edgeById.get(route.edges[i-1]),'label'))}<br>${escape(edgeById.get(route.edges[i-1]).period)} · ${escape(evidenceStatuses[edgeById.get(route.edges[i-1]).status])}</div>`:''}<div class="path-hop"><button data-node-detail="${id}">${escape(nodeById.get(id).name)}</button></div>`).join('')}<button class="explore-button path-show-button" data-show-route="${index}">Show this path</button> <button class="small-link" data-packet-route="${index}">Download path data</button></div>`).join('')+'<p>Up to three routes, at most six steps. </p>';
+  const maxDepth=pathDepth();
+  const routes=findPaths(available,from,to,{directed:$('path-directed').checked,maxDepth});
+  if(!routes.length){
+    const scope=maxDepth==='all'?'No route found in the current filters and direction.':
+      'No route within '+maxDepth+(maxDepth===1?' step.':' steps.')+' Move to ALL to search every separation.';
+    $('path-result').innerHTML='<p class="path-result">'+scope+'</p>';return;
+  }
+  $('path-result').innerHTML=routes.map((route,index)=>`<div class="path-result"><strong>Route ${index+1} · ${route.edges.length} ${route.edges.length===1?'link':'links'}</strong><p>${escape(route.edges.length===1?'Recorded link period: '+edgeById.get(route.edges[0]).period:'Overlapping date range: '+overlapLabel(route.dates.status))}</p>${route.nodes.map((id,i)=>`${i?`<div class="path-edge-label">${escape(edgeById.get(route.edges[i-1]).type)} · ${escape(readerField(edgeById.get(route.edges[i-1]),'label'))}<br>${escape(edgeById.get(route.edges[i-1]).period)} · ${escape(evidenceStatuses[edgeById.get(route.edges[i-1]).status])}</div>`:''}<div class="path-hop"><button data-node-detail="${id}">${escape(nodeById.get(id).name)}</button></div>`).join('')}<button class="explore-button path-show-button" data-show-route="${index}">Show this path</button> <button class="small-link" data-packet-route="${index}">Download path data</button></div>`).join('')+'<p>Up to three routes. '+(maxDepth==='all'?'All separations searched.':'Limit of '+maxDepth+(maxDepth===1?' step.':' steps.'))+'</p>';
   $('path-result').querySelectorAll('[data-show-route]').forEach(button=>button.addEventListener('click',()=>{desk.closeTool(false);showExplorationPath(routes[Number(button.dataset.showRoute)],[from,to]);}));
   $('path-result').querySelectorAll('[data-packet-route]').forEach(button=>button.addEventListener('click',()=>{const route=routes[Number(button.dataset.packetRoute)];downloadJSON(evidencePacket({kind:'path',...route}),'path-'+release.releaseId+'.json');}));
 });
@@ -2074,7 +2130,7 @@ window.addEventListener('resize',positionDataDownload);
 try{if(window.parent!==window)window.parent.addEventListener('scroll',positionDataDownload,{passive:true});}catch{}
 for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
 function syncLabelDensity(){$('label-toggle').querySelectorAll('input').forEach(input=>input.checked=input.value===state.labels);}
-function syncReportingControls(){syncLabelDensity();$('connection-mode').value=state.connectionMode;$('valid-from').value=state.from;$('valid-to').value=state.to;$('include-uncertain').checked=state.includeUncertain;$('connection-distance').value=state.connectionDistance==='all'?'7':String(state.connectionDistance);$('canvas-color-mode').value=state.colorMode;}
+function syncReportingControls(){syncLabelDensity();$('connection-mode').value=state.connectionMode;$('valid-from').value=state.from;$('valid-to').value=state.to;$('include-uncertain').checked=state.includeUncertain;$('connection-distance').value=String(stepPosition(state.connectionDistance));$('canvas-color-mode').value=state.colorMode;}
 function keepMapPreference(key,value){
   if(state.view==='network'||!networkReturn)return;
   const query=new URLSearchParams(networkReturn.query);
@@ -2084,16 +2140,44 @@ function keepMapPreference(key,value){
 }
 function setCanvasDistance(distance,{remember=true}={}){
   if(remember){settleExpansion(false);rememberView();}
+  state.linkLimit='all';
   state.connectionDistance=distance;keepMapPreference('distance',distance);
   const available=connectedCanvas(baseGraph());
   if(distance!=='all'&&!visibilityRoots(available).length){const root=visibilityAnchor(available,[state.selected?.kind==='node'?state.selected.id:'',state.exploreRoot,topicRoots[state.caseId]]);state.exploreRoot=root;state.startingIds=new Set(root?[root]:[]);}
   state.pinOverview=false;state.pinFrame=null;state.path=null;state.showDirect=false;state.customStart=false;state.mapMode='full';state.bucketIds=null;
   state.cityIntro=false;render(true);syncReportingControls();
 }
+// One undo point per gesture, not one for each intermediate value.
+let adjustingLimit=false, limitFrame=0;
+function applyCanvasLimit(){
+  limitFrame=0;
+  const value=Number($('canvas-limit-range').value);
+  const remember=!adjustingLimit;
+  adjustingLimit=true;
+  if(state.canvasMode==='steps'){
+    setCanvasDistance(stepChoice(value),{remember});
+    return;
+  }
+  if(remember){settleExpansion(false);rememberView();}
+  state.linkLimit=value>=(scopedMap?.edges.length||0)?'all':value;
+  // Changing the line count does not move the camera or re-lay out the map.
+  render();
+}
+$('canvas-limit-mode').addEventListener('change',event=>{
+  state.canvasMode=event.target.value;
+  syncCanvasLimit();syncURL();
+});
+$('canvas-limit-range').addEventListener('input',()=>{
+  if(!limitFrame)limitFrame=requestAnimationFrame(applyCanvasLimit);
+});
+$('canvas-limit-range').addEventListener('change',()=>{
+  if(limitFrame){cancelAnimationFrame(limitFrame);applyCanvasLimit();}
+  adjustingLimit=false;
+});
 let changingDistance=false;
 $('connection-distance').addEventListener('input',()=>{
   const value=$('connection-distance').value;
-  setCanvasDistance(value==='7'?'all':normalizeConnectionDistance(value),{remember:!changingDistance});changingDistance=true;
+  setCanvasDistance(stepChoice(value),{remember:!changingDistance});changingDistance=true;
 });
 $('connection-distance').addEventListener('change',()=>{changingDistance=false;});
 $('distance-show-all').addEventListener('click',()=>setCanvasDistance('all'));
@@ -2157,7 +2241,7 @@ function openOverview(intro){
   if(intro||isEmptyStart())resetFilters(false);
   Object.assign(state,{pinOverview:false,pinFrame:null,focus:false,focusEntity:'',focusType:'',
     showDirect:false,selected:null,detailsOpen:false,path:null,query:'',cityIntro:intro,
-    customStart:intro,mapMode:intro?'explore':'full',connectionDistance:intro?1:'all',
+    customStart:intro,mapMode:intro?'explore':'full',connectionDistance:intro?1:'all',linkLimit:'all',
     startingIds:new Set(),explorationSeeds:new Set(),exploredIds:new Set(),openNodes:new Set(),
     exploreRoot:'',bucketIds:null});
   state.tags.clear();state.multiNodes.clear();state.multiEdges.clear();
@@ -2186,7 +2270,7 @@ function workspaceSnapshot(){
     ...(state.projectId&&state.projectPlace?{projectPlace:state.projectPlace}:{}),
     ...(state.pinOverview&&state.pinFrame?{pinFrame:state.pinFrame}:{}),
     ...(pathContext!==null?{pathFinder:{from:$('path-from').value,to:$('path-to').value,
-      directed:$('path-directed').checked,submitted:pathSubmitted}}:{}),
+      directed:$('path-directed').checked,maxDepth:pathDepth(),submitted:pathSubmitted}}:{}),
     ...(networkReturn&&state.view!=='network'?{returnMap:networkReturn}:{}),
     interaction:{orbitIds:[...state.orbitIds],walk:state.walk.map(step=>({...step})),showDirect:state.showDirect,
       entities:[...state.multiNodes],connections:[...state.multiEdges],bucketIds:state.bucketIds?[...state.bucketIds]:null},
@@ -2241,6 +2325,8 @@ function restoreWorkspaceView(input,{keepUndo=false}={}){
   pathContext=null;pathScope='';pathSubmitted=false;
   if(saved.pathFinder||saved.desk?.active==='path'){
     openPathFinder(false);
+    $('path-depth').value=String(stepPosition(saved.pathFinder?.maxDepth??'all'));
+    syncPathDepth();
     if(saved.pathFinder){
       $('path-from').value=saved.pathFinder.from;$('path-to').value=saved.pathFinder.to;
       $('path-directed').checked=saved.pathFinder.directed;

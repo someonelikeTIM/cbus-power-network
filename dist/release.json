@@ -1,11 +1,11 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-22-lordstown",
+    "releaseId": "2026-12-22-lordstown-freight",
     "status": "published",
     "preparedOn": "2026-12-22",
-    "publishedAt": "2026-12-22T19:25:49Z",
-    "dataRevision": 34,
+    "publishedAt": "2026-12-22T20:50:02Z",
+    "dataRevision": 35,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
@@ -50,9 +50,16 @@
       "ls-green",
       "ls-parent",
       "ls-cimc",
-      "ls-list"
+      "ls-list",
+      "ls-fsgt",
+      "ls-szqi",
+      "ls-ethics",
+      "ls-law-102-03",
+      "ls-mayor-advice",
+      "ls-correspondence",
+      "ls-notify"
     ]
   },
-  "inputFingerprint": "e36d8bb0b17113b7477f881504cdcafaecb6fa5f11facecc37431645be9cac62",
-  "manifest": "downloads/2026-12-22-lordstown/manifest.json"
+  "inputFingerprint": "6927053b370e52af061e58ef898a333db0af5c640dcc36f343492d7f50e7e008",
+  "manifest": "downloads/2026-12-22-lordstown-freight/manifest.json"
 }
