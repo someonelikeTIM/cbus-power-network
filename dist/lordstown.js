@@ -14,7 +14,7 @@ export const lordstownEntities = [
   entity('lordstown-bpa', 'Lordstown Board of Public Affairs', 'institution', 'Village utility board',
     'The board recommended the master funding agreement on September 30, 2026. The signed resolution accompanies the ordinance.', 'agreement', 8300, 1730),
   {...entity('jackie-woodward', 'Jackie Woodward', 'politician', 'Lordstown mayor',
-    'Woodward abstained from the 2025 site-plan vote, citing a conflict. The transcript does not give its basis. She later presided over a separate 6–0 council vote.', 'officials plan oct5', 8710, 450, ['Jaclyn Woodward']),
+    'Woodward signed a site review order eight weeks before citing a conflict and abstaining on September 16, 2025. Her later remarks describe discussions about funding. The records do not identify her interest or establish a violation.', 'officials foxconn-packet plan brown-call oct5', 8710, 450, ['Jaclyn Woodward']),
     party: 'Democratic',
     partyAffiliation: {party:'Democratic', sourceIds:['ls-officials'], period:'2024–2027 term',
       locator:'Officeholder details, PDF p. 8, office 189, party column', checkedOn:'2026-12-22',
@@ -91,7 +91,7 @@ export const lordstownEntities = [
   entity('chris-kogelnik', 'Chris Kogelnik', 'person', 'Village engineer with Verdantas',
     'Kogelnik reviewed plans for the village. In September 2026 he asked how the project would move materials from Long Beach to Lordstown.', 'plan pilot', 7870, 1300),
   entity('phil-mcauley', 'Phil McAuley', 'person', 'SoftBank representative at the September council meeting',
-    'McAuley spoke for SoftBank at the meeting. He and the village solicitor disagreed over whether a document allowed him to make binding statements.', 'pilot', 9120, 30),
+    'McAuley spoke for SoftBank at the meeting. He and the village solicitor disagreed over whether a document allowed him to make binding statements.', 'pilot', 9950, 30),
   entity('great-way-trading', 'Great Way Trading & Transportation, Inc.', 'corporation', 'Arrival notice contact on three bills',
     'Three refrigeration records identify Great Way as the party to notify. The records do not show that it picked up, transported or received the equipment.', 'trade notify', 12000, 450, ['Great Way Trading and Transportation']),
   entity('four-season-logistics', 'Four Season Logistics Corporation', 'corporation', 'Shipping company listed under FSGT',
@@ -293,12 +293,14 @@ export const lordstownConnections = [
       {day:'2026-06-10',role:'Notice published',context:'This listing concerns the named parent. It does not establish a military role at the Ohio site or a violation by any project participant.'}))
 ];
 
-// The six questions are leads, never claims about the missing documents or their contents.
-function question(id, question, parties, keys, missingDocument, holder, identifiers, dateRange, note, requested = true) {
+export {entity as lordstownEntity, link as lordstownLink};
+
+// Each lead records a question and a request, separate from the underlying claims.
+function question(id, question, parties, keys, missingDocument, holder, identifiers, dateRange, note) {
   return {
     id:'lead-ls-'+id, question, entityIds:parties.split(' '), sourceIds:sources(keys), missingDocument,
     holder, identifiers, dateRange, status:'open', lastAttempt:'2026-12-22', resultingRecordIds:[],
-    note:(requested?'Records requested by email December 22, 2026. ':'') + note
+    note:'Records requested by email December 22, 2026. ' + note
   };
 }
 export const lordstownLeads = [
@@ -306,7 +308,7 @@ export const lordstownLeads = [
     'lordstown-plan lordstown-pilot lordstown-planning','plan pilot review follow zoning ord40',
     'Issued permit and revisions, site inspection notes, meeting summary, written determination, fee receipts and any waiver',
     'Lordstown Clerk and Planning and Zoning',['September 16, 2025 approval','November 9 commission minutes','November 16 engineer report'],'September 2025–December 2026',
-    'A discussion of expiration or waiver is insufficient to establish the outcome.'),
+    'Planning offered inspection or mailed copies with a $150 deposit. We requested the permit and any written ruling by email first. No charge was authorized.'),
   question('inspection','When did county inspectors first record foundation work on the showroom?',
     'lordstown-site lordstown-pilot','plan epa review april',
     'Building permit register, footing and foundation inspections, occupancy and stop-work notices',
@@ -318,10 +320,10 @@ export const lordstownLeads = [
     'Lordstown Clerk, Finance and Board of Public Affairs',['2026-5','2026-14','57-2026','60-2026','70-2026'],'October 2025–December 2026',
     'Resolve overlap before adding authorizations. Separate eligible infrastructure administration from zoning work.'),
   question('recusal','What interest did the mayor identify when she abstained and which decisions did it cover?',
-    'jackie-woodward lordstown-plan lordstown-water','plan pilot oct5 agreement law-733-24 law-731-14 ethics law-102-03 mayor-advice',
+    'jackie-woodward lordstown-plan lordstown-water','plan foxconn-packet brown-call pilot oct5 agreement law-733-24 law-731-14 ethics law-102-03 mayor-advice',
     'Written disclosures, recusal statements and nonprivileged determinations specific to these proceedings',
     'Lordstown Clerk and Planning Commission',['September 16, 2025 vote','September 21, 2026 funding discussion','Ordinance 57-2026'],'September 2025–December 2026',
-    'The mayor asked about the agreement before the vote. The record does not establish that the earlier conflict covered the later matter.'),
+    'The commission reported no records answering this request. The clerk’s own coverage remains unresolved. The nature and timing of the interest are unknown.'),
   question('fill','Who offered fill from the former factory, on what terms and was it accepted?',
     'lordstown lordstown-site','meeting',
     'Written offer and terms, correspondence, acceptance or rejection, testing and haul receipts',
@@ -329,7 +331,12 @@ export const lordstownLeads = [
     'The origin of the material does not identify its donor or establish a connection to the pilot.'),
   question('destination','Where did the cargo go after the ocean leg?',
     'skyvault skyvault-freight one-shipping zim-shipping great-way-trading four-season-logistics shenzhen-hanki its-long-beach','pilot zim one10 one12 trade batteries halt fsgt szqi notify its',
-    'The logistics plan offered to the village, gate receipts, onward bills, signed receipts, diversions, returns and three additional master bill numbers',
-    'Village engineer, shipper, forwarders, consignee and property owner',['September 21 presentation, pp. 11 and 15','ZIM Coral 13E','ONE Friendship 013E','SZQIHKYTN2611016, 017, 018'],'September–December 2026',
-    'The three code or notice matches identify possible sources. No inland carrier or receiver was verified. No separate request for the logistics plan has been sent.',false)
+    'Any logistics plan or slides, records of completed pilot deliveries or removals, and notices of a pause, diversion or return held by the village',
+    'Village Clerk, Planning and Zoning, engineer and Streets',['September 21 presentation, pp. 11 and 15','ZIM Coral 13E','ONE Friendship 013E','SZQIHKYTN2611016, 017, 018'],'September–December 2026',
+    'We have not confirmed inland receipt. Three additional master bill numbers remain unknown. No private freight records were requested.'),
+  question('early-funding','Which site review orders were signed, and who had authority in the funding talks?',
+    'jackie-woodward shane-brown-foxconn foxconn-review-order foxconn-funding lordstown-water','foxconn-packet july-vote brown-assurance brown-call pilot agreement',
+    'Executed agreement counterparts, signed July review orders, vouchers or reimbursements, existing records of specific funding calls and written corporate authorization',
+    'Village Clerk, Mayor’s Office, Planning and Zoning and Board of Public Affairs',['38-2025','2025-7','August 5, 2025 and March 17, 2026 board discussions','September 21, 2026 council meeting'],'July 2025–October 2026',
+    'The village signature does not establish that Foxconn signed the master agreement. Match both motions to individual orders before comparing costs.')
 ];

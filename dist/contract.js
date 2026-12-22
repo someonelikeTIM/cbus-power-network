@@ -16,7 +16,7 @@ import {investigationSources} from './investigation-records.js';
 import {lordstownDocuments} from './lordstown-sources.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-22-long-beach',status:'published',preparedOn:'2026-12-22',publishedAt:'2026-12-22T21:04:37Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:lordstownDocuments.map(source=>source.id) };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-22-lordstown-contracts',status:'published',preparedOn:'2026-12-22',publishedAt:'2026-12-22T21:43:49Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:lordstownDocuments.map(source=>source.id) };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;
@@ -89,6 +89,11 @@ export function evidencePacket(selection,graph={nodes,edges}) {
   else if(kind==='source')chosen=graph.edges.filter(e=>e.sourceIds.includes(id));
   else if(kind==='event')chosen=edges.filter(e=>all.events.find(v=>v.id===id)?.edgeIds.includes(e.id));
   else if(kind==='path')chosen=edges.filter(e=>selection.edges.includes(e.id));
+    else if(kind==='investigation'){
+      // An investigation can span separate events without implying a route between them.
+      chosen=edges.filter(edge=>edge.reportId===id||selection.related?.includes(edge.id));
+      if(!id||!chosen.some(edge=>edge.reportId===id))throw Error('Unknown investigation');
+    }
   else throw Error('Unknown packet selection');
   const actors=new Set(chosen.flatMap(e=>[e.source,e.target]));if(kind==='node')actors.add(id);
   const output=datasetFor({nodes:nodes.filter(n=>actors.has(n.id)),edges:chosen});

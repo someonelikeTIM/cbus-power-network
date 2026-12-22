@@ -28,6 +28,11 @@ for(const [name,definition]of Object.entries(definitions)){
 await save('packet-m63.json',evidencePacket({kind:'edge',id:'m63'}));
 await save('lordstown-shipments.csv',toCSV(lordstownShipments));
 await save('packet-lordstown.json',evidencePacket({kind:'node',id:'skyvault-freight'}));
+await save('packet-lordstown-contracts.json',evidencePacket({
+  kind:'investigation', id:'lordstown-contracts',
+  related:['ls-mayor','ls-abstention','ls-approval','ls-sale','ls-authority-question','ls-funding-question',
+    'ls-water-vote','ls-signature','ls-water-cost','ls-water-limit','ls-water-builder','ls-review-april','ls-review-october']
+}));
 await save('packet-flock.json',evidencePacket({kind:'edge',id:'e179'}));
 const route=findPaths({nodes,edges},'anduril','city',{directed:false,limit:1})[0];
 if(!route)throw Error('Missing example route');

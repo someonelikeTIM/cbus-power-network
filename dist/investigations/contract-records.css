@@ -1,0 +1,51 @@
+.contract-records .date-bridge {
+  margin:1.6rem 0 .85rem;border-block:1px solid var(--line);padding:1.1rem 0 1.35rem;
+}
+.date-bridge figcaption {font:500 1.35rem/1.24 var(--serif);margin-bottom:1.05rem}
+.date-pair {display:grid;grid-template-columns:minmax(0,1fr) 6.5rem minmax(0,1fr);gap:1.2rem;align-items:center}
+.date-pair>div {font:.98rem/1.45 var(--sans);min-width:0}
+.date-pair span,.date-pair strong {display:block}
+.date-pair span,.calls time {color:var(--scarlet-dark);font:650 .86rem/1.45 var(--sans)}
+.date-pair strong {margin:.2rem 0 .27rem;font:650 1.1rem/1.3 var(--sans)}
+.date-pair .day-count {
+  border-inline:1px solid var(--line);text-align:center;color:var(--muted);
+  font:600 .86rem/1.2 var(--sans);padding:.45rem .2rem;
+}
+.day-count b {display:block;font:500 2.95rem/.97 var(--serif);color:var(--ink)}
+.contract-records :is(.date-pair,.calls,.order-ledger) a {
+  display:inline-block;color:var(--scarlet-dark);font:650 .88rem/1.45 var(--sans);margin:.36rem 0 0;text-decoration:underline;text-underline-offset:.19rem;
+}
+.contract-records :is(.date-pair,.calls,.order-ledger) a:hover {color:var(--scarlet)}
+.calls {list-style:none;margin:1.2rem 0 1.35rem .23rem;padding:0}
+.calls li {
+  position:relative;display:grid;grid-template-columns:8.6rem 1fr;gap:1.2rem;
+  padding:0 0 1.25rem 1.3rem;border-inline-start:2px solid #b1c8cf;
+  font:1rem/1.62 var(--sans);
+}
+.calls li::before {
+  content:"";position:absolute;left:-6px;top:.48rem;width:10px;height:10px;border-radius:50%;
+  background:#225467;outline:3px solid var(--white);
+}
+.calls li:last-child {border-color:transparent;padding-bottom:0}
+.calls time {padding-top:.2rem}
+.order-ledger {
+  display:grid;grid-template-columns:12rem 1fr;margin:1.4rem 0;border-bottom:1px solid var(--line);
+}
+.order-ledger dt,.order-ledger dd {margin:0;padding:1rem 1rem 1rem 0;border-top:1px solid var(--line)}
+.order-ledger dt {font:600 1.2rem/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.order-ledger dt span {display:block;font:500 .83rem/1.4 var(--sans);margin-top:.25rem;color:var(--muted)}
+.order-ledger dd {font:1rem/1.55 var(--sans)}
+@media(max-width:640px) {
+  .date-pair,.calls li,.order-ledger {grid-template-columns:1fr;gap:0}
+  .date-pair .day-count {border-inline:0;border-block:1px solid var(--line);margin:.5rem 0 .9rem;padding-block:.55rem}
+  .day-count b {display:inline;font:600 1.17rem/1.3 var(--sans);margin-right:.25rem}
+  .date-pair .day-count::after {content:" later"}
+  .calls time {padding-top:0;margin-bottom:.25rem}
+  .order-ledger dt {padding-bottom:0}
+  .order-ledger dd {border-top:none;padding:.45rem 0 1rem}
+  .contract-records :is(.date-pair,.calls,.order-ledger) a {display:flex;align-items:center;min-height:44px;margin:0}
+}
+@media print {
+  .contract-records .story-nav {display:none}
+  .date-bridge,.calls li,.order-ledger dt,.order-ledger dd {break-inside:avoid}
+}

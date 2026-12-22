@@ -561,5 +561,170 @@ export const lordstownDocuments = [
     "note": "The terminal operator lists a Pier G address in Long Beach and FIRMS code Y309. The directory identifies the facility. It contains no individual delivery records.",
     "checkedAt": "2026-12-22T21:03:08Z",
     "sha256": "3d8ec1048b538116557503d1bbe288b0a37a050645637ac7bf2f659fc766efaf"
+  },
+  {
+    "id": "ls-pre-water",
+    "title": "Village engineer describes the 12-inch connector",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/January-06-2025.pdf",
+    "date": "2025-01-06",
+    "kind": "Meeting transcript",
+    "note": "Page 4 distinguishes the Hallock Young connector from a separate 24-inch project. It predates the September site vote.",
+    "checkedAt": "2026-12-22T21:09:59Z",
+    "sha256": "f948705369ba169897ed3ba51e299d2a8ecbc8d63271d02aa7dc50938b553e6c"
+  },
+  {
+    "id": "ls-support",
+    "title": "Mayor reports contact with Foxconn over a letter of support",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/May-20-2025-Minutes.pdf",
+    "date": "2025-05-20",
+    "kind": "Meeting transcript",
+    "note": "Pages 4–7 and 13 describe the Hallock Young funding application and Woodward’s report that Foxconn would send a letter.",
+    "checkedAt": "2026-12-22T21:17:14Z",
+    "sha256": "8cd6c2f43424d7a55b05424493c083518f78282a272358f003a454eca01af7bd"
+  },
+  {
+    "id": "ls-contribution",
+    "title": "Woodward says she asked about a contribution to the water project",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/June-3-2025-Minutes.pdf",
+    "date": "2025-06-03",
+    "kind": "Meeting transcript",
+    "note": "Pages 2–4 describe the request for faster work and possible developer funding. No payment is recorded in this exchange.",
+    "checkedAt": "2026-12-22T21:17:18Z",
+    "sha256": "c21b1e1fd40059de3e8d2749a11aff91d8d864b586af5af12fbfab16e7d6bb38"
+  },
+  {
+    "id": "ls-proposal",
+    "title": "Trustees recommend a draft funding agreement with Foxconn EV Property Development",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/July-17-2025-Minutes.pdf",
+    "date": "2025-07-17",
+    "kind": "Meeting transcript",
+    "note": "Pages 2–5 describe direct private contracting, a proposed transfer to the village and the vote on a recommendation. The solicitor described the initial draft as unnegotiated.",
+    "checkedAt": "2026-12-22T21:17:32Z",
+    "sha256": "dc60bddde7cc914a221995cdf1c10a73725e58bfa1d4cdb8e5269bbc3b6a98c6"
+  },
+  {
+    "id": "ls-july-vote",
+    "title": "Council votes on the Foxconn agreement and two site reviews",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/July-21-2025-1.pdf",
+    "date": "2025-07-21",
+    "kind": "Meeting transcript",
+    "note": "Pages 4, 10, 15 and 22–23 cover Ordinance 38-2025 and distinct motions for the general expansion and modular building. Both motions specified a $65,000 limit.",
+    "checkedAt": "2026-12-22T19:05:47Z",
+    "sha256": "7eda74678bbdfd0c57f34c7dc29967dadac6b7eaea5df4e156ec2009c09a1dba"
+  },
+  {
+    "id": "ls-foxconn-packet",
+    "title": "Ordinance 38-2025 and the signed site-plan review order",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/38-2025.pdf",
+    "date": "2025-07-21",
+    "kind": "Signed ordinance and exhibits",
+    "note": "The agreement on pages 3–8 bears village signatures. The displayed Foxconn block is blank. Pages 10–15 cover water engineering. The mayor dated site review order 2025-7 on July 22, page 17.",
+    "checkedAt": "2026-12-22T21:19:39Z",
+    "sha256": "4d303b1684dcd56d2ca6263a883e37e0e449dc9c1b22748fa6de3124078c8fef"
+  },
+  {
+    "id": "ls-brown-assurance",
+    "title": "Board discusses the effect of the ownership change",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/August-5-2025-Minutes.pdf",
+    "date": "2025-08-05",
+    "kind": "Meeting transcript",
+    "note": "Pages 15–16 record the mayor’s report of a conversation with Shane Brown. The solicitor discussed the possible need for a different contracting party.",
+    "checkedAt": "2026-12-22T21:17:39Z",
+    "sha256": "ecafca79913fbb8aae0b29b2ab8a11b283914d8d13cb3cd27ffe8ae7ae73d4ff"
+  },
+  {
+    "id": "ls-brown-call",
+    "title": "Woodward reports her March conversation with Foxconn’s Shane Brown",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/March-17-2026-1.pdf",
+    "date": "2026-03-17",
+    "kind": "Meeting transcript",
+    "note": "Pages 19–22 record Woodward’s account, including a proposed response to overruns. She described the signal work separately.",
+    "checkedAt": "2026-12-22T21:15:49Z",
+    "sha256": "32e8a334b7df70406b5bc0c8ca3fe5e887a4c0a5fd8b108cad33fd5c1c192ff9"
+  },
+  {
+    "id": "ls-negotiations",
+    "title": "Village solicitor explains the competing funding drafts",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/April-7-2026-1.pdf",
+    "date": "2026-04-07",
+    "kind": "Meeting transcript",
+    "note": "Page 15 describes a conference call and the solicitor’s concern about what would happen if the village had to pay for the work.",
+    "checkedAt": "2026-12-22T21:15:53Z",
+    "sha256": "c27501b11e5cae19c26d754cf521fc1770a9cec01989debdbe2555596773eecf"
+  },
+  {
+    "id": "ls-bidding",
+    "title": "The village and the owner considered different contracting arrangements",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/April-21-2026-1.pdf",
+    "date": "2026-04-21",
+    "kind": "Meeting transcript",
+    "note": "Pages 8–9 explain the private contracting proposal, the preference for a familiar signal contractor and the owner’s cost concerns.",
+    "checkedAt": "2026-12-22T21:15:56Z",
+    "sha256": "df8a0f2d5d7e03be75b68496250a40d450256563fd213fcfef7a002e47a75f79"
+  },
+  {
+    "id": "ls-signal-cost",
+    "title": "Traffic signal contractor and price under negotiation",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/May-19-2026-Minutes.pdf",
+    "date": "2026-05-19",
+    "kind": "Meeting transcript",
+    "note": "Pages 9–10 distinguish the company the village wanted for signals from the general contractor the developer preferred.",
+    "checkedAt": "2026-12-22T21:16:01Z",
+    "sha256": "5a3fc36ab60b74036f4fdbb18b67fefea064945227eed42aeb8cf2079b717eeb"
+  },
+  {
+    "id": "ls-pole",
+    "title": "Ordinance 20-2026 · Single highway lighting pole",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/20-2026.pdf",
+    "date": "2026-05-18",
+    "kind": "Signed ordinance and quotation",
+    "note": "The $14,350 limit concerns one highway light at a named intersection. It is separate from the later cap on the eight-signal project.",
+    "checkedAt": "2026-12-22T21:15:22Z",
+    "sha256": "790d5d58071e0126c9e1419f1a7834792103a51b561a3ddc318e47005b4bd49f"
+  },
+  {
+    "id": "ls-changes",
+    "title": "Woodward discusses when Foxconn would need another review",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/June-1-2026-Public-Hearing-1-1.pdf",
+    "date": "2026-06-01",
+    "kind": "Public hearing transcript",
+    "note": "Pages 1–2 identify the public hearing topics. On pages 4–5, the mayor responded to a question about changes to the previously approved plan. This was not a permit ruling.",
+    "checkedAt": "2026-12-22T21:11:29Z",
+    "sha256": "400de912484a18ff158a222c67271dcfa6f4b0dc80574f1d60dbca3fff5ea497"
+  },
+  {
+    "id": "ls-water-discussion",
+    "title": "Solicitor describes discussing water terms with the mayor",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/August-18-2026.pdf",
+    "date": "2026-08-18",
+    "kind": "Meeting transcript",
+    "note": "Pages 9–11 describe discussions about exclusivity and alternate water supplies. A 200,000-gallon figure was a negotiating proposal.",
+    "checkedAt": "2026-12-22T18:24:37Z",
+    "sha256": "f4703d492bb5630a48e814fba314027de96010f6cd3f0ae798e3b55617cbe237"
+  },
+  {
+    "id": "ls-law-307-92",
+    "title": "Ohio Revised Code §307.92 · County contracting authority",
+    "publisher": "Ohio Legislative Service Commission",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-307.92",
+    "date": "1967-12-09",
+    "kind": "Statute · effective date",
+    "note": "This definition refers to contracting for or on behalf of a county or county body. The agreement cites this section in its prevailing-wage clause.",
+    "checkedAt": "2026-12-22T21:19:39Z",
+    "sha256": "6ba02969a0ceb2499e56bf5ebf1168823ed1f6dd08c199504f8a1051c715cbcd"
   }
 ];

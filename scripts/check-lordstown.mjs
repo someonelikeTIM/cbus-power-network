@@ -9,6 +9,7 @@ import {investigations} from '../dist/investigations.js';
 import {lordstownDocuments} from '../dist/lordstown-sources.js';
 import {lordstownConnections, lordstownEntities, lordstownLeads} from '../dist/lordstown.js';
 import {lordstownShipments as bills} from '../dist/lordstown-shipments.js';
+import {contractEntities,contractConnections} from '../dist/lordstown-contracts.js';
 import {parseCSV} from './csv.mjs';
 import {reviewStargateName} from './stargate-evidence.mjs';
 
@@ -79,7 +80,11 @@ for(const [id,value] of [['review-april',31650],['review-october',9800],['fees-2
   assert.equal(edge.timeline.moneyKind,'authorization');
   if(id.startsWith('fees'))assert.match(edge.unit,/per hour/);
 }
-assert.equal(lordstownLeads.filter(l=>l.note.startsWith('Records requested')).length,5);
+assert.equal(lordstownLeads.filter(l=>l.note.startsWith('Records requested')).length,7);
+assert.equal(new Set(lordstownLeads.map(l=>l.id)).size,7);
+assert.deepEqual([...html.matchAll(/<dt>([1-7])\. /g)].map(m=>Number(m[1])),[1,2,3,4,5,6,7]);
+assert.ok(html.includes('Seven requests')&&html.includes('$150 deposit')&&html.includes('The Planning Commission reported'));
+assert.ok(!html.includes('We have no agency determinations'));
 assert.ok(lordstownLeads.every(l=>dataset.leads.some(a=>a.id===l.id&&a.status==='open')));
 for(const [,a] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+a+'"'),a);
 for(const [,anchor,id] of html.matchAll(/anchor=([^"&]+)&amp;record=relationship:([^"&]+)/g)) {
@@ -142,4 +147,52 @@ for(const path of evidencePaths){
   const changed=original.replaceAll('stargate-operator','another-company').replace('SoftBank and ','Published by ');
   assert.equal(reviewStargateName(path,changed,[]),changed);
 }
-console.log('PASS Lordstown: source gating, vote, costs, carrier totals, story links, downloads, search and attribution scope.');
+const follow=investigations.find(item=>item.id==='lordstown-contracts');
+const followHTML=await load('dist/'+follow.href.slice(2));
+for (const page of [html,followHTML]){
+  assert.doesNotMatch(page,/mail\.google\.com|@lordstownvillage\.com|LORDSTOWN-0\d|No answer was in hand/);
+}
+assert.ok(followHTML.includes('no records answering')&&followHTML.includes('clerk’s own records'));
+const workOrders=JSON.parse(await load(directory+'packet-lordstown-contracts.json'));
+validateDataset(workOrders);
+assert.equal(workOrders.selection.kind,'investigation');
+assert.equal(workOrders.thirdPartyDocumentsIncluded,false);
+assert.equal(workOrders.selection.id,follow.id);
+const related=new Set([...follow.records,...workOrders.selection.related]);
+assert.deepEqual(new Set(workOrders.relationships.map(e=>e.id)),related);
+assert.equal(follow.records.length,contractConnections.length);
+assert.ok(followHTML.includes(follow.title)&&followHTML.includes('packet-lordstown-contracts.json'));
+assert.ok(html.includes('href="./lordstown-contracts.html"')&&followHTML.includes('href="./lordstown.html"'));
+const localNodes=[...lordstownEntities,...contractEntities];
+assert.equal(new Set(localNodes.map(n=>n.x+','+n.y)).size,localNodes.length);
+for(const n of contractEntities){
+  assert.ok(byId.has(n.id)&&workOrders.entities.some(e=>e.id===n.id));
+  assert.deepEqual(byId.get(n.id).issues,[]);
+}
+for(const id of follow.records){
+  const edge=byEdge.get(id);
+  assert.equal(edge.reportId,follow.id);
+  assert.deepEqual(edge.issues,[],id);
+  assert.ok(edge.evidenceEntries.some(e=>e.role==='support'));
+  assert.ok(edge.evidenceEntries.every(e=>e.locator&&checked.has(e.sourceId)));
+  assert.ok(topic.edges.some(e=>e.id===id));
+}
+for(const [id,num,kind] of [['review-price',65000,'authorization'],['water-estimate',215766,'commitment'],['street-light',14350,'authorization'],['signal-limit',600000,'conditional']]){
+  const e=byEdge.get('ls-'+id);
+  assert.deepEqual([e.amount,e.timeline.moneyKind],[num,kind]);
+  assert.ok(followHTML.includes('$'+num.toLocaleString('en-US')));
+}
+for(const id of ['ls-review-motions','ls-review-signed','ls-support-call','ls-water-offer','ls-march-call']) assert.equal(byEdge.get(id).amount,undefined,id);
+const orderDate=byEdge.get('ls-review-signed').timeline.date.start;
+const voteDate=byEdge.get('ls-abstention').timeline.date.start;
+assert.equal((Date.parse(voteDate)-Date.parse(orderDate))/86400000,56);
+assert.equal(byEdge.get('ls-review-signed').target,'foxconn-review-order');
+assert.equal(byEdge.get('ls-march-call').target,'shane-brown-foxconn');
+assert.equal(byEdge.get('ls-signal-limit').source,'hallock-signals');
+assert.ok(!investigationRelease(new Set([...checked].filter(id=>id!=='ls-foxconn-packet')),[]).edges.some(e=>e.id==='ls-review-signed'));
+for(const [,anchor,id] of followHTML.matchAll(/anchor=([^"&]+)&amp;record=relationship:([^"&]+)/g)){
+  assert.ok(related.has(id)&&[byEdge.get(id).source,byEdge.get(id).target].includes(anchor),id);
+}
+for(const [,a] of followHTML.matchAll(/href="#([^"]+)"/g))assert.ok(followHTML.includes('id="'+a+'"'),a);
+for(const phrase of ['2025-7','Jackie Woodward','Main Lite Electric','Shane Brown'])assert.ok(searchDesk({nodes,edges},sources,byId,phrase).slice(0,4).some(r=>r.id===follow.id&&r.kind==='investigation'),phrase);
+console.log('PASS Lordstown: source gating, vote, costs, carrier totals, both investigations, downloads, search and attribution scope.');

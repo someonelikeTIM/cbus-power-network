@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Lordstown site review and funding agreements
+
+The [new investigation](https://cbuspower.org/investigations/lordstown-contracts.html) traces the July 2025 signatures, the mayor’s September abstention and her accounts of conversations with Foxconn. It compares the original signal and water terms with the November 2026 agreement. The records leave the basis and scope of the conflict unresolved.
+
+Edition `2026-12-22-lordstown-contracts`, data revision 37, adds six entities, 28 relationships, 15 sources, 27 events and one open question. Totals are 831 entities, 1,637 relationships, 514 sources, 644 events and 20 open questions. The investigation has its own downloadable evidence packet. The shipping worksheet retains the latest confirmed carrier events. The [public records update](https://cbuspower.org/investigations/lordstown.html#requests) describes seven filings, the inspection and deposit options, and the limited scope of the commission’s response.
+
 ## 2026-12-22 — Long Beach unloading update
 
 On a second check, Ocean Network Express reported unloading for all 22 battery containers on the two Long Beach bills. Those same containers arrived by ship on December 16. The [carrier comparison](https://cbuspower.org/investigations/lordstown.html#cargo) distinguishes actual handling from estimates. Onward transport remains unverified.

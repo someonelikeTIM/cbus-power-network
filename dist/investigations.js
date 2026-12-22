@@ -1,7 +1,18 @@
 import {lordstownConnections} from './lordstown.js';
 import {lordstownShipments} from './lordstown-shipments.js';
+import {contractConnections} from './lordstown-contracts.js';
 
 export const investigations = [
+  {
+    id: 'lordstown-contracts',
+    title: 'Lordstown’s mayor signed a review order. Eight weeks later, she abstained.',
+    href: './investigations/lordstown-contracts.html',
+    publishedOn: '2026-12-22',
+    summary: 'The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.',
+    records: contractConnections.map(record=>record.id),
+    searchAliases: ['Jackie Woodward', 'Jaclyn Woodward', 'Shane Brown', 'Main Lite Electric', 'Hunt, Guillot & Associates', 'Hallock Young', '38-2025', '2025-7', '2025-9'],
+    terms: 'Lordstown Ohio Foxconn site plan abstention recusal conflict of interest SoftBank Shimizu Crescent Dune Verdantas eight traffic signals water main connector engineering review bidding agreement contractor'
+  },
   {
     id: 'lordstown',
     title: 'SoftBank ordered a stop in Lordstown. Where did the equipment go?',
