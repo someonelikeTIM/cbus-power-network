@@ -1,7 +1,7 @@
 import { investigationDocuments } from './investigation-sources.js';
 import { investigationEntities, investigationConnections } from './investigation-facts.js';
 
-export const investigationSources = investigationDocuments.map(({checkedAt, sha256, ...source}) => ({
+export const investigationSources = investigationDocuments.map(({checkedAt, sha256, method, ...source}) => ({
   ...source,
   reviewed: checkedAt.slice(0, 10)
 }));
@@ -13,9 +13,9 @@ export const investigationEvidence = Object.fromEntries(investigationDocuments.m
     checkedAt: document.checkedAt,
     contentVerified: true,
     sha256: document.sha256,
-    contentCheckMethod: document.sha256
+    contentCheckMethod: document.method || (document.sha256
       ? 'Checked the cited document and matched the retrieved bytes to its SHA-256 digest.'
-      : 'Checked the named entry in the public register or agency page.',
+      : 'Checked the named entry in the public register or agency page.'),
     contentChecks: [document.note],
     contentCheckNote: 'See each connection for the page, schedule, vote, invoice or other record locator.'
   }
@@ -27,6 +27,12 @@ const claimReview = {
   reviewer: {type: 'unknown', identity: null},
   note: 'Checked the public record, transaction stage and named parties against the cited sources.'
 };
+
+const lordstownReview = {
+  ...claimReview, reviewedAt: '2026-12-22',
+  note: 'Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation.'
+};
+const reviewOf = record => record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;
 
 function eventDetails(day, month, moneyKind) {
   const event = {};
@@ -47,7 +53,7 @@ function connectionRecord({citations, eventDay, eventMonth, moneyKind, ...fact})
     ...fact,
     directional: true,
     publicationState: 'accepted',
-    claimReview,
+    claimReview: reviewOf(fact),
     evidenceEntries: entries.map(entry => ({
       role: 'support',
       excerpt: null,
@@ -64,7 +70,7 @@ function connectionRecord({citations, eventDay, eventMonth, moneyKind, ...fact})
 // Keep partial editions valid if a source fails verification or an endpoint is absent.
 export function investigationRelease(verified, existingIds) {
   const supported = record => record.sourceIds.every(id => verified.has(id));
-  const nodes = investigationEntities.filter(supported).map(node => ({...node, claimReview}));
+  const nodes = investigationEntities.filter(supported).map(node => ({...node, claimReview: reviewOf(node)}));
   const endpoints = new Set([...existingIds, ...nodes.map(node => node.id)]);
   const available = investigationConnections.filter(record =>
     supported(record) && endpoints.has(record.source) && endpoints.has(record.target)

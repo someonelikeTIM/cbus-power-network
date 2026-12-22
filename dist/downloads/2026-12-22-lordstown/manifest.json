@@ -1,0 +1,222 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-22-lordstown",
+    "status": "published",
+    "preparedOn": "2026-12-22",
+    "publishedAt": "2026-12-22T19:25:49Z",
+    "dataRevision": 34,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-plan",
+      "ls-pilot",
+      "ls-april",
+      "ls-aug",
+      "ls-oct5",
+      "ls-oct19",
+      "ls-review",
+      "ls-follow",
+      "ls-ord1",
+      "ls-ord29",
+      "ls-ord40",
+      "ls-agreement",
+      "ls-oldfees",
+      "ls-newfees",
+      "ls-officials",
+      "ls-estate",
+      "ls-halt",
+      "ls-launch",
+      "ls-sites",
+      "ls-law-733-24",
+      "ls-law-731-14",
+      "ls-law-735-272",
+      "ls-law-102-02",
+      "ls-zoning",
+      "ls-epa",
+      "ls-meeting",
+      "ls-hearing",
+      "ls-court",
+      "ls-trade",
+      "ls-batteries",
+      "ls-zim",
+      "ls-one10",
+      "ls-one12",
+      "ls-report",
+      "ls-gtqu",
+      "ls-cimu",
+      "ls-fohu",
+      "ls-code",
+      "ls-green",
+      "ls-parent",
+      "ls-cimc",
+      "ls-list"
+    ]
+  },
+  "inputFingerprint": "e36d8bb0b17113b7477f881504cdcafaecb6fa5f11facecc37431645be9cac62",
+  "counts": {
+    "entities": 819,
+    "relationships": 1597,
+    "sources": 491,
+    "events": 611,
+    "leads": 19
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "ls-plan",
+    "ls-pilot",
+    "ls-april",
+    "ls-aug",
+    "ls-oct5",
+    "ls-oct19",
+    "ls-review",
+    "ls-follow",
+    "ls-ord1",
+    "ls-ord29",
+    "ls-ord40",
+    "ls-agreement",
+    "ls-oldfees",
+    "ls-newfees",
+    "ls-officials",
+    "ls-estate",
+    "ls-halt",
+    "ls-launch",
+    "ls-sites",
+    "ls-law-733-24",
+    "ls-law-731-14",
+    "ls-law-735-272",
+    "ls-law-102-02",
+    "ls-zoning",
+    "ls-epa",
+    "ls-meeting",
+    "ls-hearing",
+    "ls-court",
+    "ls-trade",
+    "ls-batteries",
+    "ls-zim",
+    "ls-one10",
+    "ls-one12",
+    "ls-report",
+    "ls-gtqu",
+    "ls-cimu",
+    "ls-fohu",
+    "ls-code",
+    "ls-green",
+    "ls-parent",
+    "ls-cimc",
+    "ls-list"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 5178107,
+      "sha256": "9374d5e57afef4440af365f0f51ed0218cbc4a9a8b5caee66b9478ca2e306ad1"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 522070,
+      "sha256": "e947647d1d0e0b95cfdb560c8bc1b0ed33add4a3760e21749e5dd1f1e7548bae"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 794226,
+      "sha256": "b2631d4669e03ea94292ac324e6b1f382fd586c680c941fa3553dda289b1bc3a"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 281231,
+      "sha256": "bd3db56f0af494315d43dc92dbe54fb09e44245198e926cee33abb955d826e91"
+    },
+    {
+      "path": "events.json",
+      "bytes": 511652,
+      "sha256": "a1a42f82c1f1c62640f2c98867e08d14afcfb3a6fc2bfb25ccc040e79fc68f9a"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 14148,
+      "sha256": "45536705de6903842e930e9118674f9d8f4a6547e8cf51dadbc30fc8a7953191"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 20530,
+      "sha256": "9c5976304a51fa5741747d4de7817e008e7b7bd71e62f398e49b741d9e467c55"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 2423,
+      "sha256": "98f6206ee9148c41e56294baccc38b9cdb3314f124ff6d4c37c1bb552eaa2576"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 21689,
+      "sha256": "aff0c6cbfa0a7427d712e369bfef40bfbdf69b83fb85b03061600287d55b4000"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14775,
+      "sha256": "e76cd00bfed992715dd606e2e32b73189dd4f33b9c4f112b3f2e2da99343c289"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 40879,
+      "sha256": "763da80dd847d7bf94654b2133bcc544e494422f031abab9007e0eb246046848"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 9248,
+      "sha256": "f17fb5ca8ef3746b3c6a845a1881a9e0a2df4987bcab4d33ae6b69374edc61e3"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2418315,
+      "sha256": "9f01f20f1f0d6e925c36c0909c32f9460fd1aabe79df141002bc46ed2f4ce739"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3164607,
+      "sha256": "617cd3894de9935748ed875c5db0438b503934fe01d5e2d2e6fd262ff5f01a04"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 472793,
+      "sha256": "0344889fcb644e1e673948029d612dedf60dc8c506340e7a372d8d36bb026777"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 689206,
+      "sha256": "4821bf717fede5ae85816d116bbaea055808115325a22642ff3074615738b5dc"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { datasetFor,validateDataset,evidencePacket,release } from '../dist/contract.js';
 import { nodes,edges } from '../dist/data.js';
 import { investigations } from '../dist/investigations.js';
+import { lordstownShipments } from '../dist/lordstown-shipments.js';
 import { findPaths } from '../dist/reporting.js';
 import { toCSV } from './csv.mjs';
 import { filesUnder,hash,inputFingerprint } from './public-files.mjs';
@@ -25,6 +26,8 @@ for(const [name,definition]of Object.entries(definitions)){
   await save(`${name}.schema.json`,{$schema:schema.$schema,title:`${name} table`,type:'object',required:['release','table','records'],properties:{release:{$ref:'#/$defs/release'},table:{const:name},records:{type:'array',items:{$ref:`#/$defs/${definition}`}}},$defs:schema.$defs});
 }
 await save('packet-m63.json',evidencePacket({kind:'edge',id:'m63'}));
+await save('lordstown-shipments.csv',toCSV(lordstownShipments));
+await save('packet-lordstown.json',evidencePacket({kind:'node',id:'skyvault-freight'}));
 await save('packet-flock.json',evidencePacket({kind:'edge',id:'e179'}));
 const route=findPaths({nodes,edges},'anduril','city',{directed:false,limit:1})[0];
 if(!route)throw Error('Missing example route');

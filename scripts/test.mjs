@@ -28,6 +28,7 @@ const checks = [
   'check-map-actions',
   'check-map-refinements',
   'check-map-reader',
+  'check-lordstown',
   'check-discovery',
   'check-readable-exploration',
   'check-public-files',

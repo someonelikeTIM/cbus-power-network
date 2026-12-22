@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {gunzipSync} from 'node:zlib';
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {publicInputs, filesUnder, hash} from './public-files.mjs';
+import {reviewStargateName} from './stargate-evidence.mjs';
 
 const inputs = await publicInputs();
 const paths = [...new Set([
@@ -26,7 +27,7 @@ for (const path of paths.sort()) {
   if (forbiddenPaths.test(path)) findings.push({path, kind: 'private file'});
   const bytes = await readFile(path);
   const text = (path.endsWith('.json.gz')?gunzipSync(bytes):bytes).toString('utf8');
-  let attributionText=text;
+  let attributionText=reviewStargateName(path,text,evidenceExceptions);
   if(path.startsWith('dist/finance/2026/')&&path.endsWith('.json.gz')){
     const data=JSON.parse(text),employer=data.columns.indexOf('employer'),name=data.columns.indexOf('name'),category=data.columns.indexOf('category'),report=data.columns.indexOf('reportId');
     // A documented employer name in a filing is evidence, not project authorship.

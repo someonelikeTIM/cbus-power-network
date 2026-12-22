@@ -5,7 +5,8 @@ export const issueDefinitions={
 };
 const connectionIssues={
   'scandal-corruption':['e51','e52','e53','e54','e62','e71','e75','rf26-10','rf26-11','rf26-12','rf26-13','j16','j17'],
-  'conflict-of-interest':['j10','j16','j17']
+  // Tag the disclosed abstention only. No underlying interest or misconduct has been established.
+  'conflict-of-interest':['j10','j16','j17','ls-abstention']
 };
 // Deliberate subject assignments. Do not classify every endpoint or neighbor.
 const entityEvidence={

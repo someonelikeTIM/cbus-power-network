@@ -1,4 +1,5 @@
 // Source snapshots for the December 2026 investigation records. Hashes refer to the retrieved document bytes.
+import {lordstownDocuments} from './lordstown-sources.js';
 export const investigationDocuments = [
   {
     "id": "inv-after-flock",
@@ -2408,5 +2409,6 @@ export const investigationDocuments = [
     "note": "The campaign site identifies the sponsoring group and its position.",
     "checkedAt": "2026-12-17T18:06:22Z",
     "sha256": "749e536daaaddd02e3f1e77ecdabc0af0baa3d88ff495130ea09ab873a9df527"
-  }
+  },
+  ...lordstownDocuments
 ];

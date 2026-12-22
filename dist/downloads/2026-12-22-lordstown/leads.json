@@ -1,0 +1,522 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-22-lordstown",
+    "status": "published",
+    "preparedOn": "2026-12-22",
+    "publishedAt": "2026-12-22T19:25:49Z",
+    "dataRevision": 34,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-plan",
+      "ls-pilot",
+      "ls-april",
+      "ls-aug",
+      "ls-oct5",
+      "ls-oct19",
+      "ls-review",
+      "ls-follow",
+      "ls-ord1",
+      "ls-ord29",
+      "ls-ord40",
+      "ls-agreement",
+      "ls-oldfees",
+      "ls-newfees",
+      "ls-officials",
+      "ls-estate",
+      "ls-halt",
+      "ls-launch",
+      "ls-sites",
+      "ls-law-733-24",
+      "ls-law-731-14",
+      "ls-law-735-272",
+      "ls-law-102-02",
+      "ls-zoning",
+      "ls-epa",
+      "ls-meeting",
+      "ls-hearing",
+      "ls-court",
+      "ls-trade",
+      "ls-batteries",
+      "ls-zim",
+      "ls-one10",
+      "ls-one12",
+      "ls-report",
+      "ls-gtqu",
+      "ls-cimu",
+      "ls-fohu",
+      "ls-code",
+      "ls-green",
+      "ls-parent",
+      "ls-cimc",
+      "ls-list"
+    ]
+  },
+  "table": "leads",
+  "records": [
+    {
+      "id": "lead-media-01",
+      "question": "Obtain current FCC Form 323 ownership chains and agreements for WSYX, WTTE, WWHO, WBNS, WCMH and WTVN; distinguish license companies, non-voting interests and station operations. Verify the FOX 28 subchannel migration before dating it.",
+      "entityIds": [
+        "wsyx",
+        "wtte",
+        "wwho",
+        "wbns",
+        "wcmh",
+        "wtvn"
+      ],
+      "sourceIds": [
+        "media-fcc-wsyx",
+        "media-sinclair"
+      ],
+      "missingDocument": "Current FCC Form 323, license-company ownership exhibits and operating agreements",
+      "holder": "FCC public inspection files and licensees",
+      "identifiers": [
+        "FCC facility 56549 (WSYX)"
+      ],
+      "dateRange": "Current filings and the October 2025 WWHO transition",
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-02",
+      "question": "Refresh the Nexstar–TEGNA docket after the verified August 6, 2026 order; obtain the executed Ohio MOU and monitor its term and compliance. Do not infer integrated newsrooms from completed stock acquisition.",
+      "entityIds": [
+        "nexstar",
+        "tegna",
+        "wbns"
+      ],
+      "sourceIds": [
+        "media-injunction",
+        "media-yost"
+      ],
+      "missingDocument": "Executed Ohio MOU and post-August 6 court orders",
+      "holder": "Ohio Attorney General; federal court docket; agreement parties",
+      "dateRange": "After August 6, 2026",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-03",
+      "question": "Extend to Axios Columbus / Cox, WBNS Radio and ONN, Spectrum News / Charter, Columbus CEO, Matter News, The Rooster, WCRS and other community / minority media; verify their legal entities and disclosed authority before adding paths.",
+      "entityIds": [],
+      "sourceIds": [],
+      "missingDocument": "Ownership filings and disclosed authority for additional local outlets",
+      "holder": "Outlet disclosures, FCC and state registration records",
+      "dateRange": "Current; scope to be selected",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-04",
+      "question": "Resolve Dispatch’s current intermediate legal entities, parent voting holders and local editorial leadership; obtain historical publishing and distribution contracts rather than treating USA TODAY branding as the whole ownership chain.",
+      "entityIds": [
+        "dispatch",
+        "usa-today-co"
+      ],
+      "sourceIds": [
+        "media-dispatch-current",
+        "media-gannett-2019"
+      ],
+      "missingDocument": "Current intermediate legal-entity chain, voting filings and local editorial roster",
+      "holder": "SEC, Ohio business register and publisher",
+      "dateRange": "2019 merger through current records",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-05",
+      "question": "Add nonprofit Forms 990, specific trustee appointments, named WOSU / WCBE funders and underwriting contracts. Current funding must not be inferred from FY2024 recognized revenue; advisory boards must not be assigned license authority.",
+      "entityIds": [
+        "wosu",
+        "wcbe"
+      ],
+      "sourceIds": [
+        "media-wosu-board",
+        "media-wosu-finance",
+        "media-wcbe"
+      ],
+      "missingDocument": "Current financial reports, appointment records, named grants and underwriting agreements",
+      "holder": "Stations, license holders, university and school district",
+      "dateRange": "After FY2024 and current appointments",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-06",
+      "question": "Seek FCC political files, invoices and sponsor agreements for JobsOhio, Columbus businesses, data-center developers and ALPR vendors. No direct media advertising / funding link to those vendors was verified in this batch; coverage of a company is not such a link.",
+      "entityIds": [
+        "jobsohio",
+        "flock",
+        "anduril"
+      ],
+      "sourceIds": [],
+      "missingDocument": "Named advertising invoices, FCC political files and sponsor agreements",
+      "holder": "Stations, advertisers and relevant public agencies",
+      "dateRange": "Relevant invoice / campaign periods to be established",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-media-07",
+      "question": "Verify specific local airings of mandatory Sinclair segments, shared newsroom staffing, news-share agreements and syndication fees. Corporate direction and a local story’s production require their own evidence.",
+      "entityIds": [
+        "wsyx",
+        "wtte"
+      ],
+      "sourceIds": [
+        "media-kimmel",
+        "media-local-kimmel"
+      ],
+      "missingDocument": "Dated local-airing logs, news-share agreements, staffing records and syndication invoices",
+      "holder": "Stations, program suppliers and public inspection files",
+      "dateRange": "September 2025 and individually established program periods",
+      "identifiers": [],
+      "status": "open",
+      "lastAttempt": null,
+      "resultingRecordIds": [],
+      "note": "Research question, not an accepted relationship. No new retrieval was performed for this release preparation."
+    },
+    {
+      "id": "lead-cmc-public-sponsorships",
+      "question": "What did public bodies actually pay CMC, from which accounts, and under what approvals?",
+      "entityIds": [
+        "columbus-metropolitan-club",
+        "city",
+        "council",
+        "county",
+        "cota",
+        "airport",
+        "morpc"
+      ],
+      "sourceIds": [
+        "cmc-sponsors-2026",
+        "cmc-sponsor-benefits-2026"
+      ],
+      "missingDocument": "Executed sponsorship agreements, invoices, purchase orders, payment ledgers, public-purpose approvals and cash/in-kind terms",
+      "holder": "City of Columbus, City Council, Franklin County commissioners, COTA, airport authority, MORPC and CMC",
+      "identifiers": [],
+      "dateRange": "2025–2026 sponsorship periods; package dates unknown",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [],
+      "note": "The sponsor page identifies public bodies. Package prices do not establish what any body paid. No records request has been sent."
+    },
+    {
+      "id": "lead-cmc-candidate-forum",
+      "question": "What were the sponsorship terms and candidate-participation safeguards for the October 14 Ramaswamy forum?",
+      "entityIds": [
+        "columbus-metropolitan-club",
+        "vivek-campaign",
+        "cmc-vivek-forum-2026",
+        "acton-campaign"
+      ],
+      "sourceIds": [
+        "cmc-vivek-forum-2026",
+        "cmc-sponsor-benefits-2026"
+      ],
+      "missingDocument": "Event sponsorship agreement, invoice/payment or in-kind record, Political Forum Participation Policy, Candidate Threshold Criteria and candidate invitation/response correspondence",
+      "holder": "CMC and the participating/invited campaigns",
+      "identifiers": [],
+      "dateRange": "Planning through October 14, 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [],
+      "note": "CMC names the campaign among sponsors, states nonpartisanship and equivalent invitations, and says Acton did not commit. That is CMC’s account; no violation, refusal or payment amount has been established."
+    },
+    {
+      "id": "lead-cmc-program-governance",
+      "question": "How does CMC manage sponsor and employer overlaps when selecting topics, speakers and moderators?",
+      "entityIds": [
+        "columbus-metropolitan-club",
+        "doug-buchanan",
+        "business-first",
+        "dispatch",
+        "anduril",
+        "kristen-easterday"
+      ],
+      "sourceIds": [
+        "cmc-board-2026",
+        "cmc-staff-2026",
+        "cmc-sponsors-2026",
+        "cmc-sponsor-benefits-2026"
+      ],
+      "missingDocument": "Programming charter, sponsor-selection terms, conflict/recusal rules, applicable disclosures and relevant minutes",
+      "holder": "CMC and the named organizations for their own policies",
+      "identifiers": [],
+      "dateRange": "Current policies and the four sampled 2025–2026 forums",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [],
+      "note": "Overlapping roles are documented. Influence over coverage or program selection is unproved. Doug Buchanan Jr. and the board chair remain distinct identities."
+    },
+    {
+      "id": "lead-cmc-legacy-funds",
+      "question": "Who funded the named Legacy funds, what are their balances, and what authority accompanies topic preferences?",
+      "entityIds": [
+        "columbus-metropolitan-club",
+        "columbus-foundation",
+        "cmc-fund-peter-h-edwards-fund",
+        "cmc-fund-robert-weiler-fund"
+      ],
+      "sourceIds": [
+        "cmc-legacy-2026"
+      ],
+      "missingDocument": "Public fund descriptions, gift/fund agreements, annual balances and forum-selection provisions",
+      "holder": "CMC, The Columbus Foundation and any publicly identified donors",
+      "identifiers": [],
+      "dateRange": "Fund creation through December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [],
+      "note": "CMC says funds support annual conversations on topics important to donors. Fund names may honor someone; no personal/company identity match or donor payment is inferred."
+    },
+    {
+      "id": "lead-cmc-financial-baseline",
+      "question": "How do sponsorships, grants and program fees reconcile to the full FY2025 return and subsequent budget?",
+      "entityIds": [
+        "columbus-metropolitan-club"
+      ],
+      "sourceIds": [
+        "cmc-sponsors-2026",
+        "cmc-sponsor-benefits-2026"
+      ],
+      "missingDocument": "Full FY2025 IRS Form 990 and schedules, subsequent annual budget and sponsor revenue breakdown",
+      "holder": "CMC; IRS public filings",
+      "identifiers": [
+        "EIN 31-0889324; ProPublica filing object 202630739349300733"
+      ],
+      "dateRange": "Fiscal year ended August 2025 and subsequent periods",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [],
+      "note": "A ProPublica extracted summary was retrieved, but its XML download returned HTTP 403 and the full-filing shell did not expose the return content. Summary figures are not seeded as graph transactions."
+    },
+    {
+      "id": "lead-cmc-city-vouchers",
+      "question": "Which invoices and remittances support CMC vendor 004434 and the November 2026 CMC Next grant?",
+      "entityIds": [
+        "city",
+        "columbus-metropolitan-club",
+        "cmc-next"
+      ],
+      "sourceIds": [
+        "cmc-city-payments-2024",
+        "cmc-city-payments-2025",
+        "cmc-city-payments-2026",
+        "cmc-city-grant-2026",
+        "cmc-city-grant-accounting-2026"
+      ],
+      "missingDocument": "Original invoices, purchase orders, sponsor/membership agreements, remittances and executed CMC Next grant; payment/clearance for ACPO013973",
+      "holder": "Columbus City Auditor, City Clerk, relevant paying departments and CMC",
+      "identifiers": [
+        "CMC vendor 004434",
+        "Ordinance 2912-2026",
+        "Auditor certificate ACPO013973",
+        "2025 platinum invoice: CMC Platinum Level",
+        "2025 corporate-membership invoice 130360"
+      ],
+      "dateRange": "2024–2026, including the 2026 grant",
+      "status": "open",
+      "lastAttempt": "2026-12-04",
+      "resultingRecordIds": [
+        "cmc-city-payment-5642389985",
+        "cmc-city-payment-5642470693",
+        "cmc-city-payment-5642550727",
+        "cmc-city-payment-5643077957",
+        "cmc-city-payment-5643107491",
+        "cmc-city-payment-5643114094",
+        "cmc-city-payment-5643265646",
+        "cmc-city-payment-5643454352",
+        "cmc-city-payment-5643523834",
+        "cmc-city-payment-5643643708",
+        "cmc-city-payment-5643777434",
+        "cmc-city-payment-5644158313",
+        "cmc-next-grant-2026"
+      ],
+      "note": "Twelve city Payment rows total $21,730 across 2024–2025 and reconcile to separate invoice/settlement entries. No 2026 CMC match in the checked snapshot is not proof of nonpayment. Other public bodies and campaign-specific terms remain unresolved. No inquiry has been sent."
+    },
+    {
+      "id": "lead-ls-permit",
+      "question": "What permit and written determination covered the revised demonstration building?",
+      "entityIds": [
+        "lordstown-plan",
+        "lordstown-pilot",
+        "lordstown-planning"
+      ],
+      "sourceIds": [
+        "ls-plan",
+        "ls-pilot",
+        "ls-review",
+        "ls-follow",
+        "ls-zoning",
+        "ls-ord40"
+      ],
+      "missingDocument": "Issued permit and revisions, site inspection notes, meeting summary, written determination, fee receipts and any waiver",
+      "holder": "Lordstown Clerk and Planning and Zoning",
+      "identifiers": [
+        "September 16, 2025 approval",
+        "November 9 commission minutes",
+        "November 16 engineer report"
+      ],
+      "dateRange": "September 2025–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. A discussion of expiration or waiver is insufficient to establish the outcome."
+    },
+    {
+      "id": "lead-ls-inspection",
+      "question": "When did county inspectors first record foundation work on the showroom?",
+      "entityIds": [
+        "lordstown-site",
+        "lordstown-pilot"
+      ],
+      "sourceIds": [
+        "ls-plan",
+        "ls-epa",
+        "ls-review",
+        "ls-april"
+      ],
+      "missingDocument": "Building permit register, footing and foundation inspections, occupancy and stop-work notices",
+      "holder": "Trumbull County Building Inspection",
+      "identifiers": [
+        "2300 Hallock Young Road SW",
+        "Foxconn or Crescent Dune"
+      ],
+      "dateRange": "September 2025–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. Distinguish work on the showroom from grading or separate improvements at the complex."
+    },
+    {
+      "id": "lead-ls-recovery",
+      "question": "Which project costs did the village incur and recover?",
+      "entityIds": [
+        "lordstown",
+        "crescent-dune",
+        "verdantas",
+        "lordstown-water"
+      ],
+      "sourceIds": [
+        "ls-april",
+        "ls-aug",
+        "ls-oct19",
+        "ls-agreement",
+        "ls-oldfees",
+        "ls-newfees"
+      ],
+      "missingDocument": "Signed task orders, scope changes, legal engagements, invoices, vouchers, reimbursement and receipt records",
+      "holder": "Lordstown Clerk, Finance and Board of Public Affairs",
+      "identifiers": [
+        "2026-5",
+        "2026-14",
+        "57-2026",
+        "60-2026",
+        "70-2026"
+      ],
+      "dateRange": "October 2025–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. Resolve overlap before adding authorizations. Separate eligible infrastructure administration from zoning work."
+    },
+    {
+      "id": "lead-ls-recusal",
+      "question": "What interest did the mayor identify when she abstained and which decisions did it cover?",
+      "entityIds": [
+        "jackie-woodward",
+        "lordstown-plan",
+        "lordstown-water"
+      ],
+      "sourceIds": [
+        "ls-plan",
+        "ls-oct5",
+        "ls-agreement",
+        "ls-law-733-24",
+        "ls-law-731-14"
+      ],
+      "missingDocument": "Written disclosures, recusal statements and nonprivileged determinations specific to these proceedings",
+      "holder": "Lordstown Clerk and Planning Commission",
+      "identifiers": [
+        "September 16, 2025 vote",
+        "Ordinance 57-2026"
+      ],
+      "dateRange": "September 2025–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. The minutes record an abstention. The later agreement was a separate matter."
+    },
+    {
+      "id": "lead-ls-fill",
+      "question": "Who offered fill from the former factory, on what terms and was it accepted?",
+      "entityIds": [
+        "lordstown",
+        "lordstown-site"
+      ],
+      "sourceIds": [
+        "ls-meeting"
+      ],
+      "missingDocument": "Written offer and terms, correspondence, acceptance or rejection, testing and haul receipts",
+      "holder": "Lordstown Clerk, Streets and Police",
+      "identifiers": [
+        "December 7 recording at 11:31"
+      ],
+      "dateRange": "December 1–22, 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. The origin of the material does not identify its donor or establish a connection to the pilot."
+    },
+    {
+      "id": "lead-ls-destination",
+      "question": "Where did the cargo go after the ocean leg?",
+      "entityIds": [
+        "skyvault",
+        "skyvault-freight",
+        "one-shipping",
+        "zim-shipping"
+      ],
+      "sourceIds": [
+        "ls-zim",
+        "ls-one10",
+        "ls-one12",
+        "ls-trade",
+        "ls-batteries",
+        "ls-halt"
+      ],
+      "missingDocument": "Onward bills, delivery receipts, diversion or return instructions, contractor receiving records and three additional master bill numbers",
+      "holder": "Shipper, forwarders, consignee and property owner",
+      "identifiers": [
+        "ZIM Coral 13E",
+        "ONE Friendship 013E",
+        "SZQIHKYTN2611016, 017, 018"
+      ],
+      "dateRange": "November–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-22",
+      "resultingRecordIds": [],
+      "note": "The December public records requests concern public offices. No private freight files were obtained. Port events alone cannot establish receipt in Lordstown."
+    }
+  ]
+}

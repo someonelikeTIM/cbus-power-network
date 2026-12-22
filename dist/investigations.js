@@ -1,4 +1,18 @@
+import {lordstownConnections} from './lordstown.js';
+import {lordstownShipments} from './lordstown-shipments.js';
+
 export const investigations = [
+  {
+    id: 'lordstown',
+    title: 'SoftBank ordered a stop in Lordstown. Where did the equipment go?',
+    href: './investigations/lordstown.html',
+    publishedOn: '2026-12-22',
+    summary: 'We traced 47 containers to two U.S. ports. In Ohio, village records show how a showroom permit came into question and why the mayor’s abstention still matters.',
+    records: lordstownConnections.map(record => record.id),
+    searchAliases: ['Lordstown', 'SkyVault', 'SoftBank', 'Foxconn', 'Crescent Dune', 'Jackie Woodward', 'Jaclyn Woodward', 'Hallock Young',
+      'GTQU', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
+    terms: 'Ohio Trumbull County modular data center pilot shipments 42 MW permit showroom recusal abstention conflict of interest 1260H Chinese military companies China CIMC CSCEC CIMU GTQU FOHU ZIM Coral ONE Friendship Qiangshi Maher Terminal Long Beach Verdantas'
+  },
   {
     id: 'flock-emergency',
     title: 'Why did Columbus declare an emergency to lease Flock cameras?',

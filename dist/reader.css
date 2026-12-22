@@ -79,6 +79,9 @@ body[data-embedded] #entry :is(#search-show-all,#random-start):hover {background
 .feature-links a {font-size:.82rem;color:#eef5fa}
 #entry #investigations-title,#entry .entry-section h2 {font-size:1.65rem;letter-spacing:-.035em}
 #entry .entry-section p {font-size:.88rem;color:var(--muted);margin:0 0 12px}
+@media (min-width:48rem) {
+  #entry #investigation-list:has(> li:nth-child(4):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 #entry .investigation-link {padding:18px 20px;row-gap:8px;border-radius:6px}
 #entry .investigation-link h3 {font:600 clamp(1.15rem,1.5vw,1.36rem)/1.22 var(--serif)}
 #entry .investigation-summary {font-size:.92rem;line-height:1.48}

@@ -1,4 +1,5 @@
 // Each record has a stable identifier. Dollar amounts retain their recorded stage and units.
+import {lordstownEntities, lordstownConnections} from './lordstown.js';
 export const investigationEntities = [
   {
     "id": "axon",
@@ -3253,7 +3254,8 @@ export const investigationEntities = [
     ],
     "x": 5960,
     "y": 2870
-  }
+  },
+  ...lordstownEntities
 ];
 
 export const investigationConnections = [
@@ -19517,5 +19519,6 @@ export const investigationConnections = [
     "caseId": "datacenters",
     "status": "reported",
     "historical": true
-  }
+  },
+  ...lordstownConnections
 ];

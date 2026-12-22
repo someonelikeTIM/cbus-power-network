@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Lordstown
+
+Published the [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html), eight selected bills of lading and a freight evidence packet. Five of the bills matched carrier histories for 47 containers. Terminal events leave the final inland destination unresolved. Separate records cover the mayor’s abstention, the permit discussion, council votes and infrastructure costs. Five public records requests were sent on December 22.
+
+Edition `2026-12-22-lordstown`, data revision 34, adds 39 entities, 61 relationships, 42 sources, 38 event records and six open questions. Totals are 819 entities, 1,597 relationships, 491 sources, 611 events and 19 open questions. Existing downloads and campaign ledgers are unchanged.
+
 ## 2026-12-21 — Targeted Levy financial report
 
 Added original Greg Levy for Senate F3T filing 2060734, received December 10 and covering November 24–December 5. The cover reports $0 receipts, $2,546.03 disbursements and $12,379.59 ending cash, reconciling from $14,925.62 beginning cash. Two itemized expenses total $2,489.67; the $56.36 difference stays an unnamed summary remainder. A termination report is a filing classification; approval of termination or closure is not established.
