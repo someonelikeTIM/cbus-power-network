@@ -1,9 +1,9 @@
 import {writeFile} from 'node:fs/promises';
 import {siteHeader,navigationAssets} from './site-navigation.mjs';
-import {freightCounts,unitGrid} from './investigation-figures.mjs';
+import {pairFigure} from './investigation-figures.mjs';
 
 const topics={
-  'lordstown':'Lordstown · Equipment and permits',
+  'lordstown':'Lordstown, Ohio · Data centers',
   'lordstown-contracts':'Lordstown · Public contracts',
   'flock-emergency':'Columbus · Public safety',
   'columbus-after-flock':'Columbus · Police technology',
@@ -22,16 +22,11 @@ export async function buildInvestigationIndex({stories,sourceCount,absolute,esc,
     return `<div class="index-copy">
           <div class="index-byline"><span>${esc(topics[story.id]||'Ohio')}</span><time datetime="${date}">${story.modified?'Updated ':''}${dateFormat.format(new Date(date+'T12:00:00Z'))}</time></div>
           <h2>${esc(story.title)}</h2><p>${esc(story.summary)}</p>
-          <span class="index-read" aria-hidden="true">Read investigation <span>→</span></span>
+          <span class="index-read" aria-hidden="true">${story.id==='lordstown'?'Follow the shipments':'Read investigation'} <span>→</span></span>
         </div>`;
   };
   const card=(s,first=false)=>`<a href="${esc(s.href.replace('./investigations/','./'))}" class="index-story${first?' lead-story':''}">
-        ${summary(s)}${first&&s.id==='lordstown'?`
-        <figure class="index-chart">
-          <figcaption><b>${freightCounts.total}</b> containers traced to two ports</figcaption>
-          ${unitGrid()}
-          <span>Each box represents one container.</span>
-        </figure>`:''}
+        ${summary(s)}${first&&s.id==='lordstown'?pairFigure(true):''}
       </a>`;
   const schema={'@context':'https://schema.org','@type':'CollectionPage',url,name:'CBUS Power investigations',publisher,description,inLanguage:'en-US',
     mainEntity:{'@type':'ItemList',numberOfItems:sorted.length,itemListElement:sorted.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.title,url:absolute(s.href.slice(2))}))}};

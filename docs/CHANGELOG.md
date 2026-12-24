@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Following a battery shipment to the last recorded location
+
+The [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html) follows one container from the shipping records to two events in the same minute. Five of the eight bills we found matched 47 containers. The other three bills list weights without a verified container count. A new source explains the battery classification. The [companion investigation](https://cbuspower.org/investigations/lordstown-contracts.html) follows the mayor’s signature and abstention. Readers can expand each evidence section or print the full notes.
+
+Edition `2026-12-24-lordstown-shipments`, data revision 42, contains 836 entities, 1,655 relationships, 534 sources, 660 events and 20 open questions.
+
 ## 2026-12-24 — The mayor explains her abstention
 
 [Woodward’s response](https://cbuspower.org/investigations/lordstown-contracts.html#mayor-response) is now distinguished from the September 16, 2025 vote in both Lordstown stories and on the [map record](https://cbuspower.org/?map=explore&anchor=jackie-woodward&record=relationship:ls-abstention). The update identifies the source of the explanation and distinguishes it from the questions that remain about timing and other decisions.

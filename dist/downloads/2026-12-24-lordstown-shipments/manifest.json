@@ -1,0 +1,152 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-24-lordstown-shipments",
+    "status": "published",
+    "preparedOn": "2026-12-24",
+    "publishedAt": "2026-12-24T22:43:20Z",
+    "dataRevision": 42,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-trade",
+      "ls-battery-class"
+    ]
+  },
+  "inputFingerprint": "1b6a02bc13cd35fb07b63176285abe1894692dcff9a635771f4c4a88f69676d2",
+  "counts": {
+    "entities": 836,
+    "relationships": 1655,
+    "sources": 534,
+    "events": 660,
+    "leads": 20
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "ls-trade",
+    "ls-battery-class"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 5440674,
+      "sha256": "446528d0c0b5b217a45d2de46f6c660bd545f674da27f17de8fc989a8b5496f2"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 543223,
+      "sha256": "aa63408a4031f22992fe8f6a09f66300f172d37f712b86ba269e8ae2e9340255"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 811885,
+      "sha256": "3ec91cc49048bce4c3dda681fdfae18a0767ca71d4b47f6b670121ad9a515505"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 308799,
+      "sha256": "93e0988aae14d07294e1e89ddee1171bf07ee95008e2335a2689d4d75fce3dad"
+    },
+    {
+      "path": "events.json",
+      "bytes": 550578,
+      "sha256": "ad1c1164a4fb24446ec551ae29732726e318464d47b79ad9368330a7e938e679"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 16203,
+      "sha256": "0ef5765d7458d2b3cec008d93f7290b762012c1846ea30aa4d0c4cbae84c7311"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 22157,
+      "sha256": "56dfc9ee852db71cedb826cdfcffbabc8515c63e46b28da61a191ae1c7ced7e0"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-gate-events.csv",
+      "bytes": 3276,
+      "sha256": "e07c054ff321aae37cfc5f9e29961cd96a9a23bcd89d024a609e55a4af7f824e"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 3591,
+      "sha256": "9cde3a688716b29f6e140f20a3de65981455def1807fe6be0a50978ba500cab8"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20955,
+      "sha256": "8ab30a287c2e55486ca28d4ead0e8d41423dd0b9e3d01a46d0e6d2323e45b741"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14041,
+      "sha256": "b76bddcbaa175d6c654c8b36534310454939f5b53b44e9e627589fb0083c27a6"
+    },
+    {
+      "path": "packet-lordstown-contracts.json",
+      "bytes": 260054,
+      "sha256": "40a2852e7c61a9d21b2fe2c975b4a658a5ddeb35bf934f3e576e23a77557baf0"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 72515,
+      "sha256": "3ff25e952d194a64f86de3e067a1e79b19ffe5e5cbb75ffd0919c4dfcdd2b798"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8514,
+      "sha256": "29a4b47b388eae0aa6992b41206288382412887a63ffc24e64a780d5a616804a"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2540883,
+      "sha256": "573a724abeeb238df9298e8a233a9041b97998ea92a289e8fb5bd6a64307ecbb"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3302063,
+      "sha256": "e9d7ef8cd4c5a000a6ad30e804903c1d8694d8f9bb05d29e6ff3a549715fc0d0"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 524619,
+      "sha256": "757059c71b4e3fbfc8e4ed031d9dd8fed5cdc7348e1ea63028de3139b4360139"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 753140,
+      "sha256": "1d5004cec3c95644aa8bdc1b0ff6390343361d72f8d5db07943d31b576f69ad6"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

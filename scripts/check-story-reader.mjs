@@ -138,6 +138,20 @@ const listed=exits.reduce((sum,e)=>sum+Number(e.listedKg),0);
 assert.equal(listed,118240);
 assert.ok(article.includes(listed.toLocaleString('en-US')+' kg'));
 for(const html of [article,archive]){
+  const pair=html.split('<figure class="gate-pair')[1].split('</figure>')[0];
+  const example=exits.find(e=>e.container==='CIMU3359710');
+  assert.ok(pair.includes(example.container));
+  assert.deepEqual([...pair.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]),
+    [example.date+'T'+example.gateOutTime,example.date+'T'+example.emptyReturnTime]);
+  assert.match(pair,/Gate exit[\s\S]*Empty return/);
+}
+assert.match(archive,/12 of 22/);
+assert.match(article,/47 containers on 5 of the 8 bills/);
+assert.ok(article.includes('UN3536')&&article.includes('no evidence that cargo went missing'));
+assert.equal(article.split('id="shipper-owned"').length,2);
+assert.ok(article.indexOf('id="photograph"')<article.indexOf('id="cargo"')&&article.indexOf('id="cargo"')<article.indexOf('id="gate-events"'));
+assert.ok(article.includes('CIMU3359710')&&article.includes('class="story-close"'));
+for(const html of [article]){
   const marks=[...html.matchAll(/class="unit-marks" aria-hidden="true">([\s\S]*?)<\/div>/g)];
   assert.deepEqual(marks.map(m=>m[1].split('<i></i>').length-1),[freightCounts.east,freightCounts.paired,freightCounts.unloading]);
 }

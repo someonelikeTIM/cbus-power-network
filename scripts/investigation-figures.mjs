@@ -18,9 +18,9 @@ if(east+paired+unloading!==total||sum(ca,'containers')!==paired+unloading||
    new Set(exits.map(e=>e.container)).size!==paired)throw Error('Inconsistent Lordstown freight counts');
 
 const groups=[
-  ['east',east,'New Jersey','Full exits'],
+  ['east',east,'New Jersey','Left full'],
   ['paired',paired,'Long Beach','Paired exit and return'],
-  ['unloaded',unloading,'Long Beach','Unloading only']
+  ['unloaded',unloading,'Long Beach','Last shown unloaded']
 ];
 export function unitGrid(){
   return `<div class="unit-rows">${groups.map(([key,n,place,what])=>`
@@ -75,12 +75,34 @@ function chronology(id,title,items){
       </figure>`;
 }
 
+export function pairFigure(compact=false){
+  const example=exits.find(row=>row.container==='CIMU3359710');
+  if(!example||example.date!=='2026-12-23'||example.gateOutTime!==example.emptyReturnTime)
+    throw Error('Review the Lordstown lead against the carrier history');
+  const display=t=>{
+    const [hours,minutes]=t.split(':');
+    return `<time datetime="${example.date}T${t}">${Number(hours)%12||12}:${minutes} <small>${Number(hours)>=12?'p.m.':'a.m.'}</small></time>`;
+  };
+  return `<figure class="gate-pair${compact?' index-chart':''}">
+          <figcaption>One container, two entries</figcaption>
+          <div class="pair-origin"><code>${example.container}</code> · Long Beach · Dec 23, 2026</div>
+          <ol>
+            <li>${display(example.gateOutTime)}<span>Gate exit</span></li>
+            <li>${display(example.emptyReturnTime)}<span>Empty return</span></li>
+          </ol>
+          <div class="pair-caption">${compact?
+            `The same pattern appears on <b>${paired} of ${sum(ca,'containers')}</b> battery containers. What does an “empty return” mean here?`:
+            'Ocean Network Express marked both events as actual. Times shown as recorded by the carrier.'}</div>
+        </figure>`;
+}
+
 function cargo(){
   return `<figure class="cargo-summary wide-figure" aria-labelledby="last-location">
-        <figcaption id="last-location">Where the records stop</figcaption>
-        <p class="figure-subtitle">Each rectangle is one of the ${total} containers matched to a carrier. Last checked December 24, 2026.</p>
+        <figcaption id="last-location">${total} containers on ${sea.length} of the ${bills.length} bills we checked</figcaption>
+        <p class="figure-subtitle">Each box is one container. The other ${unlinked.length} bills have no verified container count.</p>
         ${unitGrid()}
-        <div class="cargo-note"><b>No verified delivery to Ohio</b> · An exit can also mean a shuttle within the port. The other ten may have moved since the last entry.</div>
+        <div class="cargo-note"><b>${east+paired} recorded exits.</b> The other ${unloading} histories end at unloading. None of these records tells us where a truck went next.</div>
+        <small class="check-date">Carrier records checked December 24, 2026</small>
       </figure>`;
 }
 
@@ -118,8 +140,8 @@ function equipment(){
   const listed=exits.reduce((total,e)=>total+Number(e.listedKg),0);
   const matches=exits.filter(e=>e.equipmentFileTime===e.date+' '+e.gateOutTime);
   if(!listed||matches.length!==exits.length)throw Error('Verify daily equipment records before updating this comparison');
-  return `<figure class="wide-figure equipment-check" id="shipper-owned">
-          <figcaption>What the carrier records say about the same ${matches.length} units</figcaption>
+  return `<figure class="wide-figure equipment-check" id="release-check">
+          <figcaption>What ONE recorded for all ${matches.length} units</figcaption>
           <dl>
             <div><dt>Tracking history</dt><dd><b>${matches.length} paired times</b>Each gate exit has an empty return recorded in the same minute.</dd></div>
             <div><dt>Release details</dt><dd><b>Y309 · Pier G</b>Each release lists the Pier G terminal for both discharge and delivery. None lists a service provider or a work order.</dd></div>
@@ -170,7 +192,7 @@ function feeComparison(){
 // the visible counts, timelines and table from the same records as the downloads.
 export function refreshFigures(html,story){
   const pieces=story==='lordstown'?{
-    cargo:cargo(),equipment:equipment(),ownership:ownership(),weights:weights(),rates:feeComparison(),
+    cargo:cargo(),pair:pairFigure(),equipment:equipment(),ownership:ownership(),weights:weights(),rates:feeComparison(),
     permit:chronology('permit-history','How the permit question developed',permit),
     events:exits.map(e=>`<tr data-container="${e.container}"><th scope="row"><code>${e.container}</code></th><td>${e.gateOutTime}</td><td>${e.emptyReturnTime}</td><td>…${e.masterBill.slice(-4)}</td></tr>`).join('\n              ')
   }:story==='lordstown-contracts'?{steps:reviewSteps(),funding:chronology('funding-history','The mayor’s contacts and decisions',funding)}:null;

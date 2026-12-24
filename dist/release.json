@@ -1,20 +1,18 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-24-lordstown-abstention",
+    "releaseId": "2026-12-24-lordstown-shipments",
     "status": "published",
     "preparedOn": "2026-12-24",
-    "publishedAt": "2026-12-24T22:24:30Z",
-    "dataRevision": 41,
+    "publishedAt": "2026-12-24T22:43:20Z",
+    "dataRevision": 42,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
-      "ls-mayor-response",
-      "ls-family-guidance",
-      "ls-law-2921-42",
-      "ls-law-102-03"
+      "ls-trade",
+      "ls-battery-class"
     ]
   },
-  "inputFingerprint": "b8bd0983a6fe3de22259f29a6deecd2a3a0ea2fe885f1db0aa192b3599a16173",
-  "manifest": "downloads/2026-12-24-lordstown-abstention/manifest.json"
+  "inputFingerprint": "1b6a02bc13cd35fb07b63176285abe1894692dcff9a635771f4c4a88f69676d2",
+  "manifest": "downloads/2026-12-24-lordstown-shipments/manifest.json"
 }

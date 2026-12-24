@@ -394,8 +394,8 @@ export const lordstownDocuments = [
     "url": "https://www.importinfo.com/skyvault-ai-llc",
     "date": null,
     "kind": "Commercial trade database",
-    "note": "Four visible rows plus one distinct sample list December 12 and 16 arrivals. The sample gives a Hallock Young consignee address. The profile changes over time.",
-    "checkedAt": "2026-12-22T18:30:25Z",
+    "note": "Five distinct bills appear in the table and sample. The two Long Beach entries for 22 containers list UN3536. The separate sample gives the recipient’s address.",
+    "checkedAt": "2026-12-24T22:42:19Z",
     "sha256": "6dbfaa66f653a0d0959700e49eb19b983dc3d1d28abd186deb020e5e95a8f4e4"
   },
   {
@@ -457,6 +457,18 @@ export const lordstownDocuments = [
     "checkedAt": "2026-12-24T19:07:24Z",
     "sha256": null,
     "method": "Compared all 22 CIMU numbers with column A in the embedded SOC Daily File 2.0, then checked columns B–D. The public CSV matched the same 12 units and times. Search by container number as the file changes."
+  },
+  {
+    "id": "ls-battery-class",
+    "title": "What UN3536 means on a battery shipment",
+    "publisher": "US Department of Transportation · Pipeline and Hazardous Materials Safety Administration",
+    "url": "https://www.phmsa.dot.gov/regulations/title49/interp/26-0051",
+    "date": "2026-07-08",
+    "kind": "Agency interpretation",
+    "note": "The agency describes batteries installed in a transport unit and designed to supply power outside it. The letter concerns the shipping classification and makes no determination about SkyVault or a specific shipment.",
+    "checkedAt": "2026-12-24T22:36:28Z",
+    "sha256": null,
+    "method": "Read PHMSA interpretation 26-0051 and compared the classification with the two publicly visible Long Beach descriptions."
   },
   {
     "id": "ls-one-guide",

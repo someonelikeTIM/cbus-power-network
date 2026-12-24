@@ -59,3 +59,27 @@ for (const figure of document.querySelectorAll('.chronology')) {
   // If a narrow track is resized, keep the selected date visible.
   new ResizeObserver(()=>{if(track.scrollWidth>track.clientWidth)show(selected,false);}).observe(track);
 }
+
+// A citation can point to a detail that is folded in the main reading path.
+// Expand only the relevant notes. Restore the anchor under the sticky header.
+function revealLinkedEvidence(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return;
+  const parents=[];
+  for(let el=target;el;el=el.parentElement)if(el.tagName==='DETAILS'&&!el.open)parents.push(el);
+  for(const el of parents.reverse())el.open=true;
+  if(parents.length)target.scrollIntoView({block:'start'});
+}
+revealLinkedEvidence();
+window.addEventListener('hashchange',revealLinkedEvidence);
+// Leave manually opened sections as they were after the print dialog closes.
+const openedForPrint=new Set();
+window.addEventListener('beforeprint',()=>{
+  for(const el of document.querySelectorAll('details.report-calculation:not([open])')){
+    openedForPrint.add(el);el.open=true;
+  }
+});
+window.addEventListener('afterprint',()=>{
+  for(const el of openedForPrint)el.open=false;
+  openedForPrint.clear();
+});

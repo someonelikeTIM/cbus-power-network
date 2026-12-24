@@ -5,20 +5,20 @@ import {contractConnections} from './lordstown-contracts.js';
 export const investigations = [
   {
     id: 'lordstown-contracts',
-    title: 'Lordstown’s mayor signed a review order. Eight weeks later, she abstained.',
+    title: 'Lordstown’s mayor signed a $65,000 review order. Why did she sit out the Foxconn vote?',
     href: './investigations/lordstown-contracts.html',
     publishedOn: '2026-12-22',
-    summary: 'Woodward explained why she abstained. The timing of the interest and its bearing on an earlier review order and later funding discussions remain open.',
+    summary: 'Eight weeks separated the signature and the vote. Jackie Woodward told us why she abstained. The village records raise a second question about who handled the work in between.',
     records: contractConnections.map(record=>record.id),
     searchAliases: ['Jackie Woodward', 'Jaclyn Woodward', 'Shane Brown', 'Main Lite Electric', 'Hunt, Guillot & Associates', 'Hallock Young', 'Appalachian Regional Commission', 'Eastgate', 'water grant', '38-2025', '2025-7', '2025-9'],
     terms: 'Lordstown Ohio Foxconn site plan abstention recusal conflict of interest SoftBank Shimizu Crescent Dune Verdantas eight traffic signals water main connector engineering review bidding agreement contractor'
   },
   {
     id: 'lordstown',
-    title: 'SoftBank ordered a stop in Lordstown. Where did the equipment go?',
+    title: 'SoftBank ordered a halt to a Lordstown data center pilot. Two ships had already sailed.',
     href: './investigations/lordstown.html',
     publishedOn: '2026-12-22',
-    summary: 'We traced 47 containers to two U.S. ports. See the latest gate records, the village’s permit response and the mayor’s role in the project.',
+    summary: 'A ship carrying backup batteries reached California the day SoftBank confirmed the stop order. Did the equipment ever make it to the former GM plant in Ohio?',
     records: lordstownConnections.map(record => record.id),
     searchAliases: ['Lordstown', 'SkyVault', 'SoftBank', 'Foxconn', 'Crescent Dune', 'Jackie Woodward', 'Jaclyn Woodward', 'Hallock Young',
       'Chris Kogelnik', 'Phil McAuley', 'Great Way Trading', 'Four Season Logistics', 'Shenzhen Hanki', 'SZQI', 'FSGT', 'Y309', 'Capitol Counsel', 'John D. Raffaelli', 'Michael J. Lamoureux', 'SkyVault ownership', 'ITS Long Beach', 'International Transportation Service', 'GTQU', 'gate exits', 'permit update', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
