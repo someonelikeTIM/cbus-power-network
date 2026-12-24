@@ -15,9 +15,8 @@ import {issueDefinitions} from './record-issues.js';
 import {investigationSources} from './investigation-records.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-24-lordstown-ownership',status:'published',preparedOn:'2026-12-24',publishedAt:'2026-12-24T19:31:12Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[
-  'ls-capitol-register','ls-capitol-q2','ls-capitol-q3','ls-softbank-accounts',
-  'ls-lamoureux-register','ls-lamoureux-q2','ls-lamoureux-q3'
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-24-lordstown-abstention',status:'published',preparedOn:'2026-12-24',publishedAt:'2026-12-24T22:24:30Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[
+  'ls-mayor-response','ls-family-guidance','ls-law-2921-42','ls-law-102-03'
 ] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {

@@ -52,13 +52,14 @@ for(const [html,name] of [[article,'permit-history'],[funding,'funding-history']
   const panels=[...figure.matchAll(/<li class="milestone" id="([^"]+)">([\s\S]*?)<\/li>/g)];
   assert.ok(steps.length>=7);
   assert.equal(panels.length,steps.length);
+  assert.ok(figure.includes('--date-count:'+steps.length+'"'));
   steps.forEach(([,id,idx,date,display,label],i)=>{
     assert.equal(id,name+'-date-'+i);
     assert.equal(idx,String(i));
     assert.ok(!i||steps[i-1][3]<date);
     assert.equal(panels[i][1],name+'-detail-'+i);
     assert.ok(panels[i][2].includes(display+' · '+label));
-    assert.match(panels[i][2],/<a href="(?:https:\/\/www\.lordstown\.com\/[^"]+|#permit-update)">/);
+    assert.match(panels[i][2],/<a href="(?:https:\/\/www\.lordstown\.com\/[^"]+|#permit-update|#mayor-response)">/);
   });
 }
 assert.ok(article.includes('id="permit-update"')&&article.includes('after reopening in January')&&article.includes('no written ruling'));
@@ -75,6 +76,25 @@ for(const [key,id,date] of [
   assert.equal(e.amount,undefined);
   assert.deepEqual(e.issues,[]);
 }
+const vote=byId.get('ls-abstention');
+assert.equal(vote.source,'jackie-woodward');
+assert.equal(vote.target,'lordstown-plan');
+assert.equal(vote.amount,undefined);
+assert.equal(vote.timeline.date.start,'2025-09-16');
+assert.deepEqual(vote.issues,['conflict-of-interest']);
+const response=sources.find(s=>s.id==='ls-mayor-response');
+assert.equal(response.url,'https://cbuspower.org/investigations/lordstown-contracts.html#mayor-response');
+assert.equal(response.date,'2026-12-24');
+assert.ok(vote.sourceIds.includes('ls-plan')&&vote.sourceIds.includes(response.id));
+assert.ok(vote.sourceIds.includes('ls-family-guidance'));
+for(const html of [article,funding]){
+  const note=html.split('id="mayor-response"')[1].split('</aside>')[0];
+  assert.ok(note.includes('<p>'+vote.evidence+'</p>'));
+  assert.ok(note.includes('not independently verified'));
+  assert.doesNotMatch(html,/what interest did Woodward mean|underlying interest remains unknown/i);
+}
+assert.equal(edges.filter(e=>e.sourceIds.includes(response.id)).length,1);
+assert.ok(!investigationRelease(new Set(sources.map(s=>s.id).filter(id=>id!==response.id)),[]).edges.some(e=>e.id===vote.id));
 const ownership=article.split('id="ownership">')[1].split('</section>')[0];
 assert.match(ownership,/33\.33%[\s\S]+100%[\s\S]+day unknown/);
 const onCalendar=ownership.split('<div class="sale-calendar"')[1].split('</div>')[0];

@@ -4,7 +4,7 @@ import {lordstownEntity as entity,lordstownLink} from './lordstown.js';
 
 const link=(...args)=>({...lordstownLink(...args),reportId:'lordstown-contracts'});
 const discussion={status:'acknowledged',role:'Board discussion'};
-const limits='The record does not establish the nature of the mayor’s interest, when it arose or whether it covered this action.';
+const limits='The record does not establish when the mayor’s interest arose or whether it covered this action.';
 const unknownCost='The record does not establish the final charge, payment or reimbursement.';
 
 export const contractEntities=[

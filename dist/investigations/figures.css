@@ -40,7 +40,7 @@
 .chronology-tools button[aria-disabled=false]:hover {background:#164f58;color:white}
 .date-track {
   grid-column:1/-1;min-width:0;max-width:100%;display:grid;grid-auto-flow:column;
-  grid-auto-columns:calc(100% / 7);overflow-x:auto;overscroll-behavior-inline:contain;
+  grid-auto-columns:calc(100% / var(--date-count,7));overflow-x:auto;overscroll-behavior-inline:contain;
   scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8caaae transparent;
   padding:3px 0 .6rem;
 }
@@ -81,6 +81,8 @@
 .report .permit-note {padding:1rem 1.25rem;background:#f1f6f5;color:#193e43;border-left:3px solid #18626a;margin:1.3rem 0;scroll-margin-top:3.5rem}
 .report .permit-note strong {display:block;margin-bottom:5px}
 .report .permit-note p {margin:.25rem 0}
+.report .mayor-note {scroll-margin-top:1rem}
+.report .mayor-note .source-limit {font:400 .91rem/1.47 var(--sans);color:#43565a;margin-top:.7rem}
 .review-steps ol {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:1.35rem 0 0;padding:0}
 .review-steps li {display:flex;flex-direction:column;position:relative;padding:0 1.2rem 0 0;gap:.5rem;font:400 .94rem/1.45 var(--sans)}
 .review-steps li:last-child {padding-right:0}

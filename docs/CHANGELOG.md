@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — The mayor explains her abstention
+
+[Woodward’s response](https://cbuspower.org/investigations/lordstown-contracts.html#mayor-response) is now distinguished from the September 16, 2025 vote in both Lordstown stories and on the [map record](https://cbuspower.org/?map=explore&anchor=jackie-woodward&record=relationship:ls-abstention). The update identifies the source of the explanation and distinguishes it from the questions that remain about timing and other decisions.
+
+Edition `2026-12-24-lordstown-abstention`, data revision 41, adds three source records. The vote keeps its original date and endpoints. Totals are 836 entities, 1,655 relationships, 533 sources, 660 events and 20 open questions.
+
 ## 2026-12-24 — SkyVault ownership and departure dates
 
 A [November timeline](https://cbuspower.org/investigations/lordstown.html#ownership) compares two sailings with the month SoftBank says it sold its SkyVault stake. Federal lobbying disclosures put that stake at 33.33% in the second quarter and 100% in the third. The November 10 financial report covers an earlier accounting period. Neither source identifies who authorized a particular shipment or received it.

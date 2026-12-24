@@ -1,23 +1,20 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-24-lordstown-ownership",
+    "releaseId": "2026-12-24-lordstown-abstention",
     "status": "published",
     "preparedOn": "2026-12-24",
-    "publishedAt": "2026-12-24T19:31:12Z",
-    "dataRevision": 40,
+    "publishedAt": "2026-12-24T22:24:30Z",
+    "dataRevision": 41,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
-      "ls-capitol-register",
-      "ls-capitol-q2",
-      "ls-capitol-q3",
-      "ls-softbank-accounts",
-      "ls-lamoureux-register",
-      "ls-lamoureux-q2",
-      "ls-lamoureux-q3"
+      "ls-mayor-response",
+      "ls-family-guidance",
+      "ls-law-2921-42",
+      "ls-law-102-03"
     ]
   },
-  "inputFingerprint": "f56d117352f05158b8596692d1364bb1a5462e7c5b5762c25783bda926a489bf",
-  "manifest": "downloads/2026-12-24-lordstown-ownership/manifest.json"
+  "inputFingerprint": "b8bd0983a6fe3de22259f29a6deecd2a3a0ea2fe885f1db0aa192b3599a16173",
+  "manifest": "downloads/2026-12-24-lordstown-abstention/manifest.json"
 }

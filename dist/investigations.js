@@ -8,7 +8,7 @@ export const investigations = [
     title: 'Lordstown’s mayor signed a review order. Eight weeks later, she abstained.',
     href: './investigations/lordstown-contracts.html',
     publishedOn: '2026-12-22',
-    summary: 'The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.',
+    summary: 'Woodward explained why she abstained. The timing of the interest and its bearing on an earlier review order and later funding discussions remain open.',
     records: contractConnections.map(record=>record.id),
     searchAliases: ['Jackie Woodward', 'Jaclyn Woodward', 'Shane Brown', 'Main Lite Electric', 'Hunt, Guillot & Associates', 'Hallock Young', 'Appalachian Regional Commission', 'Eastgate', 'water grant', '38-2025', '2025-7', '2025-9'],
     terms: 'Lordstown Ohio Foxconn site plan abstention recusal conflict of interest SoftBank Shimizu Crescent Dune Verdantas eight traffic signals water main connector engineering review bidding agreement contractor'

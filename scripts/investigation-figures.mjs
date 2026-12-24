@@ -51,7 +51,8 @@ const funding=[
   ['2025-08-05','Owner changing','Woodward said Brown had assured her the previous day that Foxconn remained committed. The solicitor explained that a sale could change who needed to sign.','brown-assurance',15,'Minutes · pp. 15–16'],
   ['2025-09-16','Mayor abstains','Brown told the commission Foxconn had agreed to pay for the lights and water main. Woodward cited a conflict when asked about her abstention.','plan',14,'Transcript · pp. 14–18'],
   ['2026-03-17','Overruns discussed','Woodward reported a call with Brown. In her account, he suggested Foxconn cover water costs above a proposed $3 million limit. She described the lights as separate.','brown-call',19,'Minutes · pp. 19–22'],
-  ['2026-11-05','Village signs','After a 6–0 council vote, the mayor and clerk signed the infrastructure agreement. It reserves the village’s authority over land use.','agreement',14,'Terms and signatures · pp. 14–15']
+  ['2026-11-05','Village signs','After a 6–0 council vote, the mayor and clerk signed the infrastructure agreement. It reserves the village’s authority over land use.','agreement',14,'Terms and signatures · pp. 14–15'],
+  ['2026-12-24','Mayor explains','Woodward explained her abstention to CBUS Power. The timing and the scope of that interest remain unresolved.',null,null,'Read the mayor’s explanation','#mayor-response']
 ];
 function chronology(id,title,items){
   const choices=items.map(([date,label],i)=>`<button type="button" id="${id}-date-${i}" data-index="${i}"><time datetime="${date}">${dateLabel(date)}</time><span>${esc(label)}</span></button>`).join('\n            ');
@@ -65,7 +66,7 @@ function chronology(id,title,items){
           <button type="button" class="previous" aria-label="Previous date">←</button>
           <button type="button" class="next" aria-label="Next date">→</button>
         </div>
-        <div class="date-track" aria-label="${esc(title)}" hidden>
+        <div class="date-track" style="--date-count:${items.length}" aria-label="${esc(title)}" hidden>
             ${choices}
         </div>
         <ol class="milestones">

@@ -596,6 +596,40 @@ export const lordstownDocuments = [
     "sha256": "538dfbeb8c83b5d460ed8d5af20fd8bc6b505e06b0d1760ac7190334405006e5"
   },
   {
+    "id": "ls-mayor-response",
+    "title": "Why Mayor Woodward says she abstained",
+    "publisher": "CBUS Power",
+    "url": "https://cbuspower.org/investigations/lordstown-contracts.html#mayor-response",
+    "date": "2026-12-24",
+    "kind": "Direct response · published summary",
+    "note": "The mayor explained her September 2025 abstention to CBUS Power on December 24, 2026. This link opens the attributed summary. The timing and scope remain unresolved.",
+    "checkedAt": "2026-12-24T21:54:14Z",
+    "sha256": null,
+    "method": "Checked the reply against the original question and the mayor’s published office address. The response is her account. We have not independently verified the underlying income."
+  },
+  {
+    "id": "ls-family-guidance",
+    "title": "Ohio Ethics Commission Advisory Opinion 2009-02",
+    "publisher": "Ohio Ethics Commission",
+    "url": "https://ethics.ohio.gov/advice/opinions/2009-02.pdf",
+    "date": "2009-03-03",
+    "kind": "Formal advisory opinion",
+    "note": "PDF pages 5, 7 and 8 discuss contract interests, a zoning example and voluntary abstention. The Commission gave general guidance in a different matter.",
+    "checkedAt": "2026-12-24T21:59:46Z",
+    "sha256": "0eb9bf16bbce7f3663838c4aa4dfb65b102ac14f20b38538d01d906f9b122618"
+  },
+  {
+    "id": "ls-law-2921-42",
+    "title": "Ohio Revised Code §2921.42 · Interests in public contracts",
+    "publisher": "Ohio Legislative Service Commission",
+    "url": "https://codes.ohio.gov/ohio-revised-code/section-2921.42",
+    "date": "2007-09-29",
+    "kind": "Statute · effective date",
+    "note": "Division (A)(1) addresses authorizing a public contract in which an official, a family member or a business associate has an interest. The statute includes exceptions.",
+    "checkedAt": "2026-12-24T21:59:46Z",
+    "sha256": "885515d8588ba1e53a40f07e4efaf346ebc586e3035c27167b8c482ce7de3844"
+  },
+  {
     "id": "ls-ethics",
     "title": "Conflicts of interest and withdrawal from a matter",
     "publisher": "Ohio Ethics Commission",
@@ -614,7 +648,7 @@ export const lordstownDocuments = [
     "date": "2023-04-04",
     "kind": "Statute · effective date",
     "note": "Division (D) concerns the use of public authority or influence to secure something of value that could substantially and improperly influence official duties.",
-    "checkedAt": "2026-12-22T20:46:41Z",
+    "checkedAt": "2026-12-24T21:59:46Z",
     "sha256": "1ceea9c2dcc88e55b7370e1275c8271265adb5f68c01edf9732cc9d214f18241"
   },
   {

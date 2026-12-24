@@ -39,7 +39,7 @@ const gateReview = {
 const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits','ls-terminal','ls-gate','ls-shipper-owned']);
 const fundingReview = {
   ...lordstownReview, reviewedAt:'2026-12-24',
-  note:'Checked the dates, speakers, meeting roles and vote against council and board minutes. The grant figures are estimates. The basis of the mayor’s abstention remains unknown.'
+  note:'Checked the dates, speakers, meeting roles and vote against council and board minutes. The grant figures are estimates. The scope of the mayor’s abstention remains unresolved.'
 };
 const checkedFunding=new Set([
   'hallock-connector','ls-grant-scope','ls-connector-scope',
@@ -54,7 +54,13 @@ const checkedOwnership=new Set([
   'capitol-counsel','john-d-raffaelli','michael-j-lamoureux','ls-federal-retainer','ls-federal-representative',
   'ls-federal-registrant','ls-skyvault-third','ls-skyvault-full','ls-factory-impairment'
 ]);
-const reviewOf = record => checkedOwnership.has(record.id) ? ownershipReview :
+const responseReview={
+  ...lordstownReview, reviewedAt:'2026-12-24',
+  note:'Checked the dated planning vote separately from the mayor’s subsequent explanation. The scope of the interest and its effect on any other decision remain unverified.'
+};
+const checkedResponse=new Set(['jackie-woodward','ls-abstention','ls-funding-question','ls-review-signed','ls-first-signature']);
+const reviewOf = record => checkedResponse.has(record.id) ? responseReview :
+  checkedOwnership.has(record.id) ? ownershipReview :
   checkedFunding.has(record.id) ? fundingReview :
   recheckedFreight.has(record.id) ? gateReview :
   record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;

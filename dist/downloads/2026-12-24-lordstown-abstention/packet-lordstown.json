@@ -1,0 +1,2004 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-24-lordstown-abstention",
+    "status": "published",
+    "preparedOn": "2026-12-24",
+    "publishedAt": "2026-12-24T22:24:30Z",
+    "dataRevision": 41,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-mayor-response",
+      "ls-family-guidance",
+      "ls-law-2921-42",
+      "ls-law-102-03"
+    ]
+  },
+  "meta": {
+    "title": "CBUS Power",
+    "reviewed": "2026-12-24",
+    "version": 41,
+    "scope": "Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.",
+    "limitations": "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "enrichmentState": "complete",
+    "pendingSourceIds": [],
+    "infrastructureState": "complete",
+    "politicalState": "complete",
+    "flowState": "complete",
+    "trailState": "complete",
+    "mediaState": "complete",
+    "civicState": "complete",
+    "donationState": "complete",
+    "election2026Phase": "Two county offices have official November 19 results; eight state/district races retain dated unofficial returns; no new term is inferred",
+    "campaign2026State": "source-checked subset",
+    "campaign2026Coverage": "Official roster for selected statewide and Franklin County races; selected financial filings and campaign statements, with incomplete donor and outside-spending ledgers.",
+    "epsteinState": "complete",
+    "redflexState": "complete",
+    "cmcState": "complete"
+  },
+  "entities": [
+    {
+      "id": "skyvault",
+      "name": "SkyVault AI LLC",
+      "category": "corporation",
+      "role": "Modular data center developer and listed consignee",
+      "description": "SkyVault described the chip-testing project to Lordstown officials. Shipping databases list the company at the former factory address. Receipt of the December cargo in Ohio remains unconfirmed.",
+      "sourceIds": [
+        "ls-pilot",
+        "ls-batteries",
+        "ls-trade"
+      ],
+      "x": 10360,
+      "y": 870,
+      "aliases": [
+        "SkyVault",
+        "SkyVault AI"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "qiangshi-wuxi",
+      "name": "Qiangshi (Wuxi) Technology",
+      "category": "corporation",
+      "role": "Chinese shipper in SkyVault trade records",
+      "description": "Selected December bills identify this shipper and name SkyVault as consignee. The name appears with spacing variations across trade records.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries"
+      ],
+      "x": 10770,
+      "y": 450,
+      "aliases": [
+        "Qiang Shi (Wuxi) Technology",
+        "Qiangshi (Wuxi) Technology Co., Ltd."
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "skyvault-freight",
+      "name": "SkyVault’s December cargo",
+      "category": "initiative",
+      "role": "Eight selected U.S. arrival records",
+      "description": "Eight distinct bills list 971,200 kg of refrigeration and battery equipment. Five bills could be matched to ocean carriers. The reported weights do not show delivery in Ohio.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries",
+        "ls-zim",
+        "ls-one10",
+        "ls-one12"
+      ],
+      "x": 10770,
+      "y": 870,
+      "aliases": [
+        "SkyVault shipments",
+        "SkyVault equipment",
+        "971,200 kg",
+        "971.2 metric tons"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "zim-shipping",
+      "name": "ZIM Integrated Shipping Services",
+      "category": "corporation",
+      "role": "Ocean carrier for three refrigeration bills",
+      "description": "ZIM’s tracker shows 25 full containers exiting its system at Maher Terminal on December 14 and 15. The carrier record ends there.",
+      "sourceIds": [
+        "ls-zim"
+      ],
+      "x": 11180,
+      "y": 450,
+      "aliases": [
+        "ZIM Coral"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "one-shipping",
+      "name": "Ocean Network Express",
+      "category": "corporation",
+      "role": "Ocean carrier for two battery bills",
+      "description": "The carrier recorded unloading for 22 battery containers at Long Beach. Twelve histories now pair a gate exit with an empty return in the same minute. Their inland destination remains unknown.",
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12"
+      ],
+      "x": 11180,
+      "y": 1300,
+      "aliases": [
+        "ONE Friendship",
+        "ONE"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "its-long-beach",
+      "name": "International Transportation Service, LLC",
+      "category": "corporation",
+      "role": "Long Beach marine terminal operator",
+      "description": "The terminal at Pier G in Long Beach has facility code Y309. Ocean Network Express lists ITS as the unloading location for two SkyVault battery consignments.",
+      "sourceIds": [
+        "ls-its",
+        "ls-one10",
+        "ls-one12"
+      ],
+      "x": 11590,
+      "y": 870,
+      "aliases": [
+        "ITS Long Beach",
+        "Pier G",
+        "Y309"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "cimc-containers",
+      "name": "CIMC Containers (Group) Co., Ltd.",
+      "category": "corporation",
+      "role": "CIMU code holder",
+      "description": "The registry lists this company for CIMU, the prefix on 22 containers in the two Long Beach carrier results. A prefix cannot identify who made the batteries.",
+      "sourceIds": [
+        "ls-cimu",
+        "ls-one10",
+        "ls-one12",
+        "ls-code"
+      ],
+      "x": 11180,
+      "y": 1730,
+      "aliases": [
+        "CIMU",
+        "CIMC Container (Group)"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "nantong-fohsin",
+      "name": "Nantong Fohsin Container Manufacturing",
+      "category": "corporation",
+      "role": "FOHU code holder",
+      "description": "FOHU is registered to this company. The three ZIM bills show that prefix on their 25 containers.",
+      "sourceIds": [
+        "ls-fohu",
+        "ls-zim",
+        "ls-code"
+      ],
+      "x": 11180,
+      "y": 870,
+      "aliases": [
+        "FOHU"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "great-way-trading",
+      "name": "Great Way Trading & Transportation, Inc.",
+      "category": "corporation",
+      "role": "Arrival notice contact on three bills",
+      "description": "Three refrigeration records identify Great Way as the party to notify. The records do not show that it picked up, transported or received the equipment.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-notify"
+      ],
+      "x": 12000,
+      "y": 450,
+      "aliases": [
+        "Great Way Trading and Transportation"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "four-season-logistics",
+      "name": "Four Season Logistics Corporation",
+      "category": "corporation",
+      "role": "Shipping company listed under FSGT",
+      "description": "Panjiva pairs Four Season Logistics Corporation with FSGT, the carrier code on three SkyVault refrigeration bills. The ocean carrier was ZIM.",
+      "sourceIds": [
+        "ls-fsgt",
+        "ls-trade"
+      ],
+      "x": 12000,
+      "y": 870,
+      "aliases": [
+        "FSGT"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "shenzhen-hanki",
+      "name": "Shenzhen Hanki Logistics Co Ltd",
+      "category": "corporation",
+      "role": "Shipping company listed under SZQI",
+      "description": "Panjiva pairs Shenzhen Hanki with SZQI, the carrier code on two SkyVault battery records from Long Beach. The ocean carrier was ONE.",
+      "sourceIds": [
+        "ls-szqi",
+        "ls-trade"
+      ],
+      "x": 12000,
+      "y": 1300,
+      "aliases": [
+        "SZQI",
+        "Shenzhen Hanki Logistics"
+      ],
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ls-shipper",
+      "source": "qiangshi-wuxi",
+      "target": "skyvault-freight",
+      "type": "affiliation",
+      "label": "Listed as shipper on eight selected bills",
+      "evidence": "The trade profiles use Qiangshi and Qiang Shi for the Wuxi shipper. Both name SkyVault as consignee. Two overlapping bill IDs were counted once.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries"
+      ],
+      "locator": "Four populated rows and sample bill",
+      "period": "December 12–16, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "A shipper field does not establish the manufacturer.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Four populated rows and sample bill"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-batteries",
+          "locator": "Five public battery rows"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-freight",
+      "source": "skyvault-freight",
+      "target": "skyvault",
+      "type": "affiliation",
+      "label": "Named consignee on eight bills",
+      "evidence": "The selected records total 971,200 kg of listed weight. Three refrigeration bills account for 449,000 kg and five battery bills account for 522,200 kg.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries"
+      ],
+      "locator": "Four visible table rows and sample FSGTSZNSE2611009",
+      "period": "December 12–16, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "Distinct bill numbers are not necessarily distinct physical loads. The records checked do not establish delivery, installation or use in Ohio.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Four visible table rows and sample FSGTSZNSE2611009"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-batteries",
+          "locator": "Rows ending 015–019, two also in ImportInfo"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-zim",
+      "source": "skyvault-freight",
+      "target": "zim-shipping",
+      "type": "affiliation",
+      "label": "Three refrigeration bills match ZIM",
+      "evidence": "The ZIM Coral sailed from Shanghai November 5. The three master bills show 25 containers and December 12 arrival. ImportInfo lists 449,000 kg across the corresponding house bills.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-zim"
+      ],
+      "locator": "House bills ending 1009, 1010 and 1011",
+      "period": "November 5 to December 12, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-12",
+          "end": "2026-12-12",
+          "role": "Vessel arrival",
+          "note": ""
+        }
+      },
+      "context": "The records checked do not establish delivery, installation or use in Ohio.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "House bills ending 1009, 1010 and 1011"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-zim",
+          "locator": "Routing and container histories for the three ZIMUSNH7230553–555 bills"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-one",
+      "source": "skyvault-freight",
+      "target": "one-shipping",
+      "type": "affiliation",
+      "label": "Two battery bills match ONE Friendship",
+      "evidence": "The 10-container bill lists 89,600 kg. The 12-container bill lists 123,600 kg. Each sample history shows a November 21 vessel departure from Yantian.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries",
+        "ls-one10",
+        "ls-one12"
+      ],
+      "locator": "Rows with master numbers ending 8747700 and 8656600",
+      "period": "November 21 to December 16, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-11-21",
+          "end": "2026-11-21",
+          "role": "Vessel departure",
+          "note": ""
+        }
+      },
+      "context": "The records checked do not establish delivery, installation or use in Ohio.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Rows with master numbers ending 8747700 and 8656600"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-batteries",
+          "locator": "Two corresponding December 16 rows"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "10 result rows and first container history"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "12 result rows and first container history"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-discharge",
+      "source": "skyvault-freight",
+      "target": "its-long-beach",
+      "type": "affiliation",
+      "label": "22 battery containers unloaded at Long Beach",
+      "evidence": "All ten entries on ONEYCANGA8747700 and all twelve on ONEYCANGA8656600 showed unloading at ITS on December 22. On that date the two sample histories still listed estimated exits.",
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-its"
+      ],
+      "locator": "December 22 history for CIMU3359407",
+      "period": "December 22, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-22",
+          "end": "2026-12-22",
+          "role": "Cargo unloaded",
+          "note": ""
+        }
+      },
+      "context": "The same 22 containers arrived by ship on December 16. Twelve have additional terminal events on December 23.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "December 22 history for CIMU3359407"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "December 22 history for CIMU3359710"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-its",
+          "locator": "Facility code Y309 on Pier G"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-long-beach-exits",
+      "source": "skyvault-freight",
+      "target": "its-long-beach",
+      "type": "affiliation",
+      "label": "12 battery containers have matching exit and return times",
+      "evidence": "ONE marked a gate exit and an empty return as actual in the same minute for each of 12 units. Four were on the ten-container bill and eight on the twelve-container bill. The last recorded event for the other ten was unloading.",
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-one-guide",
+        "ls-its"
+      ],
+      "locator": "Histories for CIMU3359449, 3359475, 3359705 and 3359726",
+      "period": "December 23, 2026. Checked December 24",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-23",
+          "end": "2026-12-23",
+          "role": "Carrier gate and return entries",
+          "note": ""
+        }
+      },
+      "context": "The exit description also covers a port shuttle. The paired entries do not identify a trucker, prove a physical round trip or document where the equipment went.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "Histories for CIMU3359449, 3359475, 3359705 and 3359726"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "Histories for CIMU3359264, 3359330, 3359480, 3359644, 3359670, 3359686, 3359710 and 3359731"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one-guide",
+          "locator": "Event labels and markers on pp. 10 and 12"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-its",
+          "locator": "FIRMS code Y309 at Pier G"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-shipper-owned",
+      "source": "one-shipping",
+      "target": "skyvault-freight",
+      "type": "affiliation",
+      "label": "Marked all 22 battery containers as shipper-owned",
+      "evidence": "ONE’s equipment register matched all 12 exit records at the same minute. Each match directed delivery questions to the shipper or consignee. The instructions say to keep these containers out of ONE’s yards.",
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-soc",
+        "ls-one-guide"
+      ],
+      "locator": "S.O.C designation and weight for ten units",
+      "period": "Carrier records checked December 24, 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "This is an equipment classification. It establishes neither the specific owner nor a physical return, trucking company or final destination.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-24",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "S.O.C designation and weight for ten units"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "S.O.C designation and weight on both pages"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-soc",
+          "locator": "SOC Daily File 2.0, columns A–D, match by the 12 IDs in the gate table"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one-guide",
+          "locator": "Gate and empty events, pp. 10 and 12"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-notify-party",
+      "source": "skyvault-freight",
+      "target": "great-way-trading",
+      "type": "affiliation",
+      "label": "Named for arrival notices on three bills",
+      "evidence": "All three refrigeration bills list Great Way in the notify field and SkyVault as consignee. The two Long Beach records instead list SkyVault in both fields.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-notify"
+      ],
+      "locator": "Sample ending 1009 and table rows ending 1010, 1011, 015 and 019",
+      "period": "December 12 and 16, 2026 arrivals",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "An arrival notice field cannot identify who picked up the load, drove the truck or took delivery.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Sample ending 1009 and table rows ending 1010, 1011, 015 and 019"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-notify",
+          "locator": "Fields 3 and 5, consignee and notify party"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-fsgt",
+      "source": "skyvault-freight",
+      "target": "four-season-logistics",
+      "type": "affiliation",
+      "label": "FSGT on three refrigeration bills",
+      "evidence": "The sample and two rows for the New Jersey arrivals give FSGT as the carrier code. Panjiva’s shipping directory pairs that code with Four Season Logistics Corporation.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-fsgt",
+        "ls-zim"
+      ],
+      "locator": "Carrier code on FSGTSZNSE2611009, 1010 and 1011",
+      "period": "December 12, 2026 arrivals",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "This identifies a house bill code. It gives no evidence of inland custody or delivery.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Carrier code on FSGTSZNSE2611009, 1010 and 1011"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-fsgt",
+          "locator": "Shipping company profile, name and SCAC"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-zim",
+          "locator": "Master bills show ZIM Coral"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-szqi",
+      "source": "skyvault-freight",
+      "target": "shenzhen-hanki",
+      "type": "affiliation",
+      "label": "SZQI on two Long Beach battery bills",
+      "evidence": "The carrier code on the two Long Beach house bills matches Panjiva’s entry for Shenzhen Hanki Logistics. Both master numbers identify ONE as ocean carrier.",
+      "sourceIds": [
+        "ls-trade",
+        "ls-szqi",
+        "ls-one10",
+        "ls-one12"
+      ],
+      "locator": "Carrier code and master numbers for SZQIHKYTN2611015 and 019",
+      "period": "December 16, 2026 arrivals",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "Three other bills start with the same letters. Their carrier fields and ports could not be verified. No inland movement is established.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Carrier code and master numbers for SZQIHKYTN2611015 and 019"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-szqi",
+          "locator": "Shipping company profile, name and SCAC"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "Master bill ending 8747700"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "Master bill ending 8656600"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-battery-code",
+      "source": "skyvault-freight",
+      "target": "cimc-containers",
+      "type": "affiliation",
+      "label": "CIMU prefix on 22 battery containers",
+      "evidence": "The 10- and 12-container ONE results use CIMU throughout. The registry assigns that prefix to CIMC Containers (Group) Co., Ltd.",
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-trade",
+        "ls-cimu",
+        "ls-code"
+      ],
+      "locator": "10 container numbers",
+      "period": "December 2026 carrier results",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "The prefix identifies the container owner or principal operator. It does not identify the manufacturer of the contents or the operator of the facility.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one10",
+          "locator": "10 container numbers"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-one12",
+          "locator": "12 container numbers"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Battery descriptions and master numbers"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-cimu",
+          "locator": "Company field"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-code",
+          "locator": "Owner prefix definition"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "ls-chiller-code",
+      "source": "skyvault-freight",
+      "target": "nantong-fohsin",
+      "type": "affiliation",
+      "label": "FOHU prefix on 25 refrigeration containers",
+      "evidence": "All three ZIM bills show FOHU container identifiers. The registry assigns FOHU to Nantong Fohsin.",
+      "sourceIds": [
+        "ls-zim",
+        "ls-trade",
+        "ls-fohu",
+        "ls-code"
+      ],
+      "locator": "Container histories on all three bills",
+      "period": "December 2026 carrier results",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "lordstown",
+      "context": "The prefix identifies the container owner or principal operator. It does not identify the manufacturer of the contents or the operator of the facility.",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-22",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-zim",
+          "locator": "Container histories on all three bills"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-trade",
+          "locator": "Refrigeration descriptions and master numbers"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-fohu",
+          "locator": "Company field"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "ls-code",
+          "locator": "Owner prefix definition"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ls-pilot",
+      "title": "SkyVault and SoftBank address Lordstown Council",
+      "publisher": "Village of Lordstown",
+      "date": "2026-09-21",
+      "kind": "Meeting transcript",
+      "note": "Pages 9–20 describe a 42 MW test, the original permit, a logistics plan and the competing accounts of scope.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:19:45Z",
+      "url": "https://www.lordstown.com/wp-content/uploads/September-21-2026-1.pdf",
+      "publicationDate": {
+        "value": "2026-09-21",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:19:45Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "5759d1a24643a3779967493296a3fd124102afa33b96e5c189e1531845f5bc64",
+        "checks": [
+          "Pages 9–20 describe a 42 MW test, the original permit, a logistics plan and the competing accounts of scope."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-halt",
+      "title": "SoftBank evaluates its options after selling SkyVault",
+      "publisher": "The Business Journal",
+      "date": "2026-12-15",
+      "kind": "Company response reported locally",
+      "note": "December 16 update to the December 15 article. A spokesperson described the November sale, direction to stop work and time needed to remove material.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:30:26Z",
+      "url": "https://businessjournaldaily.com/softbanks-sale-of-skyvault-raises-questions-about-lordstown-plans/",
+      "publicationDate": {
+        "value": "2026-12-15",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:30:26Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "c43d0a346e070530aac262a44f1ec8ffedf0f343a7440e222941cfd61faec67a",
+        "checks": [
+          "December 16 update to the December 15 article. A spokesperson described the November sale, direction to stop work and time needed to remove material."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-trade",
+      "title": "SkyVault AI LLC · U.S. import activity",
+      "publisher": "ImportInfo",
+      "date": null,
+      "kind": "Commercial trade database",
+      "note": "Four visible rows plus one distinct sample list December 12 and 16 arrivals. The sample gives a Hallock Young consignee address. The profile changes over time.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:30:25Z",
+      "url": "https://www.importinfo.com/skyvault-ai-llc",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:30:25Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "6dbfaa66f653a0d0959700e49eb19b983dc3d1d28abd186deb020e5e95a8f4e4",
+        "checks": [
+          "Four visible rows plus one distinct sample list December 12 and 16 arrivals. The sample gives a Hallock Young consignee address. The profile changes over time."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-batteries",
+      "title": "SkyVault AI LLC · five battery bills and a sample manifest",
+      "publisher": "ImportGenius",
+      "date": null,
+      "kind": "Commercial trade database",
+      "note": "Three December 13 bills and two December 16 bills. The sample for SZQIHKYTN2611019 includes ten CIMU identifiers.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:32:37Z",
+      "url": "https://www.importgenius.com/importers/skyvault-ai-llc",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:32:37Z",
+        "method": "Read the five visible importer rows and sample in a browser. Matched two bill IDs, weights, quantities and arrival dates against ImportInfo.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Three December 13 bills and two December 16 bills. The sample for SZQIHKYTN2611019 includes ten CIMU identifiers."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-zim",
+      "title": "ZIM Coral · three bills at Maher Terminal",
+      "publisher": "ZIM Integrated Shipping Services",
+      "date": null,
+      "kind": "Carrier tracking records",
+      "note": "All 25 full exits and dates matched the prior successful comparison. The carrier showed no inland receipt.",
+      "reviewed": "2026-12-24",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-24T18:25:19Z",
+      "url": "https://www.zim.com/tools/track-a-shipment?consnumbers=ZIMUSNH7230555%3BZIMUSNH7230553%3BZIMUSNH7230554",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-24T18:25:19Z",
+        "method": "Matched all container numbers on the three master bills against the original carrier and inland-status records. The public tracker was available again on December 24.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "All 25 full exits and dates matched the prior successful comparison. The carrier showed no inland receipt."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-one10",
+      "title": "ONE Friendship · 10 containers on ONEYCANGA8747700",
+      "publisher": "Ocean Network Express",
+      "date": null,
+      "kind": "Carrier tracking records",
+      "note": "Four gate exits have empty returns recorded in the same minute on December 23. The other six last showed unloading.",
+      "reviewed": "2026-12-24",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-24T19:05:22Z",
+      "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8747700&trakNoTpCdParam=B",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-24T19:05:22Z",
+        "method": "All ten displayed S.O.C and 8,960 kg apiece. Checked four pairs of actual events. All four release panels showed Y309 twice and no onward provider or work order.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Four gate exits have empty returns recorded in the same minute on December 23. The other six last showed unloading."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-one12",
+      "title": "ONE Friendship · 12 containers on ONEYCANGA8656600",
+      "publisher": "Ocean Network Express",
+      "date": null,
+      "kind": "Carrier tracking records",
+      "note": "Eight gate exits have empty returns recorded in the same minute on December 23. The other four last showed unloading.",
+      "reviewed": "2026-12-24",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-24T19:04:41Z",
+      "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8656600&trakNoTpCdParam=B",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-24T19:04:41Z",
+        "method": "Checked both pages. All 12 displayed S.O.C and 10,300 kg apiece. Checked eight actual-event pairs. All eight release panels showed Y309 twice and no onward provider or work order.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Eight gate exits have empty returns recorded in the same minute on December 23. The other four last showed unloading."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-soc",
+      "title": "ONE · Shipper-owned containers and daily equipment file",
+      "publisher": "Ocean Network Express · North America Equipment Control",
+      "date": null,
+      "kind": "Carrier instructions and live register",
+      "note": "The SOC sheet matched all 12 December 23 exits by ID and minute. Each row directs users to the shipper or consignee for instructions and gives no further delivery location. The carrier warns against returning these units to its yards.",
+      "reviewed": "2026-12-24",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-24T19:07:24Z",
+      "url": "https://sites.google.com/one-line.com/empty-pickup-return/offhire-shipper-owned-container-search/shipper-owned-container-downloadable",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-24T19:07:24Z",
+        "method": "Compared all 22 CIMU numbers with column A in the embedded SOC Daily File 2.0, then checked columns B–D. The public CSV matched the same 12 units and times. Search by container number as the file changes.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The SOC sheet matched all 12 December 23 exits by ID and minute. Each row directs users to the shipper or consignee for instructions and gives no further delivery location. The carrier warns against returning these units to its yards."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-one-guide",
+      "title": "Cargo tracking guide · actual and estimated events",
+      "publisher": "Ocean Network Express",
+      "date": null,
+      "kind": "Carrier guide",
+      "note": "Page 10 illustrates the A and E legend. Page 12 shows that the gate event can describe a move for delivery or a port shuttle. The examples explain the display only.",
+      "reviewed": "2026-12-23",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-23T20:33:55-05:00",
+      "url": "https://www.one-line.com/one-ecom/static/user-guides/cargo-tracking/How_to_Guide_New_Cargo_Tracking.pdf",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-23T20:33:55-05:00",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "6da599fc63fd8eb984b16a9d4b7babbe52b713b2d329488389ccb13e67014105",
+        "checks": [
+          "Page 10 illustrates the A and E legend. Page 12 shows that the gate event can describe a move for delivery or a port shuttle. The examples explain the display only."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-cimu",
+      "title": "CIMU container code registration",
+      "publisher": "Bureau International des Containers",
+      "date": null,
+      "kind": "Container registry",
+      "note": "The registry identifies CIMC Containers (Group) Co., Ltd. as the code holder.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:32:09Z",
+      "url": "https://www.bic-code.org/bic-codes/cimu/",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:32:09Z",
+        "method": "Checked the public registration page and the company field.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The registry identifies CIMC Containers (Group) Co., Ltd. as the code holder."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-fohu",
+      "title": "FOHU container code registration",
+      "publisher": "Bureau International des Containers",
+      "date": null,
+      "kind": "Container registry",
+      "note": "The registry identifies Nantong Fohsin Container Manufacturing Co., Ltd. as the code holder.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:32:09Z",
+      "url": "https://www.bic-code.org/bic-codes/fohu/",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:32:09Z",
+        "method": "Checked the public registration page and the company field.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The registry identifies Nantong Fohsin Container Manufacturing Co., Ltd. as the code holder."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-code",
+      "title": "How a freight container identification number works",
+      "publisher": "Bureau International des Containers",
+      "date": null,
+      "kind": "Registry guidance",
+      "note": "The first three letters identify the container owner or principal operator. U is an equipment category.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T18:25:27Z",
+      "url": "https://www.bic-code.org/identification-number/",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T18:25:27Z",
+        "method": "Read the explanation of owner prefix and equipment category.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The first three letters identify the container owner or principal operator. U is an equipment category."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-fsgt",
+      "title": "Four Season Logistics Corporation · FSGT",
+      "publisher": "Panjiva",
+      "date": null,
+      "kind": "Shipping company directory",
+      "note": "The profile matches the FSGT carrier code in three refrigeration records to Four Season Logistics Corporation. It does not identify an inland hauler.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T20:46:41Z",
+      "url": "https://panjiva.com/scac_profiles/profile/FSGT",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T20:46:41Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "6f29e8f5e7c3d8c01e6249066c3b945031dfd4eddd8d69270b44a4110921b52a",
+        "checks": [
+          "The profile matches the FSGT carrier code in three refrigeration records to Four Season Logistics Corporation. It does not identify an inland hauler."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-szqi",
+      "title": "Shenzhen Hanki Logistics Co Ltd · SZQI",
+      "publisher": "Panjiva",
+      "date": null,
+      "kind": "Shipping company directory",
+      "note": "The profile pairs SZQI with Shenzhen Hanki Logistics Co Ltd. A code match does not identify an inland hauler or prove delivery.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T20:47:24Z",
+      "url": "https://panjiva.com/scac_profiles/profile/SZQI",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T20:47:24Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "538dfbeb8c83b5d460ed8d5af20fd8bc6b505e06b0d1760ac7190334405006e5",
+        "checks": [
+          "The profile pairs SZQI with Shenzhen Hanki Logistics Co Ltd. A code match does not identify an inland hauler or prove delivery."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-notify",
+      "title": "Bill of lading roles and fields",
+      "publisher": "ZIM Integrated Shipping Services",
+      "date": null,
+      "kind": "Carrier guide",
+      "note": "Field 5 explains the function of a notify party. This field records who should receive an arrival notice.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T20:48:22Z",
+      "url": "https://www.zim.com/help/bl-general-information",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T20:48:22Z",
+        "method": "Read the public carrier field guide. Compared fields 3 and 5 with the separate consignee and notify fields on the trade records.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Field 5 explains the function of a notify party. This field records who should receive an arrival notice."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ls-its",
+      "title": "Long Beach terminal and FIRMS code Y309",
+      "publisher": "International Transportation Service, LLC",
+      "date": null,
+      "kind": "Terminal directory",
+      "note": "The terminal operator lists a Pier G address in Long Beach and FIRMS code Y309. The directory identifies the facility. It contains no individual delivery records.",
+      "reviewed": "2026-12-22",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-22T21:03:08Z",
+      "url": "https://www.itslb.com/contact-2/",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-22T21:03:08Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "3d8ec1048b538116557503d1bbe288b0a37a050645637ac7bf2f659fc766efaf",
+        "checks": [
+          "The terminal operator lists a Pier G address in Long Beach and FIRMS code Y309. The directory identifies the facility. It contains no individual delivery records."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    }
+  ],
+  "events": [
+    {
+      "id": "event-ls-zim",
+      "edgeIds": [
+        "ls-zim"
+      ],
+      "primaryEdgeId": "ls-zim",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "role": "Vessel arrival",
+        "note": ""
+      },
+      "title": "Three refrigeration bills match ZIM",
+      "actorIds": [
+        "skyvault-freight",
+        "zim-shipping"
+      ],
+      "sourceIds": [
+        "ls-trade",
+        "ls-zim"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-ls-one",
+      "edgeIds": [
+        "ls-one"
+      ],
+      "primaryEdgeId": "ls-one",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-11-21",
+        "end": "2026-11-21",
+        "role": "Vessel departure",
+        "note": ""
+      },
+      "title": "Two battery bills match ONE Friendship",
+      "actorIds": [
+        "skyvault-freight",
+        "one-shipping"
+      ],
+      "sourceIds": [
+        "ls-trade",
+        "ls-batteries",
+        "ls-one10",
+        "ls-one12"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-ls-discharge",
+      "edgeIds": [
+        "ls-discharge"
+      ],
+      "primaryEdgeId": "ls-discharge",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-22",
+        "end": "2026-12-22",
+        "role": "Cargo unloaded",
+        "note": ""
+      },
+      "title": "22 battery containers unloaded at Long Beach",
+      "actorIds": [
+        "skyvault-freight",
+        "its-long-beach"
+      ],
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-its"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-ls-long-beach-exits",
+      "edgeIds": [
+        "ls-long-beach-exits"
+      ],
+      "primaryEdgeId": "ls-long-beach-exits",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-23",
+        "end": "2026-12-23",
+        "role": "Carrier gate and return entries",
+        "note": ""
+      },
+      "title": "12 battery containers have matching exit and return times",
+      "actorIds": [
+        "skyvault-freight",
+        "its-long-beach"
+      ],
+      "sourceIds": [
+        "ls-one10",
+        "ls-one12",
+        "ls-one-guide",
+        "ls-its"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    }
+  ],
+  "leads": [
+    {
+      "id": "lead-ls-destination",
+      "question": "Where did the cargo go after the ocean leg?",
+      "entityIds": [
+        "skyvault",
+        "skyvault-freight",
+        "one-shipping",
+        "zim-shipping",
+        "great-way-trading",
+        "four-season-logistics",
+        "shenzhen-hanki",
+        "its-long-beach"
+      ],
+      "sourceIds": [
+        "ls-pilot",
+        "ls-zim",
+        "ls-one10",
+        "ls-one12",
+        "ls-soc",
+        "ls-trade",
+        "ls-batteries",
+        "ls-halt",
+        "ls-fsgt",
+        "ls-szqi",
+        "ls-notify",
+        "ls-its"
+      ],
+      "missingDocument": "Any logistics plan or slides, records of completed pilot deliveries or removals, and notices of a pause, diversion or return held by the village",
+      "holder": "Village Clerk, Planning and Zoning, engineer and Streets",
+      "identifiers": [
+        "September 21 presentation, pp. 11 and 15",
+        "ZIM Coral 13E",
+        "ONE Friendship 013E",
+        "SZQIHKYTN2611016, 017, 018"
+      ],
+      "dateRange": "September–December 2026",
+      "status": "open",
+      "lastAttempt": "2026-12-24",
+      "resultingRecordIds": [],
+      "note": "Records requested by email December 22, 2026. ONE’s equipment register matches 12 paired exit and return entries and points to the shipper or consignee for instructions. We still need dispatch or delivery records and three missing master bill numbers."
+    }
+  ],
+  "relatedLeadIds": [
+    "lead-ls-destination"
+  ],
+  "externalRelationshipReferences": [],
+  "corrections": [],
+  "limitations": [
+    "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "Some older records lack the date of a check against the cited material.",
+    "Dates usually describe events or observations; relationship validity is largely unknown.",
+    "Filtered packets include complete lead records only when all their entities are present; relatedLeadIds and externalRelationshipReferences refer to the full release."
+  ],
+  "selection": {
+    "kind": "node",
+    "id": "skyvault-freight"
+  },
+  "packetType": "evidence",
+  "thirdPartyDocumentsIncluded": false
+}
