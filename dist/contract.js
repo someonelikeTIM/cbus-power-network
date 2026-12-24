@@ -13,10 +13,9 @@ import {cmcSources,cmcLeads} from './cmc-enrichment.js';
 import {cmcFundingSources,cmcFundingLeads} from './cmc-funding.js';
 import {issueDefinitions} from './record-issues.js';
 import {investigationSources} from './investigation-records.js';
-import {lordstownDocuments} from './lordstown-sources.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-22-lordstown-contracts',status:'published',preparedOn:'2026-12-22',publishedAt:'2026-12-22T21:43:49Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:lordstownDocuments.map(source=>source.id) };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-23-lordstown-gates',status:'published',preparedOn:'2026-12-23',publishedAt:'2026-12-23T20:34:26-05:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:['ls-zim','ls-one10','ls-one12','ls-one-guide'] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

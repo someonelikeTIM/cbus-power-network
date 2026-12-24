@@ -26,6 +26,17 @@
 .bill-list td:nth-child(4) {white-space:nowrap}
 .bill-list caption {font-weight:650;text-align:left;margin-bottom:.65rem}
 .bill-list tbody th {font-weight:500}
+.gate-records table {width:100%;border-collapse:collapse;table-layout:fixed;font:500 .94rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.gate-records caption {text-align:left;color:var(--muted);font-size:.9rem;padding:.8rem 0}
+.gate-records :is(th,td) {border-bottom:1px solid var(--line);text-align:center;padding:.5rem .12rem}
+.gate-records th:first-child {text-align:left;width:35%}
+.gate-records :is(th,td):last-child {width:17%}
+.gate-records tbody tr:nth-child(odd) {background:var(--paper)}
+@media(max-width:510px){
+ .lordstown .gate-records table {font-size:.78rem}
+ .gate-records th:first-child {width:38%}
+ .gate-records :is(th,td) {overflow-wrap:anywhere}
+}
 .bill-list td a {font:500 .91em var(--mono)}
 .lordstown details {margin:1.1rem 0}
 @media(max-width:740px){

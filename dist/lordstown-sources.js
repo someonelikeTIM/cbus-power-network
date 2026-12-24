@@ -341,9 +341,9 @@ export const lordstownDocuments = [
     "date": null,
     "kind": "Carrier tracking records",
     "note": "Bills ZIMUSNH7230553, 554 and 555 show November 5 departure and December 12 arrival. All 25 full containers exited the carrier system December 14–15.",
-    "checkedAt": "2026-12-22T19:01:54Z",
+    "checkedAt": "2026-12-23T11:19:03Z",
     "sha256": null,
-    "method": "Matched individual last activity rows to the public US inland status for 25 containers on three bills. No final receiver shown."
+    "method": "Matched 25 container IDs and latest full-exit dates against the original tracking and inland-status checks. The last successful comparison was December 23 in the morning Eastern time. A later lookup was unavailable."
   },
   {
     "id": "ls-one10",
@@ -352,10 +352,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8747700&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "The vessel arrived December 16. All ten rows subsequently showed unloading on December 22. The history for CIMU3359407 marked unloading as actual and gate-out as estimated.",
-    "checkedAt": "2026-12-22T21:01:47Z",
+    "note": "Ten containers unloaded on December 22. Two histories later showed a terminal exit and an empty return at the same minute on December 23. The remaining eight still listed unloading.",
+    "checkedAt": "2026-12-23T20:27:19-05:00",
     "sha256": null,
-    "method": "Matched the ten container numbers from the earlier check. Read the latest event, then checked the history and release fields on CIMU3359407. Both facility fields showed Y309."
+    "method": "Matched ten IDs. Checked both actual-event markers and release information for CIMU3359449 and CIMU3359475. The two facility codes on each were Y309. Neither displayed an onward service provider or work order."
   },
   {
     "id": "ls-one12",
@@ -364,10 +364,21 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8656600&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "The vessel arrived December 16. All twelve rows subsequently showed unloading on December 22. The history for CIMU3359710 marked unloading as actual and gate-out as estimated.",
-    "checkedAt": "2026-12-22T21:02:02Z",
+    "note": "Twelve containers unloaded on December 22. Six histories later showed a terminal exit and an empty return at the same minute on December 23. The remaining six still listed unloading.",
+    "checkedAt": "2026-12-23T20:31:01-05:00",
     "sha256": null,
-    "method": "Compared both pages with the original twelve numbers. Read the departure for CIMU3359264 and the later timeline and release fields for CIMU3359710. Both facility fields showed Y309."
+    "method": "Matched both pages to the original twelve IDs. Opened the six changed histories and checked both actual-event markers. The release tabs for CIMU3359264 and CIMU3359710 showed Y309 in both facility fields and no onward service provider or work order."
+  },
+  {
+    "id": "ls-one-guide",
+    "title": "Cargo tracking guide · actual and estimated events",
+    "publisher": "Ocean Network Express",
+    "url": "https://www.one-line.com/one-ecom/static/user-guides/cargo-tracking/How_to_Guide_New_Cargo_Tracking.pdf",
+    "date": null,
+    "kind": "Carrier guide",
+    "note": "Page 10 illustrates the A and E legend. Page 12 shows that the gate event can describe a move for delivery or a port shuttle. The examples explain the display only.",
+    "checkedAt": "2026-12-23T20:33:55-05:00",
+    "sha256": "6da599fc63fd8eb984b16a9d4b7babbe52b713b2d329488389ccb13e67014105"
   },
   {
     "id": "ls-report",

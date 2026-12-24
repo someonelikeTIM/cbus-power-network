@@ -2,7 +2,7 @@ import { mkdir,readFile,writeFile } from 'node:fs/promises';
 import { datasetFor,validateDataset,evidencePacket,release } from '../dist/contract.js';
 import { nodes,edges } from '../dist/data.js';
 import { investigations } from '../dist/investigations.js';
-import { lordstownShipments } from '../dist/lordstown-shipments.js';
+import { lordstownShipments, longBeachGateEvents } from '../dist/lordstown-shipments.js';
 import { findPaths } from '../dist/reporting.js';
 import { toCSV } from './csv.mjs';
 import { filesUnder,hash,inputFingerprint } from './public-files.mjs';
@@ -27,6 +27,7 @@ for(const [name,definition]of Object.entries(definitions)){
 }
 await save('packet-m63.json',evidencePacket({kind:'edge',id:'m63'}));
 await save('lordstown-shipments.csv',toCSV(lordstownShipments));
+await save('lordstown-gate-events.csv',toCSV(longBeachGateEvents));
 await save('packet-lordstown.json',evidencePacket({kind:'node',id:'skyvault-freight'}));
 await save('packet-lordstown-contracts.json',evidencePacket({
   kind:'investigation', id:'lordstown-contracts',

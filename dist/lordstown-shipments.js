@@ -1,5 +1,6 @@
-// Selected factual fields checked on December 22, 2026. One row per distinct bill number.
-// Null means the field was unavailable or inapplicable. A unit or package count is not a container count.
+// Shipment observations from December 22–23, 2026. One row per distinct bill number.
+// Null means unavailable or inapplicable. Gate exits and returns refer to the same units.
+// Package and unit counts are not verified container counts.
 export const lordstownShipments = [
   {
     "bill": "FSGTSZNSE2611009",
@@ -23,6 +24,9 @@ export const lordstownShipments = [
     "code": "FOHU",
     "fullExitsDec14": 3,
     "fullExitsDec15": 2,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Full container exit at Maher Terminal",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -54,6 +58,9 @@ export const lordstownShipments = [
     "code": "FOHU",
     "fullExitsDec14": 0,
     "fullExitsDec15": 10,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Full container exit at Maher Terminal",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -85,6 +92,9 @@ export const lordstownShipments = [
     "code": "FOHU",
     "fullExitsDec14": 0,
     "fullExitsDec15": 10,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Full container exit at Maher Terminal",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -116,6 +126,9 @@ export const lordstownShipments = [
     "code": null,
     "fullExitsDec14": null,
     "fullExitsDec15": null,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Arrival field in trade profile only",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -144,6 +157,9 @@ export const lordstownShipments = [
     "code": null,
     "fullExitsDec14": null,
     "fullExitsDec15": null,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Arrival field in trade profile only",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -172,6 +188,9 @@ export const lordstownShipments = [
     "code": null,
     "fullExitsDec14": null,
     "fullExitsDec15": null,
+    "gateExitsDec23": null,
+    "sameMinuteReturnsDec23": null,
+    "lastReportedUnloadingOnly": null,
     "lastVerified": "Arrival field in trade profile only",
     "ohioReceipt": "Unverified",
     "sourceIds": [
@@ -200,7 +219,10 @@ export const lordstownShipments = [
     "code": "CIMU",
     "fullExitsDec14": null,
     "fullExitsDec15": null,
-    "lastVerified": "Unloaded at ITS in Long Beach on December 22. No confirmed gate-out in the results checked.",
+    "gateExitsDec23": 6,
+    "sameMinuteReturnsDec23": 6,
+    "lastReportedUnloadingOnly": 6,
+    "lastVerified": "6 paired gate exits and empty returns on December 23. 6 other entries last showed unloading.",
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
@@ -208,7 +230,8 @@ export const lordstownShipments = [
       "ls-one12",
       "ls-szqi",
       "ls-notify",
-      "ls-its"
+      "ls-its",
+      "ls-one-guide"
     ]
   },
   {
@@ -233,7 +256,10 @@ export const lordstownShipments = [
     "code": "CIMU",
     "fullExitsDec14": null,
     "fullExitsDec15": null,
-    "lastVerified": "Unloaded at ITS in Long Beach on December 22. No confirmed gate-out in the results checked.",
+    "gateExitsDec23": 2,
+    "sameMinuteReturnsDec23": 2,
+    "lastReportedUnloadingOnly": 8,
+    "lastVerified": "2 paired gate exits and empty returns on December 23. 8 other entries last showed unloading.",
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
@@ -241,7 +267,109 @@ export const lordstownShipments = [
       "ls-one10",
       "ls-szqi",
       "ls-notify",
-      "ls-its"
+      "ls-its",
+      "ls-one-guide"
     ]
+  }
+];
+
+// Public carrier times as displayed. A gate event may indicate a port shuttle.
+// The paired return events do not establish where the equipment was taken.
+export const longBeachGateEvents = [
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359264",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "08:55",
+    "emptyReturnTime": "08:55",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359480",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "10:56",
+    "emptyReturnTime": "10:56",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359670",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "15:12",
+    "emptyReturnTime": "15:12",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359686",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "15:13",
+    "emptyReturnTime": "15:13",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359710",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "15:28",
+    "emptyReturnTime": "15:28",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8747700",
+    "container": "CIMU3359475",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "16:00",
+    "emptyReturnTime": "16:00",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one10",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8747700",
+    "container": "CIMU3359449",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "16:04",
+    "emptyReturnTime": "16:04",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one10",
+    "ohioReceipt": "Unverified"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359330",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "16:18",
+    "emptyReturnTime": "16:18",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified"
   }
 ];

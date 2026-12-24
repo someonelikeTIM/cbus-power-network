@@ -32,7 +32,13 @@ const lordstownReview = {
   ...claimReview, reviewedAt: '2026-12-22',
   note: 'Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation.'
 };
-const reviewOf = record => record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;
+const gateReview = {
+  ...lordstownReview, reviewedAt:'2026-12-23',
+  note:'Matched the two Long Beach bills to the December 22 records, checked the eight changed histories and distinguished terminal events from inland delivery.'
+};
+const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits']);
+const reviewOf = record => recheckedFreight.has(record.id) ? gateReview :
+  record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;
 
 function eventDetails(day, month, moneyKind) {
   const event = {};

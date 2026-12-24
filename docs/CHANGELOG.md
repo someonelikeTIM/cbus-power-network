@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Long Beach gate records
+
+The [freight update](https://cbuspower.org/investigations/lordstown.html#gate-events) tracks eight of the same 22 battery containers past unloading. Each history records a gate exit and an empty return at the same minute. A port shuttle remains possible. The time pairs do not establish where the equipment went. The other 14 entries last showed unloading.
+
+Edition `2026-12-23-lordstown-gates`, data revision 38, adds a relationship, a dated event, the carrier guide and a [paired-event CSV](https://cbuspower.org/downloads/2026-12-23-lordstown-gates/lordstown-gate-events.csv). Totals are 831 entities, 1,638 relationships, 515 sources, 645 events and 20 open questions. Earlier editions preserve the original arrival and unloading observations.
+
 ## 2026-12-22 — Lordstown site review and funding agreements
 
 The [new investigation](https://cbuspower.org/investigations/lordstown-contracts.html) traces the July 2025 signatures, the mayor’s September abstention and her accounts of conversations with Foxconn. It compares the original signal and water terms with the November 2026 agreement. The records leave the basis and scope of the conflict unresolved.

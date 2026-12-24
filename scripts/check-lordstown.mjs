@@ -8,7 +8,7 @@ import {investigationRelease} from '../dist/investigation-records.js';
 import {investigations} from '../dist/investigations.js';
 import {lordstownDocuments} from '../dist/lordstown-sources.js';
 import {lordstownConnections, lordstownEntities, lordstownLeads} from '../dist/lordstown.js';
-import {lordstownShipments as bills} from '../dist/lordstown-shipments.js';
+import {lordstownShipments as bills,longBeachGateEvents} from '../dist/lordstown-shipments.js';
 import {contractEntities,contractConnections} from '../dist/lordstown-contracts.js';
 import {parseCSV} from './csv.mjs';
 import {reviewStargateName} from './stargate-evidence.mjs';
@@ -105,6 +105,39 @@ assert.equal(sum(matched,b=>b.containers),47);
 assert.equal(sum(matched.filter(b=>b.code==='FOHU'),b=>b.containers),25);
 assert.equal(sum(matched.filter(b=>b.code==='CIMU'),b=>b.containers),22);
 assert.equal(sum(bills,b=>b.unloadedContainers||0),22);
+assert.equal(sum(bills,b=>b.gateExitsDec23||0),8);
+assert.equal(sum(bills,b=>b.sameMinuteReturnsDec23||0),8);
+assert.equal(sum(bills,b=>b.lastReportedUnloadingOnly||0),14);
+const entries=parseCSV(await load(directory+'lordstown-gate-events.csv'));
+assert.deepEqual(entries,longBeachGateEvents);
+assert.equal(new Set(entries.map(e=>e.container)).size,8);
+assert.equal(entries.length,8);
+for(const b of bills){
+  const rows=entries.filter(r=>r.masterBill===b.masterBill);
+  if(b.code!=='CIMU'){
+    assert.equal(rows.length,0);
+    assert.equal(b.gateExitsDec23,null);
+    continue;
+  }
+  assert.equal(rows.length,b.containers===10?2:6);
+  assert.equal(rows.length,b.gateExitsDec23);
+  assert.equal(rows.length+b.lastReportedUnloadingOnly,b.unloadedContainers);
+  assert.ok(rows.every(r=>b.sourceIds.includes(r.sourceId)));
+}
+for (const item of entries) {
+  assert.equal(item.date,'2026-12-23');
+  assert.equal(item.gateStatus,'Actual');
+  assert.equal(item.returnStatus,'Actual');
+  assert.equal(item.emptyReturnTime,item.gateOutTime);
+  assert.equal(item.ohioReceipt,'Unverified');
+  const snippet=html.split('data-container="'+item.container+'"')[1].split('</tr>')[0];
+  assert.ok(snippet.includes('<td>'+item.gateOutTime+'</td><td>'+item.emptyReturnTime+'</td>'));
+  assert.ok(snippet.includes('…'+item.masterBill.slice(-4)));
+}
+assert.equal(byEdge.get('ls-long-beach-exits').timeline.date.start,'2026-12-23');
+assert.ok(byEdge.get('ls-long-beach-exits').sourceIds.includes('ls-one-guide'));
+assert.ok(!investigationRelease(new Set([...checked].filter(id=>id!=='ls-one-guide')),[]).edges.some(e=>e.id==='ls-long-beach-exits'));
+assert.ok(html.includes('port shuttle')&&html.includes('lordstown-gate-events.csv')&&html.includes('Map the eight gate exits'));
 assert.ok(bills.filter(b=>b.code==='CIMU').every(b=>b.unloadedContainers===b.containers&&b.unloadedDate==='2026-12-22'&&b.arrival==='2026-12-16'&&b.sourceIds.includes('ls-its')));
 assert.ok(bills.filter(b=>b.code!=='CIMU').every(b=>b.unloadedDate==null&&b.unloadedContainers==null));
 assert.equal(sum(bills,b=>b.fullExitsDec14||0),3);
@@ -124,6 +157,7 @@ for(const [i,b] of bills.entries()){
   assert.equal(Number(saved[i].listedKg),b.listedKg);
   assert.equal(saved[i].unloadedDate,b.unloadedDate||'');
   assert.equal(Number(saved[i].unloadedContainers),b.unloadedContainers||0);
+  for (const key of ['gateExitsDec23','sameMinuteReturnsDec23','lastReportedUnloadingOnly']) assert.equal(Number(saved[i][key]),b[key]||0);
   for(const field of ['houseCarrierCode','carrierDirectoryMatch','serviceType','notifyParty'])assert.equal(saved[i][field],b[field]||'');
   assert.deepEqual(JSON.parse(saved[i].sourceIds),b.sourceIds);
   for(const text of [b.description, b.listedKg.toLocaleString('en-US')+' kg',b.masterBill||'Unverified','Dec '+b.arrival.slice(-2)])assert.ok(articleRows[i][2].includes(text),b.bill+' '+text);
@@ -131,6 +165,7 @@ for(const [i,b] of bills.entries()){
 const packet=JSON.parse(await load(directory+'packet-lordstown.json'));
 validateDataset(packet);
 assert.ok(packet.relationships.some(e=>e.id==='ls-freight'));
+assert.ok(packet.relationships.some(e=>e.id==='ls-long-beach-exits'));
 assert.equal(packet.thirdPartyDocumentsIncluded,false);
 
 // Only the public company's name in the sourced context may be marked as evidence.
