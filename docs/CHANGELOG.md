@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — SkyVault ownership and departure dates
+
+A [November timeline](https://cbuspower.org/investigations/lordstown.html#ownership) compares two sailings with the month SoftBank says it sold its SkyVault stake. Federal lobbying disclosures put that stake at 33.33% in the second quarter and 100% in the third. The November 10 financial report covers an earlier accounting period. Neither source identifies who authorized a particular shipment or received it.
+
+Edition `2026-12-24-lordstown-ownership`, data revision 40, adds three entities, six relationships, seven sources and six events. The map excludes accounting losses and possible overlaps in reported lobbying income from payment totals. Totals are 836 entities, 1,655 relationships, 530 sources, 660 events and 20 open questions.
+
 ## 2026-12-24 — Lordstown permits, deliveries and water funding
 
 The [permit update](https://cbuspower.org/investigations/lordstown.html#permit-update) explains what the zoning office expects to provide in January and what remains undecided. The [container chart](https://cbuspower.org/investigations/lordstown.html#last-location) distinguishes 25 full exits in New Jersey, 12 same-minute exit and return pairs in Long Beach and 10 histories that last showed unloading. We added four [paired events](https://cbuspower.org/downloads/2026-12-24-lordstown/lordstown-gate-events.csv). The [daily equipment comparison](https://cbuspower.org/investigations/lordstown.html#shipper-owned) matched all 12 by number and minute. No inland delivery has been verified.

@@ -10,7 +10,11 @@ import {donationEdges} from '../dist/donation-enrichment.js';
 import {investigationConnections} from '../dist/investigation-facts.js';
 const defaults={view:'network',caseId:'all',connectionMode:'all',history:true,categories:new Set(Object.keys(categories)),relationships:new Set(Object.keys(relationships)),tag:''},full=filterGraph(defaults),before=JSON.stringify(full);
 assert.deepEqual(explorerSearch(full,'  '),[]);
-for(const query of ['Lobbyist','  # LOBBYIST  ']){const result=explorerSearch(full,query)[0];assert.equal(result.kind,'tag');assert.equal(result.id,'topic-lobbyist');assert.equal(result.entityCount,19);}
+const registered=tagMatches(full,'topic-lobbyist').nodes;
+for(const name of ['john-d-raffaelli','michael-j-lamoureux'])assert.ok(registered.has(name),name);
+assert.ok(!registered.has('capitol-counsel'),'The firm is not a person');
+assert.equal([...registered].filter(id=>!['john-d-raffaelli','michael-j-lamoureux'].includes(id)).length,19);
+for(const query of ['Lobbyist','  # LOBBYIST  ']){const result=explorerSearch(full,query)[0];assert.equal(result.kind,'tag');assert.equal(result.id,'topic-lobbyist');assert.equal(result.entityCount,registered.size);}
 assert.ok(explorerSearch(full,'lobby').some(result=>result.id==='topic-lobbyist'),'Partial tag names are searchable');
 for(const query of ['campaign donations','donations campaign','campaign donation']){const result=explorerSearch(full,query)[0];assert.equal(result.id,'topic-donations');assert.equal(result.connectionCount,tagMatches(full,'topic-donations').edges.size);}
 assert.equal(explorerSearch(full,'waived competitive bidding')[0].id,'topic-bidding');

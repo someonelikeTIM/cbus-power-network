@@ -124,6 +124,44 @@
   .equipment-check dd b {font-size:1.25rem}
   .equipment-check dd {margin-top:.2rem}
 }
+.ownership-figure ol {margin:1.3rem 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font:.94rem/1.42 var(--sans)}
+.ownership-figure li {position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.24rem;min-width:0;break-inside:avoid}
+.ownership-figure .stakes small {font:600 .88rem/1.34 var(--sans);color:#3d575c}
+.ownership-figure .stakes b {font:500 clamp(1.85rem,4vw,2.6rem)/1.1 var(--serif);color:#15515c}
+.ownership-figure .stakes li:last-child b {color:#9a2133}
+.ownership-figure .stakes li+li:before {content:"";position:absolute;left:-1.52rem;top:2.24rem;width:.7rem;height:.7rem;border:solid #88a4a5;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.ownership-figure a {display:inline-flex;align-items:center;min-height:37px;margin-top:auto;color:#8a1730;text-underline-offset:3px;font:600 .85rem/1.3 var(--sans)}
+.calendar-caption {margin-top:1.05rem;border-top:1px solid #b3c8c9;padding-top:1rem;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.22rem .8rem;font:600 1rem/1.36 var(--sans)}
+.calendar-caption span {font:400 .9rem/1.4 var(--sans);color:#42565a}
+.sale-calendar {display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px;padding-top:.8rem}
+.sale-calendar>* {display:grid;place-items:center;background:#d3dfe0;font:600 .86rem/1.25 var(--sans);min-height:34px;color:#fff;min-width:0}
+.sale-calendar .ship-day,.crossings time{background:#1b5e66}
+.sale-calendar .report-day,.crossings li:nth-child(2) time{background:#9d2036}
+.ownership-figure .crossings {margin-top:1rem}
+.ownership-figure .crossings time {color:white;padding:3px 8px;font:600 .87rem/1.4 var(--sans)}
+.ownership-figure .crossings strong {margin-top:.3rem}
+@media(max-width:800px){
+  .ownership-figure ol {gap:.75rem}
+  .ownership-figure .stakes li+li:before {display:none}
+  .ownership-figure a {min-height:42px}
+}
+@media(max-width:700px){
+  .ownership-figure ol {grid-template-columns:1fr}
+  .ownership-figure .stakes li {display:grid;grid-template-columns:43% 1fr;align-items:center;border-top:1px solid #c4d6d7;padding-top:.75rem;column-gap:.65rem}
+  .ownership-figure .stakes li b {grid-row:1 / 3;font:500 clamp(1.36rem,6vw,1.82rem)/1.15 var(--serif)}
+  .ownership-figure .stakes small {grid-row:1;grid-column:2}
+  .ownership-figure .stakes a {grid-column:2}
+  .ownership-figure .crossings li {display:grid;grid-template-columns:4rem 1fr;gap:.25rem .75rem}
+  .ownership-figure .crossings strong {margin-top:.14rem}
+  .ownership-figure .crossings :is(span,a) {grid-column:2}
+  .sale-calendar {gap:1px}
+  .sale-calendar>* {min-height:17px}
+  .sale-calendar b {color:transparent;font-size:0}
+}
+@media print {
+  .ownership-figure .sale-calendar,.ownership-figure time {print-color-adjust:exact}
+  .review-steps li {break-inside:avoid}
+}
 /* Keep the dates at either end whole, even inside a narrow story column. */
 @container chronology (width < 49rem) { .date-track {grid-auto-columns:20%} }
 @container chronology (width < 35rem) { .date-track {grid-auto-columns:25%} }

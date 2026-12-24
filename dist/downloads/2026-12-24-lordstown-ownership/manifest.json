@@ -1,0 +1,162 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-24-lordstown-ownership",
+    "status": "published",
+    "preparedOn": "2026-12-24",
+    "publishedAt": "2026-12-24T19:31:12Z",
+    "dataRevision": 40,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "ls-capitol-register",
+      "ls-capitol-q2",
+      "ls-capitol-q3",
+      "ls-softbank-accounts",
+      "ls-lamoureux-register",
+      "ls-lamoureux-q2",
+      "ls-lamoureux-q3"
+    ]
+  },
+  "inputFingerprint": "f56d117352f05158b8596692d1364bb1a5462e7c5b5762c25783bda926a489bf",
+  "counts": {
+    "entities": 836,
+    "relationships": 1655,
+    "sources": 530,
+    "events": 660,
+    "leads": 20
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "ls-capitol-register",
+    "ls-capitol-q2",
+    "ls-capitol-q3",
+    "ls-softbank-accounts",
+    "ls-lamoureux-register",
+    "ls-lamoureux-q2",
+    "ls-lamoureux-q3"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 5432473,
+      "sha256": "aaaf2edae93aa9e862b3c2801c6ebe03ee156f3550d052632f599d5c3b7c3184"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 543150,
+      "sha256": "b23be3f35c3e175caff79780a55bb49d91c184a78e220acfee28d7eadfee0880"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 811954,
+      "sha256": "c5a631160bd15b88c48ba1e6cffc08e25f10849ee1fe53186374122a6557fb55"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 308717,
+      "sha256": "9a498c2f0774a9619a6e4d1a1212861e2ed766c83b32503e04e242603a66b3a9"
+    },
+    {
+      "path": "events.json",
+      "bytes": 550610,
+      "sha256": "95c108f154bf883fafa82443b55094b840dff1648b8774e1e002af3856e367a5"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 16133,
+      "sha256": "c63897d40f278ca7e2986e4e28693a0b649786e97ef0db4f3dadc5ea6b2d335a"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 22215,
+      "sha256": "907ed66e45706e8b92bd21892f39ba6bd3cf63a048e975530bedf6f218db8b3c"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-gate-events.csv",
+      "bytes": 3276,
+      "sha256": "e07c054ff321aae37cfc5f9e29961cd96a9a23bcd89d024a609e55a4af7f824e"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 3591,
+      "sha256": "9cde3a688716b29f6e140f20a3de65981455def1807fe6be0a50978ba500cab8"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 21097,
+      "sha256": "8159a35f07be82745fbe9ec6e14d28f9ebf60da1682c54bfa83fd044d709cec7"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14183,
+      "sha256": "cace4049dc006ec5ad405f909d5fc8dd3d31a8fbd51d16a7bcb0a321097afc99"
+    },
+    {
+      "path": "packet-lordstown-contracts.json",
+      "bytes": 254047,
+      "sha256": "6f3e2e3108fc75c458c9de1d87f49d9575e13ae2b87f43c72011b6be4f9c67bb"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 70457,
+      "sha256": "bb311d38060d88a475d182fe7420858f6c884b7669daf5fff343b6389b7ae02f"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8656,
+      "sha256": "81cd4c2e21361a3e189a3f73cbea139997d7c0d0da8258d29f5c5b35b499a26b"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2539435,
+      "sha256": "845a57ad1daafd1ae2d05c6d712f55c697cc67796733b804c9682e8b20ec65ff"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3300343,
+      "sha256": "d7f0800a435c11cc01758e40a6264fede4c126e40a7a43c46f541dfb3ff84831"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 520057,
+      "sha256": "7d722a823d76d7d69220eb3ac78e432bb1628e6fd42ce7d83ebe1adebc599721"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 747068,
+      "sha256": "ae5c6f3a5ee3488c62539da2605017493f07a990ef6c19897951aeb67506e542"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

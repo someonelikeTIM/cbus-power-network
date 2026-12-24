@@ -1,33 +1,23 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-24-lordstown",
+    "releaseId": "2026-12-24-lordstown-ownership",
     "status": "published",
     "preparedOn": "2026-12-24",
-    "publishedAt": "2026-12-24T19:07:40Z",
-    "dataRevision": 39,
+    "publishedAt": "2026-12-24T19:31:12Z",
+    "dataRevision": 40,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
-      "ls-zim",
-      "ls-one10",
-      "ls-one12",
-      "ls-soc",
-      "ls-plan",
-      "ls-july-vote",
-      "ls-foxconn-packet",
-      "ls-brown-assurance",
-      "ls-brown-call",
-      "ls-negotiations",
-      "ls-waiting",
-      "ls-september-report",
-      "ls-application",
-      "ls-same-day",
-      "ls-attorneys",
-      "ls-redlines",
-      "ls-grant-vote"
+      "ls-capitol-register",
+      "ls-capitol-q2",
+      "ls-capitol-q3",
+      "ls-softbank-accounts",
+      "ls-lamoureux-register",
+      "ls-lamoureux-q2",
+      "ls-lamoureux-q3"
     ]
   },
-  "inputFingerprint": "764b87cb901dc2cdf8f5849609c0c32a95705186cb0ac9c711abebabd0c4540b",
-  "manifest": "downloads/2026-12-24-lordstown/manifest.json"
+  "inputFingerprint": "f56d117352f05158b8596692d1364bb1a5462e7c5b5762c25783bda926a489bf",
+  "manifest": "downloads/2026-12-24-lordstown-ownership/manifest.json"
 }

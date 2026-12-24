@@ -75,6 +75,31 @@ for(const [key,id,date] of [
   assert.equal(e.amount,undefined);
   assert.deepEqual(e.issues,[]);
 }
+const ownership=article.split('id="ownership">')[1].split('</section>')[0];
+assert.match(ownership,/33\.33%[\s\S]+100%[\s\S]+day unknown/);
+const onCalendar=ownership.split('<div class="sale-calendar"')[1].split('</div>')[0];
+assert.equal(onCalendar.match(/<span>|<b /g).length,30);
+const crossings=[...ownership.matchAll(/<time datetime="([^"]+)">Nov /g)].map(row=>row[1]);
+assert.deepEqual(crossings,['2026-11-05','2026-11-10','2026-11-21']);
+assert.ok(lordstownShipments.filter(b=>b.masterBill).every(b=>crossings.includes(b.sailing)));
+const divested=byId.get('ls-skyvault-sale').timeline.date;
+assert.equal(divested.precision,'month');
+assert.ok(crossings.every(d=>d>=divested.start&&d<=divested.end));
+for(const [suffix,day,target] of [
+  ['skyvault-third','2026-07-20','skyvault'],['skyvault-full','2026-10-18','skyvault'],
+  ['federal-retainer','2026-04-01','capitol-counsel'],['federal-representative','2026-05-16','john-d-raffaelli'],
+  ['federal-registrant','2026-05-29','michael-j-lamoureux'],['factory-impairment','2026-11-10','lordstown-site']
+]){
+  const edge=byId.get('ls-'+suffix);
+  assert.equal(edge.target,target);
+  assert.equal(edge.timeline.date.start,day);
+  assert.equal(edge.amount,undefined);
+  assert.equal(edge.timeline.moneyKind,'none');
+  assert.deepEqual(edge.issues,[]);
+  if(target==='skyvault')assert.equal(edge.historical,true);
+}
+assert.match(ownership,/¥72\.543 billion/);
+assert.ok(!investigationRelease(new Set(sources.map(x=>x.id).filter(id=>id!=='ls-capitol-q3')),[]).edges.some(e=>e.id==='ls-skyvault-full'));
 assert.equal(byId.get('ls-grant-decision').source,'lordstown-bpa');
 assert.equal(byId.get('ls-funding-draft').source,'jackie-woodward');
 assert.equal(byId.get('ls-shipper-owned').target,'skyvault-freight');

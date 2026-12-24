@@ -83,6 +83,36 @@ function cargo(){
       </figure>`;
 }
 
+function ownership(){
+  const sailed=records=>{
+    if(new Set(records.map(record=>record.sailing)).size!==1)throw Error('Review November departures');
+    return records[0].sailing;
+  };
+  const dates=[sailed(ny),lordstownDocuments.find(s=>s.id==='ls-softbank-accounts').date,sailed(ca)];
+  if(!dates.every(d=>d.startsWith('2026-11-')))throw Error('Departure or report date outside the sale month');
+  const points=[
+    ['Shanghai',thousands(sum(ny,'containers'))+' refrigeration containers sailed on the ZIM Coral.','zim',null,'Carrier records'],
+    ['Financial report','SoftBank published its write-down of assets in Lordstown.','softbank-accounts',75,'Financial note · p. 75'],
+    ['Yantian',thousands(sum(ca,'containers'))+' battery containers sailed on the ONE Friendship.','one12',null,'Carrier records']
+  ];
+  return `<figure class="wide-figure ownership-figure">
+          <figcaption>What changed before the ships arrived?</figcaption>
+          <ol class="stakes">
+            <li><small>July 20 filing</small><b>33.33%</b><a href="${source('capitol-q2')}">Second quarter · line 19</a></li>
+            <li><small>October 18 filing</small><b>100%</b><a href="${source('capitol-q3')}">Third quarter · lines 19 and 27</a></li>
+            <li><small>November · day unknown</small><b>Stake sold</b><a href="${source('halt')}">SoftBank’s account</a></li>
+          </ol>
+          <div class="calendar-caption">November 2026 <span>SoftBank gave no exact sale date.</span></div>
+          <div class="sale-calendar" aria-hidden="true">${Array.from({length:30},(_,i)=>{
+            const at=dates.findIndex(d=>Number(d.slice(-2))===i+1);
+            return at===-1?'<span></span>':'<b class="'+(at===1?'report-day':'ship-day')+'">'+(i+1)+'</b>';
+          }).join('')}</div>
+          <ol class="crossings">${points.map(([title,text,key,page,label],i)=>`
+            <li><time datetime="${dates[i]}">Nov ${Number(dates[i].slice(-2))}</time><strong>${title}</strong><span>${text}</span><a href="${source(key,page)}">${label}</a></li>`).join('')}
+          </ol>
+        </figure>`;
+}
+
 function equipment(){
   const listed=exits.reduce((total,e)=>total+Number(e.listedKg),0);
   const matches=exits.filter(e=>e.equipmentFileTime===e.date+' '+e.gateOutTime);
@@ -139,7 +169,7 @@ function feeComparison(){
 // the visible counts, timelines and table from the same records as the downloads.
 export function refreshFigures(html,story){
   const pieces=story==='lordstown'?{
-    cargo:cargo(),equipment:equipment(),weights:weights(),rates:feeComparison(),
+    cargo:cargo(),equipment:equipment(),ownership:ownership(),weights:weights(),rates:feeComparison(),
     permit:chronology('permit-history','How the permit question developed',permit),
     events:exits.map(e=>`<tr data-container="${e.container}"><th scope="row"><code>${e.container}</code></th><td>${e.gateOutTime}</td><td>${e.emptyReturnTime}</td><td>…${e.masterBill.slice(-4)}</td></tr>`).join('\n              ')
   }:story==='lordstown-contracts'?{steps:reviewSteps(),funding:chronology('funding-history','The mayor’s contacts and decisions',funding)}:null;

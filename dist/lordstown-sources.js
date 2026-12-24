@@ -177,6 +177,83 @@ export const lordstownDocuments = [
     "sha256": "2aaa3213af74e52c2ab155357f9267f20b16f617298145ee15baa66fd310ac48"
   },
   {
+    "id": "ls-capitol-register",
+    "title": "Capitol Counsel registration for SkyVault AI",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/c8107cdc-1f8e-4444-9c33-f8f31ad85f1a/print/",
+    "date": "2026-05-16",
+    "kind": "Federal lobbying registration",
+    "note": "The registration lists SkyVault AI LLC, John D. Raffaelli and a 33.33% SoftBank interest. It gives April 1 as the effective date of the representation.",
+    "checkedAt": "2026-12-24T19:27:37Z",
+    "sha256": "ce8d8d168f8bdfbd6f0f64a92c56c1fe3bfb7abea1f66a91957c6e33ca0aa4dc"
+  },
+  {
+    "id": "ls-capitol-q2",
+    "title": "SkyVault AI · Capitol Counsel’s second-quarter report",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/6b20771d-ea24-4498-9c18-1b892de13f3e/print/",
+    "date": "2026-07-20",
+    "kind": "Federal lobbying report",
+    "note": "Lines 12 and 16–19 report $50,000 in income, identify the issue and lobbyist, and put SoftBank’s interest in SkyVault at 33.33%.",
+    "checkedAt": "2026-12-24T19:27:37Z",
+    "sha256": "5b87d9dd8092aec4540dbfef3677fbbc61b1d36bf317e76652bca8683e0f7bed"
+  },
+  {
+    "id": "ls-capitol-q3",
+    "title": "SkyVault AI · Capitol Counsel’s third-quarter report",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/acc0be6b-5f74-44e1-9482-73cfd464ab9f/print/",
+    "date": "2026-10-18",
+    "kind": "Federal lobbying report",
+    "note": "Line 19 describes full ownership. The foreign-entity update on line 27 gives 100%. The report lists $50,000 in lobbying income. It does not identify a purchase date.",
+    "checkedAt": "2026-12-24T19:27:38Z",
+    "sha256": "5db6f3b7f03a6ab4691c665709cb40be8627f92b6d7b064c22c0a4a5cbce3831"
+  },
+  {
+    "id": "ls-lamoureux-register",
+    "title": "Registration for Capitol Counsel on behalf of SkyVault",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/44154904-9545-48f9-b14e-81825a7b29d4/print/",
+    "date": "2026-05-29",
+    "kind": "Federal lobbying registration",
+    "note": "Michael J. Lamoureux listed himself as a lobbyist on line 10 and named Capitol Counsel as his client on behalf of SkyVault on line 7.",
+    "checkedAt": "2026-12-24T19:27:38Z",
+    "sha256": "7dde31e5a8eafece099590a7fb1b25c0ef1fa353b065b6ec109aee4d72f6c092"
+  },
+  {
+    "id": "ls-lamoureux-q3",
+    "title": "Third-quarter report for Capitol Counsel on behalf of SkyVault",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/694aff37-3205-416f-bdcf-8aeb610beae6/print/",
+    "date": "2026-10-22",
+    "kind": "Federal lobbying report",
+    "note": "Lamoureux reported $18,000 in income and marked the field for no lobbying issue activity. Lines 7, 8, 11 and 12 identify the client, quarter and figures.",
+    "checkedAt": "2026-12-24T19:27:38Z",
+    "sha256": "921c66a6f13aa1499fe35416f5c2a270e02af939c73c78c046166e9f10c9aec6"
+  },
+  {
+    "id": "ls-lamoureux-q2",
+    "title": "Second-quarter report for Capitol Counsel on behalf of SkyVault",
+    "publisher": "US House and Senate · Lobbying Disclosure Act filings",
+    "url": "https://lda.gov/filings/public/filing/671060f9-a0cc-483f-b02d-1ce01185c1e4/print/",
+    "date": "2026-07-19",
+    "kind": "Federal lobbying report",
+    "note": "Lamoureux reported $21,000 in income and marked the field for no lobbying issue activity. Lines 7, 8, 11 and 12 identify the client, quarter and figures.",
+    "checkedAt": "2026-12-24T19:30:55Z",
+    "sha256": "c20d304db3bd19df369908188f7d03efb44dd02da1c28dfdfe5a665168484c2c"
+  },
+  {
+    "id": "ls-softbank-accounts",
+    "title": "SoftBank Group financial report for the six months ended September 30, 2026",
+    "publisher": "SoftBank Group Corp.",
+    "url": "https://group.softbank/en/media/Project/sbg/sbg/pdf/ir/financials/financial_reports/financial-report_q2fy2026_01_en.pdf",
+    "date": "2026-11-10",
+    "kind": "Consolidated financial report",
+    "note": "On PDF page 75, note 2 reports a ¥72,543 million impairment on assets in Lordstown acquired for equipment manufacturing. No December container is identified.",
+    "checkedAt": "2026-12-24T19:28:44Z",
+    "sha256": "c3fa95f88fb8c1e1267806f13c36a85e72cc1624a8af36ab7f5efdebc9f85342"
+  },
+  {
     "id": "ls-halt",
     "title": "SoftBank evaluates its options after selling SkyVault",
     "publisher": "The Business Journal",

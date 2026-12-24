@@ -46,7 +46,16 @@ const checkedFunding=new Set([
   'ls-review-condition','ls-review-paused','ls-awaiting-signatures','ls-review-progress',
   'ls-grant-discussion','ls-funding-draft','ls-water-drafts','ls-grant-decision','hallock-grant'
 ]);
-const reviewOf = record => checkedFunding.has(record.id) ? fundingReview :
+const ownershipReview={
+  ...lordstownReview, reviewedAt:'2026-12-24',
+  note:'Compared the registration forms, checked report quarters, income and foreign-entity fields, and read the Lordstown impairment note. Filing dates are distinct from transfer dates. No freight receipt follows from a corporate disclosure.'
+};
+const checkedOwnership=new Set([
+  'capitol-counsel','john-d-raffaelli','michael-j-lamoureux','ls-federal-retainer','ls-federal-representative',
+  'ls-federal-registrant','ls-skyvault-third','ls-skyvault-full','ls-factory-impairment'
+]);
+const reviewOf = record => checkedOwnership.has(record.id) ? ownershipReview :
+  checkedFunding.has(record.id) ? fundingReview :
   recheckedFreight.has(record.id) ? gateReview :
   record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;
 
