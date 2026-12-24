@@ -105,13 +105,13 @@ assert.equal(sum(matched,b=>b.containers),47);
 assert.equal(sum(matched.filter(b=>b.code==='FOHU'),b=>b.containers),25);
 assert.equal(sum(matched.filter(b=>b.code==='CIMU'),b=>b.containers),22);
 assert.equal(sum(bills,b=>b.unloadedContainers||0),22);
-assert.equal(sum(bills,b=>b.gateExitsDec23||0),8);
-assert.equal(sum(bills,b=>b.sameMinuteReturnsDec23||0),8);
-assert.equal(sum(bills,b=>b.lastReportedUnloadingOnly||0),14);
+assert.equal(sum(bills,b=>b.gateExitsDec23||0),12);
+assert.equal(sum(bills,b=>b.sameMinuteReturnsDec23||0),12);
+assert.equal(sum(bills,b=>b.lastReportedUnloadingOnly||0),10);
 const entries=parseCSV(await load(directory+'lordstown-gate-events.csv'));
 assert.deepEqual(entries,longBeachGateEvents);
-assert.equal(new Set(entries.map(e=>e.container)).size,8);
-assert.equal(entries.length,8);
+assert.equal(new Set(entries.map(e=>e.container)).size,12);
+assert.equal(entries.length,12);
 for(const b of bills){
   const rows=entries.filter(r=>r.masterBill===b.masterBill);
   if(b.code!=='CIMU'){
@@ -119,7 +119,7 @@ for(const b of bills){
     assert.equal(b.gateExitsDec23,null);
     continue;
   }
-  assert.equal(rows.length,b.containers===10?2:6);
+  assert.equal(rows.length,b.containers===10?4:8);
   assert.equal(rows.length,b.gateExitsDec23);
   assert.equal(rows.length+b.lastReportedUnloadingOnly,b.unloadedContainers);
   assert.ok(rows.every(r=>b.sourceIds.includes(r.sourceId)));
@@ -137,7 +137,7 @@ for (const item of entries) {
 assert.equal(byEdge.get('ls-long-beach-exits').timeline.date.start,'2026-12-23');
 assert.ok(byEdge.get('ls-long-beach-exits').sourceIds.includes('ls-one-guide'));
 assert.ok(!investigationRelease(new Set([...checked].filter(id=>id!=='ls-one-guide')),[]).edges.some(e=>e.id==='ls-long-beach-exits'));
-assert.ok(html.includes('port shuttle')&&html.includes('lordstown-gate-events.csv')&&html.includes('Map the eight gate exits'));
+assert.ok(html.includes('port shuttle')&&html.includes('lordstown-gate-events.csv')&&html.includes('Map the 12 gate exits'));
 assert.ok(bills.filter(b=>b.code==='CIMU').every(b=>b.unloadedContainers===b.containers&&b.unloadedDate==='2026-12-22'&&b.arrival==='2026-12-16'&&b.sourceIds.includes('ls-its')));
 assert.ok(bills.filter(b=>b.code!=='CIMU').every(b=>b.unloadedDate==null&&b.unloadedContainers==null));
 assert.equal(sum(bills,b=>b.fullExitsDec14||0),3);

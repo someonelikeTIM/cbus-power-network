@@ -15,7 +15,11 @@ import {issueDefinitions} from './record-issues.js';
 import {investigationSources} from './investigation-records.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-23-lordstown-gates',status:'published',preparedOn:'2026-12-23',publishedAt:'2026-12-23T20:34:26-05:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:['ls-zim','ls-one10','ls-one12','ls-one-guide'] };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-24-lordstown',status:'published',preparedOn:'2026-12-24',publishedAt:'2026-12-24T19:07:40Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[
+  'ls-zim','ls-one10','ls-one12','ls-soc',
+  'ls-plan','ls-july-vote','ls-foxconn-packet','ls-brown-assurance','ls-brown-call','ls-negotiations',
+  'ls-waiting','ls-september-report','ls-application','ls-same-day','ls-attorneys','ls-redlines','ls-grant-vote'
+] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

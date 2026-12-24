@@ -1,4 +1,4 @@
-// Shipment observations from December 22–23, 2026. One row per distinct bill number.
+// Shipment observations from December 22–24, 2026. One row per distinct bill number.
 // Null means unavailable or inapplicable. Gate exits and returns refer to the same units.
 // Package and unit counts are not verified container counts.
 export const lordstownShipments = [
@@ -219,10 +219,10 @@ export const lordstownShipments = [
     "code": "CIMU",
     "fullExitsDec14": null,
     "fullExitsDec15": null,
-    "gateExitsDec23": 6,
-    "sameMinuteReturnsDec23": 6,
-    "lastReportedUnloadingOnly": 6,
-    "lastVerified": "6 paired gate exits and empty returns on December 23. 6 other entries last showed unloading.",
+    "gateExitsDec23": 8,
+    "sameMinuteReturnsDec23": 8,
+    "lastReportedUnloadingOnly": 4,
+    "lastVerified": "8 paired gate exits and empty returns on December 23. 4 other entries last showed unloading.",
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
@@ -256,10 +256,10 @@ export const lordstownShipments = [
     "code": "CIMU",
     "fullExitsDec14": null,
     "fullExitsDec15": null,
-    "gateExitsDec23": 2,
-    "sameMinuteReturnsDec23": 2,
-    "lastReportedUnloadingOnly": 8,
-    "lastVerified": "2 paired gate exits and empty returns on December 23. 8 other entries last showed unloading.",
+    "gateExitsDec23": 4,
+    "sameMinuteReturnsDec23": 4,
+    "lastReportedUnloadingOnly": 6,
+    "lastVerified": "4 paired gate exits and empty returns on December 23. 6 other entries last showed unloading.",
     "ohioReceipt": "Unverified",
     "sourceIds": [
       "ls-trade",
@@ -275,6 +275,8 @@ export const lordstownShipments = [
 
 // Public carrier times as displayed. A gate event may indicate a port shuttle.
 // The paired return events do not establish where the equipment was taken.
+// Keep the equipment file timestamps separate for comparison. Weights and
+// terminal fields come from tracking, independent of the daily equipment list.
 export const longBeachGateEvents = [
   {
     "masterBill": "ONEYCANGA8656600",
@@ -286,7 +288,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 08:55",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8656600",
@@ -298,7 +309,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 10:56",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8656600",
@@ -310,7 +330,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 15:12",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8656600",
@@ -322,7 +351,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 15:13",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8656600",
@@ -334,7 +372,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 15:28",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8747700",
@@ -346,7 +393,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one10",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "8960",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 16:00",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8747700",
@@ -358,7 +414,16 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one10",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "8960",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 16:04",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   },
   {
     "masterBill": "ONEYCANGA8656600",
@@ -370,6 +435,99 @@ export const longBeachGateEvents = [
     "gateStatus": "Actual",
     "returnStatus": "Actual",
     "sourceId": "ls-one12",
-    "ohioReceipt": "Unverified"
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 16:18",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359644",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "18:49",
+    "emptyReturnTime": "18:49",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 18:49",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
+  },
+  {
+    "masterBill": "ONEYCANGA8747700",
+    "container": "CIMU3359726",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "19:17",
+    "emptyReturnTime": "19:17",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one10",
+    "ohioReceipt": "Unverified",
+    "listedKg": "8960",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 19:17",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
+  },
+  {
+    "masterBill": "ONEYCANGA8747700",
+    "container": "CIMU3359705",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "19:51",
+    "emptyReturnTime": "19:51",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one10",
+    "ohioReceipt": "Unverified",
+    "listedKg": "8960",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 19:51",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
+  },
+  {
+    "masterBill": "ONEYCANGA8656600",
+    "container": "CIMU3359731",
+    "terminal": "ITS, Long Beach",
+    "date": "2026-12-23",
+    "gateOutTime": "20:12",
+    "emptyReturnTime": "20:12",
+    "gateStatus": "Actual",
+    "returnStatus": "Actual",
+    "sourceId": "ls-one12",
+    "ohioReceipt": "Unverified",
+    "listedKg": "10300",
+    "equipmentType": "Shipper-owned (S.O.C)",
+    "equipmentFileTime": "2026-12-23 20:12",
+    "equipmentSourceId": "ls-soc",
+    "deliveryInstruction": "Ask shipper or consignee",
+    "dischargeFIRMS": "Y309",
+    "deliveryFIRMS": "Y309",
+    "onwardProvider": "Not listed",
+    "workOrder": "Not listed"
   }
 ];

@@ -12,7 +12,8 @@ createServer(async (req, res) => {
     if(prefix!=='/'&&pathname===prefix.slice(0,-1)){res.writeHead(302,{Location:prefix});res.end();return;}
     if(!pathname.startsWith(prefix)){res.writeHead(404);res.end('Not found');return;}
     pathname='/'+pathname.slice(prefix.length);
-    const target = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+    if(pathname.endsWith('/'))pathname+='index.html';
+    const target = resolve(root, '.' + pathname);
     if (!target.startsWith(root + sep)) { res.writeHead(403); res.end('Forbidden'); return; }
     // Windows is case-insensitive; enforce the exact on-disk path for Pages parity.
     let directory=root;

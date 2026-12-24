@@ -33,11 +33,21 @@ const lordstownReview = {
   note: 'Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation.'
 };
 const gateReview = {
-  ...lordstownReview, reviewedAt:'2026-12-23',
-  note:'Matched the two Long Beach bills to the December 22 records, checked the eight changed histories and distinguished terminal events from inland delivery.'
+  ...lordstownReview, reviewedAt:'2026-12-24',
+  note:'Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified.'
 };
-const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits']);
-const reviewOf = record => recheckedFreight.has(record.id) ? gateReview :
+const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits','ls-terminal','ls-gate','ls-shipper-owned']);
+const fundingReview = {
+  ...lordstownReview, reviewedAt:'2026-12-24',
+  note:'Checked the dates, speakers, meeting roles and vote against council and board minutes. The grant figures are estimates. The basis of the mayor’s abstention remains unknown.'
+};
+const checkedFunding=new Set([
+  'hallock-connector','ls-grant-scope','ls-connector-scope',
+  'ls-review-condition','ls-review-paused','ls-awaiting-signatures','ls-review-progress',
+  'ls-grant-discussion','ls-funding-draft','ls-water-drafts','ls-grant-decision','hallock-grant'
+]);
+const reviewOf = record => checkedFunding.has(record.id) ? fundingReview :
+  recheckedFreight.has(record.id) ? gateReview :
   record.sourceIds.every(id=>id.startsWith('ls-')) ? lordstownReview : claimReview;
 
 function eventDetails(day, month, moneyKind) {

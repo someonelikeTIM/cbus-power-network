@@ -30,6 +30,7 @@ const checks = [
   'check-map-refinements',
   'check-map-reader',
   'check-lordstown',
+  'check-story-reader',
   'check-discovery',
   'check-readable-exploration',
   'check-public-files',

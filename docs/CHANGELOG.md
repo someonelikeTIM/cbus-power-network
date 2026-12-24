@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — Lordstown permits, deliveries and water funding
+
+The [permit update](https://cbuspower.org/investigations/lordstown.html#permit-update) explains what the zoning office expects to provide in January and what remains undecided. The [container chart](https://cbuspower.org/investigations/lordstown.html#last-location) distinguishes 25 full exits in New Jersey, 12 same-minute exit and return pairs in Long Beach and 10 histories that last showed unloading. We added four [paired events](https://cbuspower.org/downloads/2026-12-24-lordstown/lordstown-gate-events.csv). The [daily equipment comparison](https://cbuspower.org/investigations/lordstown.html#shipper-owned) matched all 12 by number and minute. No inland delivery has been verified.
+
+The [companion investigation](https://cbuspower.org/investigations/lordstown-contracts.html#paperwork) follows a pause in the site review, two meetings on the day the mayor abstained and the board’s later vote to skip a final grant application. The records do not identify the mayor’s interest. The map separates the proposed 12-inch connector from the grant and the later infrastructure agreement.
+
+The persistent top navigation links the explorer, [Investigations](https://cbuspower.org/investigations/) and individual stories. Timelines include direct source links, keyboard controls and a full print version. New graphics explain container prefixes, listed weights and legal rates.
+
+Edition `2026-12-24-lordstown`, data revision 39, adds two entities, 11 relationships, eight sources and nine events. Totals are 833 entities, 1,649 relationships, 523 sources, 654 events and 20 open questions.
+
 ## 2026-12-23 — Long Beach gate records
 
 The [freight update](https://cbuspower.org/investigations/lordstown.html#gate-events) tracks eight of the same 22 battery containers past unloading. Each history records a gate exit and an empty return at the same minute. A port shuttle remains possible. The time pairs do not establish where the equipment went. The other 14 entries last showed unloading.

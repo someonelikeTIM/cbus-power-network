@@ -7,6 +7,7 @@ import { findPaths } from '../dist/reporting.js';
 import { toCSV } from './csv.mjs';
 import { filesUnder,hash,inputFingerprint } from './public-files.mjs';
 import {buildDiscovery} from './build-discovery.mjs';
+import {siteHeader,navigationAssets} from './site-navigation.mjs';
 
 const projectConfig=JSON.parse(await readFile('public-release.config.json','utf8'));
 const owner=projectConfig.repositoryOwner,name=projectConfig.repositoryName;
@@ -81,9 +82,9 @@ function markdown(text){
 for(const path of(await filesUnder('docs'))){
   const name=path.split('/').at(-1).replace(/\.md$/,'.html'),text=await readFile(path,'utf8');
   if(!['docs/CONTRIBUTING.md','docs/DATA-DICTIONARY.md','docs/CHANGELOG.md','docs/METHODOLOGY.md','docs/PRIVACY.md'].includes(path)){
-    await writeFile(`dist/docs/${name}`,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data and project information</title><link rel="stylesheet" href="../styles.css"></head><body><main class="resource-page"><a href="../index.html">Explore the network</a><h1>Data and project information</h1><p>The network, timeline and source records are available in the <a href="../index.html">explorer</a>. Technical and maintenance documentation remains with the project’s source files.</p></main></body></html>\n`);continue;
+    await writeFile(`dist/docs/${name}`,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data and project information</title><link rel="stylesheet" href="../styles.css">${navigationAssets('../')}</head><body><a class="skip-link" href="#page">Skip to content</a>${siteHeader('../',data.sources.length)}<main id="page" class="resource-page"><h1>Data and project information</h1><p>The network, timeline and source records are available in the <a href="../index.html">explorer</a>. Technical and maintenance documentation remains with the project’s source files.</p></main></body></html>\n`);continue;
   }
-  await writeFile(`dist/docs/${name}`,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(text.split('\n')[0].replace(/^# /,''))}</title><link rel="stylesheet" href="../styles.css"></head><body><main class="resource-page"><a href="../index.html">Explore the network</a>${markdown(text)}</main></body></html>\n`);
+  await writeFile(`dist/docs/${name}`,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(text.split('\n')[0].replace(/^# /,''))}</title><link rel="stylesheet" href="../styles.css">${navigationAssets('../')}</head><body><a class="skip-link" href="#page">Skip to content</a>${siteHeader('../',data.sources.length)}<main id="page" class="resource-page">${markdown(text)}</main></body></html>\n`);
 }
 await buildDiscovery(projectConfig,data);
 await writeFile('dist/.nojekyll','');

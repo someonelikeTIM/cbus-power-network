@@ -16,10 +16,30 @@
 .freight li.unknown {color:var(--muted)}
 .freight li b {display:block;margin-bottom:3px}
 .lordstown .freight p {font:400 .935rem/1.53 var(--sans);margin:0;padding-top:.9rem;border-top:1px solid var(--line)}
-.lordstown :is(.codes,.audit-trail) {display:grid;grid-template-columns:max-content 1fr;margin:1.25rem 0;border-bottom:1px solid var(--line)}
-.lordstown :is(.codes,.audit-trail) :is(dt,dd) {margin:0;padding:.9rem 0;border-top:1px solid var(--line);line-height:1.55}
-.lordstown :is(.codes,.audit-trail) dt {font-weight:700;padding-right:1.3rem}
-.lordstown .codes dt {font-family:var(--mono);color:#265d73}
+.lordstown .audit-trail {display:grid;grid-template-columns:max-content 1fr;margin:1.25rem 0;border-bottom:1px solid var(--line)}
+.lordstown .audit-trail :is(dt,dd) {margin:0;padding:.9rem 0;border-top:1px solid var(--line);line-height:1.55}
+.lordstown .audit-trail dt {font-weight:700;padding-right:1.3rem}
+.report .code-paths .path-intro {font:.95rem/1.4 var(--sans);color:#37545d;margin:.65rem 0 1.2rem}
+.code-paths ol {list-style:none;margin:0;padding:0}
+.code-paths li {display:grid;grid-template-columns:16% 21% 1fr 1.1fr;gap:1.8rem;border-top:1px solid #ccd8d9;padding:1.1rem 0;font:.93rem/1.38 var(--sans);break-inside:avoid}
+.code-paths li:last-child {padding-bottom:0}
+.code-paths li>div {min-width:0;position:relative}
+.code-paths li>div+div::before {content:"";position:absolute;top:.44rem;left:-1.25rem;width:.62rem;height:.62rem;transform:rotate(45deg);border:solid #8eaaab;border-width:2px 2px 0 0}
+.code-paths small,.code-paths span {display:block;font:.88rem/1.36 var(--sans);color:#435960}
+.code-paths small {margin-bottom:.25rem}
+.code-paths .path-owner,.code-paths .path-end {grid-column-end:-1}
+.code-paths .path-owner {grid-column-start:3}
+.code-paths .path-end {grid-column-start:2}
+.lordstown .code-paths code {color:#154f58;display:block;font:600 1.25rem/1.25 var(--mono);letter-spacing:.05em;margin-bottom:.25rem}
+.lordstown .code-paths a {font-weight:550;text-underline-offset:3px;color:#851f30}
+@media(max-width:800px){
+  .code-paths li {grid-template-columns:1fr;gap:.95rem}
+  .code-paths :is(.path-owner,.path-end) {grid-column:1}
+  .code-paths li>div+div {margin-left:1.42rem}
+  .code-paths li>div+div::before {transform:rotate(135deg);top:.2rem}
+  .code-paths li>div:first-child {display:flex;align-items:baseline;gap:.75rem}
+  .code-paths small {margin-bottom:.08rem}
+}
 .bill-list table {width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;line-height:1.45}
 .bill-list :is(th,td) {text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:.65rem .35rem}
 .bill-list thead {background:var(--paper)}
@@ -57,8 +77,8 @@
  .freight li::before {top:6px}
  .freight li:not(:last-child)::after {top:10px;bottom:-10px;left:4px;height:auto;width:2px}
  .freight li:has(+ .unknown)::after {border-top:0;border-left:2px dashed var(--line-strong)}
- .lordstown :is(.codes,.audit-trail) {display:block}
- .lordstown :is(.codes,.audit-trail) dt {padding:.7rem 0 0}
- .lordstown :is(.codes,.audit-trail) dd {border-top:none;padding:.16rem 0 .7rem}
+ .lordstown .audit-trail {display:block}
+ .lordstown .audit-trail dt {padding:.7rem 0 0}
+ .lordstown .audit-trail dd {border-top:none;padding:.16rem 0 .7rem}
 }
 @media print{.lordstown .freight,.lordstown .audit-trail,.lordstown tr{break-inside:avoid}.lordstown .story-nav{display:none}}

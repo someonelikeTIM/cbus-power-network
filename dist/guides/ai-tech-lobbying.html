@@ -16,14 +16,26 @@
   <link rel="icon" href="../favicon.svg?v=spyglass" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../investigations/report.css">
+  <link rel="stylesheet" href="../site-navigation.css">
+  <script src="../site-navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to the records</a>
-  <header class="report-masthead">
-    <a class="report-brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">CBUS Power</a>
-    <a href="../records.html">All guides and data</a>
+  <header class="masthead site-header">
+    <a class="brand" href="../" aria-label="CBUS Power home"><img class="brand-mark" src="../favicon.svg?v=spyglass" width="34" height="34" alt=""><span>CBUS <b>Power</b></span></a>
+    <a class="mobile-stories" href="../investigations/">Investigations</a>
+    <button class="site-toggle" type="button" aria-label="Site menu" aria-controls="site-destinations" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+    <nav class="view-nav" id="site-destinations" aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../investigations/">Investigations</a>
+      <a href="../?map=full&amp;distance=all&amp;starts=">Network map</a>
+      <a href="../?view=relations">Links</a>
+      <a href="../?view=directory">Entities</a>
+      <a href="../?view=sources">Sources <span class="nav-count">523</span></a>
+    </nav>
   </header>
   <main id="story" class="report">
+    <p class="report-cites"><a href="../records.html">All guides and data</a></p>
     <article>
       <p class="report-date">Public records guide · Columbus and Ohio</p>
       <h1>Big Tech money and Ohio’s AI debate</h1>

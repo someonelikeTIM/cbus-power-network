@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import {readFile,readdir} from 'node:fs/promises';
+import {investigations} from '../dist/investigations.js';
+import {sources,edges} from '../dist/data.js';
+import {lordstownShipments,longBeachGateEvents as exits} from '../dist/lordstown-shipments.js';
+import {investigationRelease} from '../dist/investigation-records.js';
+import {siteHeader,navigationAssets} from './site-navigation.mjs';
+import {refreshFigures,freightCounts} from './investigation-figures.mjs';
+
+const load=path=>readFile('dist/'+path,'utf8');
+const pages=['index.html','records.html'];
+for(const folder of ['docs','guides','investigations']){
+  for(const file of await readdir('dist/'+folder))if(file.endsWith('.html'))pages.push(folder+'/'+file);
+}
+const content=new Map(await Promise.all(pages.map(async file=>[file,await load(file)])));
+const section=path=>path==='index.html'?'home':path.startsWith('investigations/')?'investigations':'';
+for(const [path,html] of content){
+  const root=path.includes('/')?'../':'./';
+  const header=siteHeader(root,sources.length,section(path));
+  assert.equal(html.split(header).length,2,path+' requires one shared navigation bar');
+  assert.equal(html.split(navigationAssets(root)).length,2,path+' requires one set of navigation assets');
+  assert.ok(header.includes('href="'+root+'investigations/"'));
+  const nav=header.match(/<nav [^>]*>([\s\S]*?)<\/nav>/)[1];
+  const labels=[...nav.matchAll(/<(?:button|a) [^>]*>([^<]+)/g)].map(m=>m[1].trim());
+  assert.deepEqual(labels,['Home','Investigations','Network map','Links','Entities','Sources'],path);
+  assert.equal((nav.match(/aria-current="page"/g)||[]).length,section(path)?1:0,path);
+  assert.doesNotMatch(html,/<header class="report-masthead"/);
+}
+const archive=content.get('investigations/index.html');
+assert.equal((archive.match(/class="index-story/g)||[]).length,investigations.length);
+for(const story of investigations){
+  const path=story.href.slice(2);
+  const html=content.get(path);
+  assert.equal(archive.split('href="./'+path.split('/').at(-1)+'"').length,2,path);
+  assert.match(html,/<div class="story-meta">.*?<\/p><a href="[^"]+">[^<]+<\/a><\/div>/);
+  assert.equal(html.split('Contribute to this story').length,2);
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,path+' has duplicate targets');
+  for(const [,dest] of html.matchAll(/href="((?:\.\/[^"#]+)?#[^"]+)"/g)){
+    const [prefix,frag]=dest.split('#');
+    const target=prefix?'investigations/'+prefix.slice(2):path;
+    assert.ok(content.get(target)?.includes('id="'+frag+'"'),path+' missing '+dest);
+  }
+  assert.equal(refreshFigures(html,story.id),html,'stale figures in '+path);
+}
+const article=content.get('investigations/lordstown.html');
+const funding=content.get('investigations/lordstown-contracts.html');
+for(const [html,name] of [[article,'permit-history'],[funding,'funding-history']]){
+  const figure=html.split('id="'+name+'">')[1].split('</figure>')[0];
+  assert.ok(figure.includes('class="chronology-tools" hidden')&&figure.includes('class="step-count" aria-live="polite"'));
+  const steps=[...figure.matchAll(/<button type="button" id="([^"]+)" data-index="(\d+)"><time datetime="([^"]+)">([^<]+)<\/time><span>([^<]+)<\/span>/g)];
+  const panels=[...figure.matchAll(/<li class="milestone" id="([^"]+)">([\s\S]*?)<\/li>/g)];
+  assert.ok(steps.length>=7);
+  assert.equal(panels.length,steps.length);
+  steps.forEach(([,id,idx,date,display,label],i)=>{
+    assert.equal(id,name+'-date-'+i);
+    assert.equal(idx,String(i));
+    assert.ok(!i||steps[i-1][3]<date);
+    assert.equal(panels[i][1],name+'-detail-'+i);
+    assert.ok(panels[i][2].includes(display+' · '+label));
+    assert.match(panels[i][2],/<a href="(?:https:\/\/www\.lordstown\.com\/[^"]+|#permit-update)">/);
+  });
+}
+assert.ok(article.includes('id="permit-update"')&&article.includes('after reopening in January')&&article.includes('no written ruling'));
+assert.match(funding,/2025-09-16T16:00:00-04:00[\s\S]+2025-09-16T18:30:00-04:00/);
+const byId=new Map(edges.map(e=>[e.id,e]));
+for(const [key,id,date] of [
+  ['review-paused','lordstown-plan','2025-08-05'],['awaiting-signatures','foxconn-funding','2025-08-19'],
+  ['review-progress','lordstown-plan','2025-09-02'],['grant-discussion','hallock-grant','2025-09-16'],
+  ['funding-draft','hallock-connector','2025-10-07'],['grant-decision','hallock-grant','2025-11-03']
+]){
+  const e=byId.get('ls-'+key);
+  assert.equal(e.target,id);
+  assert.equal(e.timeline.date.start,date);
+  assert.equal(e.amount,undefined);
+  assert.deepEqual(e.issues,[]);
+}
+assert.equal(byId.get('ls-grant-decision').source,'lordstown-bpa');
+assert.equal(byId.get('ls-funding-draft').source,'jackie-woodward');
+assert.equal(byId.get('ls-shipper-owned').target,'skyvault-freight');
+assert.ok(!investigationRelease(new Set(sources.map(x=>x.id).filter(id=>id!=='ls-soc')),[]).edges.some(e=>e.id==='ls-shipper-owned'));
+for(const row of exits){
+  assert.equal(row.equipmentFileTime,row.date+' '+row.gateOutTime);
+  assert.equal(row.equipmentSourceId,'ls-soc');
+  assert.equal(row.deliveryFIRMS,'Y309');
+  assert.equal(row.dischargeFIRMS,'Y309');
+  assert.equal(row.onwardProvider,'Not listed');
+  assert.equal(row.workOrder,'Not listed');
+  const bill=lordstownShipments.find(b=>b.masterBill===row.masterBill);
+  assert.equal(Number(row.listedKg)*bill.containers,bill.listedKg);
+}
+const listed=exits.reduce((sum,e)=>sum+Number(e.listedKg),0);
+assert.equal(listed,118240);
+assert.ok(article.includes(listed.toLocaleString('en-US')+' kg'));
+for(const html of [article,archive]){
+  const marks=[...html.matchAll(/class="unit-marks" aria-hidden="true">([\s\S]*?)<\/div>/g)];
+  assert.deepEqual(marks.map(m=>m[1].split('<i></i>').length-1),[freightCounts.east,freightCounts.paired,freightCounts.unloading]);
+}
+for(const code of ['CIMU','FOHU','GTQU'])assert.ok(article.includes('<code>'+code+'</code>'));
+const css=await load('site-navigation.css');
+assert.ok(css.includes('position:sticky')&&css.includes('scroll-padding-top:'));
+const workspace=await load('workspace.js');
+assert.ok(workspace.includes("closest('button[data-view],button[data-home],a.brand')"));
+assert.ok(workspace.includes('visibleHeight()-masthead.offsetHeight'));
+console.log('PASS reader: '+pages.length+' shared headers, story links, timelines, ownership and grant evidence, events and charts.');

@@ -77,7 +77,7 @@ workspaceDialog.addEventListener('close',()=>{
 const narrowHost = () => panes.clientWidth < 960;
 const visibleHeight = () => window.visualViewport?.height ?? innerHeight;
 function baseHeight() {
-  if(phoneScreen.matches)return Math.max(1,Math.floor(visibleHeight()));
+  if(phoneScreen.matches)return Math.max(1,Math.floor(visibleHeight()-masthead.offsetHeight));
   const below = narrowHost() ? parseFloat(getComputedStyle(panes).paddingBottom) : footer.offsetHeight + 18;
   return Math.max(1, Math.floor(visibleHeight() - masthead.offsetHeight - bar.offsetHeight - below));
 }
@@ -87,6 +87,7 @@ function send(id, type, payload = {}) {
   const visibleBottom = (window.visualViewport?.offsetTop || 0) + visibleHeight() - frame.getBoundingClientRect().top;
   const style=phoneScreen.matches?getComputedStyle(document.documentElement):null;
   const safeArea=style?['top','right','bottom','left'].map(edge=>parseFloat(style.getPropertyValue('--host-safe-'+edge))||0):null;
+  if(safeArea)safeArea[0]=0; // The shared header already includes the top inset.
   frame.contentWindow?.postMessage({channel: 'columbus-explorer', type, narrowHost:narrowHost(), viewportHeight:baseHeight(), visibleBottom,safeArea, ...payload}, location.origin);
 }
 function capture(id) {
@@ -339,7 +340,8 @@ window.addEventListener('message', event => {
   }
 });
 document.querySelector('.masthead').addEventListener('click', event => {
-  const button=event.target.closest('[data-view],[data-home],.brand');
+  // The workspace body also has data-view. Only intercept in-place controls.
+  const button=event.target.closest('button[data-view],button[data-home],a.brand');
   if(!button||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   window.scrollTo(0,0);

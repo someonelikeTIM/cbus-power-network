@@ -25,20 +25,25 @@
   <link rel="stylesheet" href="./map-controls.css">
   <link rel="stylesheet" href="./reader.css">
   <link rel="stylesheet" href="./map-limits.css">
-  <noscript><style>.view-nav,.entry-search-row,#entry-examples,#entry-sample {display:none!important} #entry .entry-hero {display:block}</style></noscript>
+  <link rel="stylesheet" href="./site-navigation.css">
+  <script src="./site-navigation.js" defer></script>
+  <noscript><style>.view-nav button,.entry-search-row,#entry-examples,#entry-sample {display:none!important} #entry .entry-hero {display:block}</style></noscript>
   <script type="module" src="./bootstrap.js"></script>
 </head>
 <body>
   <script>document.body.dataset[window.parent === window ? 'workspaceHost' : 'embedded'] = 'true';</script>
   <a class="skip-link" href="#explorer">Skip to the explorer</a>
-  <header class="masthead">
+  <header class="masthead site-header">
     <a class="brand" href="./" aria-label="CBUS Power home"><img class="brand-mark" src="./favicon.svg?v=spyglass" width="34" height="34" alt=""><span>CBUS <b>Power</b></span></a>
-    <nav class="view-nav" aria-label="Explorer views">
-      <button class="active" data-home aria-current="page">Home</button>
+    <a class="mobile-stories" href="./investigations/">Investigations</a>
+    <button class="site-toggle" type="button" aria-label="Site menu" aria-controls="site-destinations" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+    <nav class="view-nav" id="site-destinations" aria-label="Main navigation">
+      <button data-home class="active" aria-current="page">Home</button>
+      <a href="./investigations/">Investigations</a>
       <button data-view="network">Network map</button>
       <button data-view="relations">Links</button>
       <button data-view="directory">Entities</button>
-      <button data-view="sources">Sources <span id="source-total" class="nav-count"></span></button>
+      <button data-view="sources">Sources <span id="source-total" class="nav-count">523</span></button>
     </nav>
   </header>
 
@@ -104,7 +109,7 @@
             <ul id="investigation-list">
               <li>
                 <a id="investigation-lordstown-contracts" class="investigation-link" href="./investigations/lordstown-contracts.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-lordstown-contracts" aria-describedby="investigation-link-target">
-                  <span class="story-dates"><time datetime="2026-12-22">Dec 22, 2026</time></span>
+                  <span class="story-dates"><time datetime="2026-12-22">Dec 22, 2026</time> · Updated <time datetime="2026-12-24">Dec 24, 2026</time></span>
                   <h3 id="investigation-title-lordstown-contracts">Lordstown’s mayor signed a review order. Eight weeks later, she abstained.</h3>
                   <p class="investigation-summary">The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.</p>
                   <span class="investigation-arrow" aria-hidden="true">↗</span>
@@ -112,9 +117,9 @@
               </li>
               <li>
                 <a id="investigation-lordstown" class="investigation-link" href="./investigations/lordstown.html" target="_blank" rel="noopener noreferrer" aria-labelledby="investigation-title-lordstown" aria-describedby="investigation-link-target">
-                  <span class="story-dates"><time datetime="2026-12-22">Dec 22, 2026</time> · Updated <time datetime="2026-12-23">Dec 23, 2026</time></span>
+                  <span class="story-dates"><time datetime="2026-12-22">Dec 22, 2026</time> · Updated <time datetime="2026-12-24">Dec 24, 2026</time></span>
                   <h3 id="investigation-title-lordstown">SoftBank ordered a stop in Lordstown. Where did the equipment go?</h3>
-                  <p class="investigation-summary">We traced 47 containers to two U.S. ports. In Ohio, village records show how a showroom permit came into question and why the mayor’s abstention still matters.</p>
+                  <p class="investigation-summary">We traced 47 containers to two U.S. ports. See the latest gate records, the village’s permit response and the mayor’s role in the project.</p>
                   <span class="investigation-arrow" aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -172,7 +177,7 @@
       <div id="pins-banner" hidden><span id="pins-summary" role="status"></span><button id="leave-pins" type="button">Back to exploration</button></div>
       <div id="scope-bar" hidden><div id="active-tags" role="group" aria-label="Active tags" hidden></div><div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div></div>
       <div id="phone-controls" class="phone-only">
-        <button id="phone-menu" class="glass-control" type="button" aria-label="Explorer menu" aria-controls="phone-sheet" aria-expanded="false"><img src="./favicon.svg?v=spyglass" width="25" height="25" alt=""><span>CBUS Power</span><span data-phone-icon="menu"></span></button>
+        <button id="phone-menu" class="glass-control" type="button" aria-label="Explorer menu" aria-controls="phone-sheet" aria-expanded="false"><span data-phone-icon="controls"></span><span>Explore</span></button>
         <button id="phone-search" class="glass-control" type="button" aria-label="Search the network" aria-controls="phone-sheet" aria-expanded="false"><span data-phone-icon="search"></span>Search</button>
       </div>
       <aside id="phone-notice" class="phone-only" aria-label="Map tip"><span>Tap a name to see its connections</span><button type="button" aria-label="Dismiss map tip"><span data-phone-icon="close"></span></button></aside>

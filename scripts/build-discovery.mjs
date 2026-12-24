@@ -1,6 +1,9 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {starterProjects} from '../dist/starter-projects.js';
 import {investigations} from '../dist/investigations.js';
+import {siteHeader,navigationAssets} from './site-navigation.mjs';
+import {buildInvestigationIndex} from './investigation-index.mjs';
+import {refreshFigures} from './investigation-figures.mjs';
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jsonLd=data=>'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...data}).replaceAll('<','\\u003c')+'</script>';
@@ -39,14 +42,13 @@ export async function buildDiscovery(config,data){
   <link rel="icon" href="${prefix}favicon.svg?v=spyglass" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}styles.css">
   <link rel="stylesheet" href="${prefix}investigations/report.css">
+  ${navigationAssets(prefix)}
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to the records</a>
-  <header class="report-masthead">
-    <a class="report-brand" href="${prefix}"><img src="${prefix}favicon.svg" width="32" height="32" alt="">CBUS Power</a>
-    ${prefix==='../'?anchor('../records.html','All guides and data'):anchor('./?map=explore&intro=city&startOnly=1','Explore the network map')}
-  </header>
+  ${siteHeader(prefix,data.sources.length)}
   <main id="story" class="report">
+    <p class="report-cites">${prefix==='../'?anchor('../records.html','All guides and data'):anchor('./?map=explore&intro=city&startOnly=1','Explore the network map')}</p>
 ${body}
   </main>
 </body>
@@ -106,7 +108,7 @@ ${sections}
       <footer>${anchor('./docs/METHODOLOGY.html','How to read the records')}${anchor('./docs/DATA-DICTIONARY.html','Data dictionary')}${anchor('./','Search the network')}</footer>
     </section>`);
 
-  const home=await readFile('dist/index.html','utf8');
+  const home=(await readFile('dist/index.html','utf8')).replace(/<header class="masthead(?: site-header)?">[\s\S]*?<\/header>/,()=>siteHeader('./',data.sources.length,'home'));
   const cards=projects.map(p=>`              <a href="./${guidePath(p)}" class="project-card"><strong>${esc(p.title)}</strong><span class="project-teaser">${esc(p.teaser)}</span></a>`).join('\n');
   const slots=/<div id="starter-projects" class="start-cards">[\s\S]*?<\/div>/;
   if(!slots.test(home))throw Error('Missing guided map cards');
@@ -115,10 +117,21 @@ ${cards}
             </div>`));
 
   // Refresh structured article dates from the visible publication history.
+  const storyIndex=[];
   for(const story of investigations){
     const path=story.href.slice(2);
     pages.push(path);
     let html=(await readFile('dist/'+path,'utf8')).replace(/  <!-- discovery -->[\s\S]*?<!-- end discovery -->\n/,'');
+    html=refreshFigures(html,story.id);
+    // Preserve the article's secondary link below the shared navigation.
+    const legacy=html.match(/<header class="report-masthead">[\s\S]*?<\/header>/)?.[0];
+    if(legacy){
+      const action=legacy.match(/<a href="[^"]+">[^<]+<\/a>/)?.[0];
+      if(action)html=html.replace(/<p class="report-date">.+?<\/p>/,date=>'<div class="story-meta">'+date+action+'</div>');
+    }
+    if(!html.includes('href="../site-navigation.css"'))html=html.replace('</head>',()=>('  '+navigationAssets('../')+'\n</head>'));
+    html=html.replace(/<header class="(?:report-masthead|masthead site-header)">[\s\S]*?<\/header>/,
+      ()=>siteHeader('../',data.sources.length,'investigations'));
     // One public intake link per investigation, including stories added later.
     const params=new URLSearchParams({template:'story-contribution.yml',title:'[Story] '+story.title,story:absolute(path)});
     const issue='https://github.com/'+config.repositoryOwner+'/'+config.repositoryName+'/issues/new?'+params;
@@ -132,6 +145,7 @@ ${cards}
     if(!/^[ \t]*<footer\b/m.test(html))throw Error('Missing investigation footer in '+path);
     html=html.replace(/^[ \t]*<footer\b/m,footer=>contribution+'\n'+footer);
     const modified=html.match(/Updated\s+<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    storyIndex.push({...story,modified});
     const image=html.match(/property="og:image" content="([^"]+)"/)?.[1];
     const tags=[meta('og:site_name','CBUS Power'),meta('og:url',absolute(path)),meta('og:description',story.summary),
       meta('article:published_time',story.publishedOn),'<meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'">'];
@@ -144,6 +158,8 @@ ${cards}
   <!-- end discovery -->
 </head>`));
   }
+  pages.push('investigations/');
+  await buildInvestigationIndex({stories:storyIndex,sourceCount:data.sources.length,absolute,esc,jsonLd,publisher});
   for(const [file,summary] of [
     ['METHODOLOGY','How CBUS Power checks Columbus and Ohio public records, reports campaign money and distinguishes evidence, allegations and open questions.'],
     ['DATA-DICTIONARY','Definitions for CBUS Power public records, including Ohio campaign filing ledgers, entities, relationships, citations and downloadable data.']

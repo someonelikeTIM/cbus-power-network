@@ -1,0 +1,154 @@
+import {lordstownShipments as bills, longBeachGateEvents as exits} from '../dist/lordstown-shipments.js';
+import {lordstownDocuments} from '../dist/lordstown-sources.js';
+import {lordstownConnections} from '../dist/lordstown.js';
+
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const sum=(list,field)=>list.reduce((n,item)=>n+(item[field]||0),0);
+const thousands=n=>n.toLocaleString('en-US');
+const sea=bills.filter(r=>r.masterBill);
+const ny=sea.filter(r=>r.code==='FOHU');
+const ca=sea.filter(r=>r.code==='CIMU');
+const unlinked=bills.filter(r=>!r.masterBill);
+export const freightCounts={
+  total:sum(sea,'containers'),east:sum(ny,'fullExitsDec14')+sum(ny,'fullExitsDec15'),
+  paired:exits.length,unloading:sum(ca,'lastReportedUnloadingOnly')
+};
+const {total,east,paired,unloading}=freightCounts;
+if(east+paired+unloading!==total||sum(ca,'containers')!==paired+unloading||
+   new Set(exits.map(e=>e.container)).size!==paired)throw Error('Inconsistent Lordstown freight counts');
+
+const groups=[
+  ['east',east,'New Jersey','Full exits'],
+  ['paired',paired,'Long Beach','Paired exit and return'],
+  ['unloaded',unloading,'Long Beach','Unloading only']
+];
+export function unitGrid(){
+  return `<div class="unit-rows">${groups.map(([key,n,place,what])=>`
+          <div class="unit-row ${key}"><div class="unit-key"><strong>${n}</strong><span>${place} · ${what}</span></div>
+          <div class="unit-marks" aria-hidden="true">${'<i></i>'.repeat(n)}</div></div>`).join('')}
+        </div>`;
+}
+
+const source=(id,pg)=>{
+  const entry=lordstownDocuments.find(s=>s.id==='ls-'+id);
+  if(!entry) throw Error('Missing source '+id);
+  return esc(entry.url+(pg?'#page='+pg:''));
+};
+const dateLabel=date=>new Date(date+'T12:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const permit=[
+  ['2025-09-16','Site plan passes','The commission approved three additions and a demonstration building, 4–0. The mayor abstained. The zoning office later identified this as the permit date.','plan',16,'The original vote'],
+  ['2026-01-05','Permit pause','Council paused new data-center applications. The ordinance makes an exception for manufacturing and showrooms incidental to it.','ord1',2,'The exception'],
+  ['2026-03-16','Six-month mark','Officials described clearing and earthwork before this date. They later debated whether that work was enough to keep the permit in force.','review',7,'The competing accounts'],
+  ['2026-06-15','Pause extended','Council extended the restrictions. The site’s manufacturing and showroom exception remained an issue.','ord29',3,'The extension'],
+  ['2026-09-21','A 42 MW test','SkyVault said a semiconductor company would test chips in a demonstration facility. The company said the use fit the original permit.','pilot',10,'SkyVault’s account'],
+  ['2026-11-09','Permit debated','The zoning office said the factory additions were on hold while the demonstration building was advancing. The minutes record different views of when construction began.','review',5,'The planning discussion'],
+  ['2026-12-22','Office responds','Planning & Zoning said it would email the original permit in January and reported no written ruling on its status. The legal question remains open.',null,null,'Read the permit update','#permit-update']
+];
+const funding=[
+  ['2025-05-20','Support sought','Woodward identified Shane Brown as her contact for a Foxconn letter supporting the Hallock Young project. After a call she said the letter would come the next day.','support',5,'Minutes · pp. 5–7 and 13'],
+  ['2025-06-03','Funding raised','Asked about a contribution to speed up the water line, the mayor said she had already raised it with Foxconn and the company would consider it.','contribution',3,'Minutes · pp. 3–4'],
+  ['2025-07-22','Order signed','Woodward signed the client block on order 2025-7. The $65,000 limit covered engineering review. The signature does not tell us when her interest arose.','foxconn-packet',17,'Order 2025-7 · p. 17'],
+  ['2025-08-05','Owner changing','Woodward said Brown had assured her the previous day that Foxconn remained committed. The solicitor explained that a sale could change who needed to sign.','brown-assurance',15,'Minutes · pp. 15–16'],
+  ['2025-09-16','Mayor abstains','Brown told the commission Foxconn had agreed to pay for the lights and water main. Woodward cited a conflict when asked about her abstention.','plan',14,'Transcript · pp. 14–18'],
+  ['2026-03-17','Overruns discussed','Woodward reported a call with Brown. In her account, he suggested Foxconn cover water costs above a proposed $3 million limit. She described the lights as separate.','brown-call',19,'Minutes · pp. 19–22'],
+  ['2026-11-05','Village signs','After a 6–0 council vote, the mayor and clerk signed the infrastructure agreement. It reserves the village’s authority over land use.','agreement',14,'Terms and signatures · pp. 14–15']
+];
+function chronology(id,title,items){
+  const choices=items.map(([date,label],i)=>`<button type="button" id="${id}-date-${i}" data-index="${i}"><time datetime="${date}">${dateLabel(date)}</time><span>${esc(label)}</span></button>`).join('\n            ');
+  const panels=items.map(([date,label,detail,key,pg,citation,link],i)=>`<li class="milestone" id="${id}-detail-${i}">
+            <strong>${dateLabel(date)} · ${esc(label)}</strong><p>${esc(detail)}</p><a href="${link||source(key,pg)}">${esc(citation)}</a>
+          </li>`).join('\n          ');
+  return `<figure class="chronology wide-figure" id="${id}">
+        <figcaption>${esc(title)}</figcaption>
+        <div class="chronology-tools" hidden>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" class="previous" aria-label="Previous date">←</button>
+          <button type="button" class="next" aria-label="Next date">→</button>
+        </div>
+        <div class="date-track" aria-label="${esc(title)}" hidden>
+            ${choices}
+        </div>
+        <ol class="milestones">
+          ${panels}
+        </ol>
+      </figure>`;
+}
+
+function cargo(){
+  return `<figure class="cargo-summary wide-figure" aria-labelledby="last-location">
+        <figcaption id="last-location">Where the records stop</figcaption>
+        <p class="figure-subtitle">Each rectangle is one of the ${total} containers matched to a carrier. Last checked December 24, 2026.</p>
+        ${unitGrid()}
+        <div class="cargo-note"><b>No verified delivery to Ohio</b> · An exit can also mean a shuttle within the port. The other ten may have moved since the last entry.</div>
+      </figure>`;
+}
+
+function equipment(){
+  const listed=exits.reduce((total,e)=>total+Number(e.listedKg),0);
+  const matches=exits.filter(e=>e.equipmentFileTime===e.date+' '+e.gateOutTime);
+  if(!listed||matches.length!==exits.length)throw Error('Verify daily equipment records before updating this comparison');
+  return `<figure class="wide-figure equipment-check" id="shipper-owned">
+          <figcaption>What the carrier records say about the same ${matches.length} units</figcaption>
+          <dl>
+            <div><dt>Tracking history</dt><dd><b>${matches.length} paired times</b>Each gate exit has an empty return recorded in the same minute.</dd></div>
+            <div><dt>Release details</dt><dd><b>Y309 · Pier G</b>Each release lists the Pier G terminal for both discharge and delivery. None lists a service provider or a work order.</dd></div>
+            <div><dt>Equipment register</dt><dd><b>${matches.length} exact matches</b>The numbers and times match. Each entry directs the reader to the shipper or consignee for delivery instructions.</dd></div>
+          </dl>
+          <p>The weights listed for the matching units total <strong>${thousands(listed)} kg</strong>. The register gives no inland destination.</p>
+        </figure>`;
+}
+
+function weights(){
+  const kg=sum(bills,'listedKg');
+  const data=[['east','Refrigeration · New Jersey',sum(ny,'listedKg')],['paired','Batteries · Long Beach',sum(ca,'listedKg')],['unloaded','Batteries · port unknown',sum(unlinked,'listedKg')]];
+  return `<figure class="weight-breakdown">
+            <figcaption>How the ${thousands(kg)} kg break down</figcaption>
+            <div class="weight-stack" aria-hidden="true">${data.map(([key,,value])=>`<span class="${key}" style="flex:${value}"></span>`).join('')}</div>
+            <ul>${data.map(([key,label,value])=>`<li class="${key}"><span>${label}</span><b>${thousands(value)} kg</b></li>`).join('')}</ul>
+            <p>Three bills account for the ${thousands(sum(unlinked,'listedKg'))} kg without a verified port. We exclude those bills from the ${total}-container count.</p>
+          </figure>`;
+}
+
+// Every milestone links to the page where that stage was discussed.
+function reviewSteps(){
+  const stages=[
+    ['2025-07-21','Signatures requested','Jessica Blank told council the office needed everyone’s signature before review.','july-vote',10],
+    ['2025-08-05','Review on hold','Kogelnik said work should wait for the new party responsible for reimbursement to sign.','brown-assurance',15],
+    ['2025-08-19','Still waiting','During a water-line update, Kogelnik said he was waiting for the funding agreement to be signed.','waiting',8],
+    ['2025-09-02','Review nearly done','Kogelnik said roughly half the review budget had been used. He gave no dollar amount.','september-report',7]
+  ];
+  return `<figure class="wide-figure review-steps">
+          <figcaption>Site review and the search for a signature</figcaption>
+          <ol>${stages.map(([date,label,detail,key,page])=>`
+            <li><time datetime="${date}">${dateLabel(date)}</time><b>${esc(label)}</b><span>${esc(detail)}</span><a href="${source(key,page)}">Minutes · ${key==='brown-assurance'?'pp. 15–16':'p. '+page}</a></li>`).join('')}
+          </ol>
+        </figure>`;
+}
+
+function feeComparison(){
+  const rate=year=>lordstownConnections.find(e=>e.id==='ls-fees-'+year).amount;
+  const earlier=rate(2026),later=rate(2027),gain=Math.round((later/earlier-1)*100);
+  return `<figure class="fee-chart">
+          <figcaption>Legal rates for reimbursable project work</figcaption>
+          ${[2026,2027].map(year=>`<div class="fee-row"><span>${year}</span><div aria-hidden="true"><i style="width:${rate(year)/Math.max(earlier,later)*100}%"></i></div><strong>$${rate(year)}/hr</strong></div>`).join('')}
+          <p>The new schedule adds $${later-earlier} per hour, about ${gain}%. The number of hours billed is unknown.</p>
+        </figure>`;
+}
+
+// Figure placeholders remain in the static article source. A rebuild refreshes
+// the visible counts, timelines and table from the same records as the downloads.
+export function refreshFigures(html,story){
+  const pieces=story==='lordstown'?{
+    cargo:cargo(),equipment:equipment(),weights:weights(),rates:feeComparison(),
+    permit:chronology('permit-history','How the permit question developed',permit),
+    events:exits.map(e=>`<tr data-container="${e.container}"><th scope="row"><code>${e.container}</code></th><td>${e.gateOutTime}</td><td>${e.emptyReturnTime}</td><td>…${e.masterBill.slice(-4)}</td></tr>`).join('\n              ')
+  }:story==='lordstown-contracts'?{steps:reviewSteps(),funding:chronology('funding-history','The mayor’s contacts and decisions',funding)}:null;
+  if(!pieces)return html;
+  for(const [name,markup] of Object.entries(pieces)){
+    const begin='<!-- figure '+name+' -->',end='<!-- end figure '+name+' -->';
+    const a=html.indexOf(begin),b=html.indexOf(end);
+    if(a<0||b<=a||html.indexOf(begin,a+1)!==-1||html.indexOf(end,b+1)!==-1)throw Error('Missing or duplicate article figure '+name);
+    html=html.slice(0,a+begin.length)+'\n        '+markup+'\n        '+html.slice(b);
+  }
+  return html;
+}

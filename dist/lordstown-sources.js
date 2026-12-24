@@ -8,7 +8,7 @@ export const lordstownDocuments = [
     "date": "2025-09-16",
     "kind": "Meeting transcript",
     "note": "Pages 7, 13–18 identify the showroom, water estimate, applicant’s description, 4–0 vote and mayor’s abstention.",
-    "checkedAt": "2026-12-22T18:19:45Z",
+    "checkedAt": "2026-12-24T18:50:39Z",
     "sha256": "a1dbf8b5ba5b33e53eca5775a2c5291913ca22560f59489b284c0ad3a0d3a2a7"
   },
   {
@@ -340,10 +340,10 @@ export const lordstownDocuments = [
     "url": "https://www.zim.com/tools/track-a-shipment?consnumbers=ZIMUSNH7230555%3BZIMUSNH7230553%3BZIMUSNH7230554",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "Bills ZIMUSNH7230553, 554 and 555 show November 5 departure and December 12 arrival. All 25 full containers exited the carrier system December 14–15.",
-    "checkedAt": "2026-12-23T11:19:03Z",
+    "note": "All 25 full exits and dates matched the prior successful comparison. The carrier showed no inland receipt.",
+    "checkedAt": "2026-12-24T18:25:19Z",
     "sha256": null,
-    "method": "Matched 25 container IDs and latest full-exit dates against the original tracking and inland-status checks. The last successful comparison was December 23 in the morning Eastern time. A later lookup was unavailable."
+    "method": "Matched all container numbers on the three master bills against the original carrier and inland-status records. The public tracker was available again on December 24."
   },
   {
     "id": "ls-one10",
@@ -352,10 +352,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8747700&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "Ten containers unloaded on December 22. Two histories later showed a terminal exit and an empty return at the same minute on December 23. The remaining eight still listed unloading.",
-    "checkedAt": "2026-12-23T20:27:19-05:00",
+    "note": "Four gate exits have empty returns recorded in the same minute on December 23. The other six last showed unloading.",
+    "checkedAt": "2026-12-24T19:05:22Z",
     "sha256": null,
-    "method": "Matched ten IDs. Checked both actual-event markers and release information for CIMU3359449 and CIMU3359475. The two facility codes on each were Y309. Neither displayed an onward service provider or work order."
+    "method": "All ten displayed S.O.C and 8,960 kg apiece. Checked four pairs of actual events. All four release panels showed Y309 twice and no onward provider or work order."
   },
   {
     "id": "ls-one12",
@@ -364,10 +364,22 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8656600&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "Twelve containers unloaded on December 22. Six histories later showed a terminal exit and an empty return at the same minute on December 23. The remaining six still listed unloading.",
-    "checkedAt": "2026-12-23T20:31:01-05:00",
+    "note": "Eight gate exits have empty returns recorded in the same minute on December 23. The other four last showed unloading.",
+    "checkedAt": "2026-12-24T19:04:41Z",
     "sha256": null,
-    "method": "Matched both pages to the original twelve IDs. Opened the six changed histories and checked both actual-event markers. The release tabs for CIMU3359264 and CIMU3359710 showed Y309 in both facility fields and no onward service provider or work order."
+    "method": "Checked both pages. All 12 displayed S.O.C and 10,300 kg apiece. Checked eight actual-event pairs. All eight release panels showed Y309 twice and no onward provider or work order."
+  },
+  {
+    "id": "ls-soc",
+    "title": "ONE · Shipper-owned containers and daily equipment file",
+    "publisher": "Ocean Network Express · North America Equipment Control",
+    "url": "https://sites.google.com/one-line.com/empty-pickup-return/offhire-shipper-owned-container-search/shipper-owned-container-downloadable",
+    "date": null,
+    "kind": "Carrier instructions and live register",
+    "note": "The SOC sheet matched all 12 December 23 exits by ID and minute. Each row directs users to the shipper or consignee for instructions and gives no further delivery location. The carrier warns against returning these units to its yards.",
+    "checkedAt": "2026-12-24T19:07:24Z",
+    "sha256": null,
+    "method": "Compared all 22 CIMU numbers with column A in the embedded SOC Daily File 2.0, then checked columns B–D. The public CSV matched the same 12 units and times. Search by container number as the file changes."
   },
   {
     "id": "ls-one-guide",
@@ -624,8 +636,8 @@ export const lordstownDocuments = [
     "url": "https://www.lordstown.com/wp-content/uploads/July-21-2025-1.pdf",
     "date": "2025-07-21",
     "kind": "Meeting transcript",
-    "note": "Pages 4, 10, 15 and 22–23 cover Ordinance 38-2025 and distinct motions for the general expansion and modular building. Both motions specified a $65,000 limit.",
-    "checkedAt": "2026-12-22T19:05:47Z",
+    "note": "Pages 4 and 10 discuss review authorizations and the need for signatures. Pages 15 and 22–23 cover Ordinance 38-2025 and two separate $65,000 limits.",
+    "checkedAt": "2026-12-24T18:50:38Z",
     "sha256": "7eda74678bbdfd0c57f34c7dc29967dadac6b7eaea5df4e156ec2009c09a1dba"
   },
   {
@@ -636,7 +648,7 @@ export const lordstownDocuments = [
     "date": "2025-07-21",
     "kind": "Signed ordinance and exhibits",
     "note": "The agreement on pages 3–8 bears village signatures. The displayed Foxconn block is blank. Pages 10–15 cover water engineering. The mayor dated site review order 2025-7 on July 22, page 17.",
-    "checkedAt": "2026-12-22T21:19:39Z",
+    "checkedAt": "2026-12-24T18:50:38Z",
     "sha256": "4d303b1684dcd56d2ca6263a883e37e0e449dc9c1b22748fa6de3124078c8fef"
   },
   {
@@ -646,9 +658,86 @@ export const lordstownDocuments = [
     "url": "https://www.lordstown.com/wp-content/uploads/August-5-2025-Minutes.pdf",
     "date": "2025-08-05",
     "kind": "Meeting transcript",
-    "note": "Pages 15–16 record the mayor’s report of a conversation with Shane Brown. The solicitor discussed the possible need for a different contracting party.",
-    "checkedAt": "2026-12-22T21:17:39Z",
+    "note": "On pages 15–16 the engineer described a pause in review, the mayor reported a conversation with Shane Brown and the solicitor discussed the possible need for a different contracting party.",
+    "checkedAt": "2026-12-24T18:51:53Z",
     "sha256": "ecafca79913fbb8aae0b29b2ab8a11b283914d8d13cb3cd27ffe8ae7ae73d4ff"
+  },
+  {
+    "id": "ls-waiting",
+    "title": "Engineer awaits signatures on the funding agreement",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/August-19-2025-Minutes.pdf",
+    "date": "2025-08-19",
+    "kind": "Meeting transcript",
+    "note": "On page 8 the village engineer told trustees that he was waiting for formal execution of the funding agreement for the Hallock Young project.",
+    "checkedAt": "2026-12-24T18:50:38Z",
+    "sha256": "876f5eabbfcc591019dcd990e21b340c87306849776ad1b0d5cab1ee98ed2f67"
+  },
+  {
+    "id": "ls-september-report",
+    "title": "Engineer reports progress on the Foxconn review",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/September-02-2025.pdf",
+    "date": "2025-09-02",
+    "kind": "Meeting transcript",
+    "note": "On page 7 the engineer described the plan review as substantially complete and estimated that about half of its budget had been used. He gave no invoice amount.",
+    "checkedAt": "2026-12-24T18:50:39Z",
+    "sha256": "145b5f7c12532ea7e31c64b94715ad09b851a3eef8b6dec2bf4ca6865fc7d593"
+  },
+  {
+    "id": "ls-application",
+    "title": "Council hears about possible funding for the Hallock Young line",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/September-15-2025-1.pdf",
+    "date": "2025-09-15",
+    "kind": "Meeting transcript",
+    "note": "Page 3 records the engineer’s report on Eastgate and the decision still required on a final application for the connector.",
+    "checkedAt": "2026-12-24T18:51:54Z",
+    "sha256": "8014a5cf4a8cfa8f0ef203d3db72ad0b081a163eee21b9901ccbde86ec13fa3e"
+  },
+  {
+    "id": "ls-same-day",
+    "title": "Trustees weigh a grant on the afternoon of the site vote",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/September-16-2025-Minutes.pdf",
+    "date": "2025-09-16",
+    "kind": "Meeting transcript",
+    "note": "Pages 1 and 7–8 list the mayor as present at the afternoon meeting and describe the cost and timing of federal funding. The grant discussion records no statement by her.",
+    "checkedAt": "2026-12-24T18:51:53Z",
+    "sha256": "9a3fe8c1b318a5a727fdedc2aeb0abda9348cc3a9d3925814eea8e0eceab341c"
+  },
+  {
+    "id": "ls-attorneys",
+    "title": "Woodward reports that SoftBank lawyers have the funding draft",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/October-7-2025-Minutes.pdf",
+    "date": "2025-10-07",
+    "kind": "Meeting transcript",
+    "note": "Page 6 records the mayor’s account of the proposed owner and who was reviewing the document. The engineer discussed the water project and its separate permit.",
+    "checkedAt": "2026-12-24T18:50:39Z",
+    "sha256": "984f7ab4d8ee339a60bd17269b86730d37ad046125f5d61c07766fa9b312776e"
+  },
+  {
+    "id": "ls-redlines",
+    "title": "Village solicitor describes early negotiations over revisions",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/October-29-2025-Minutes.pdf",
+    "date": "2025-10-29",
+    "kind": "Meeting transcript",
+    "note": "On pages 10–11 the board heard an estimate of roughly $230,000 in possible funding. The solicitor described revisions and a planned call with SoftBank.",
+    "checkedAt": "2026-12-24T18:50:39Z",
+    "sha256": "1ff36e76bdfc1ac84e1fd3f722a7e36a02ed477cdd0453f1d0fea0ba60c9f9d5"
+  },
+  {
+    "id": "ls-grant-vote",
+    "title": "Trustees decide against a final grant application",
+    "publisher": "Village of Lordstown",
+    "url": "https://www.lordstown.com/wp-content/uploads/November-3-2025-Special-Meeting-Minutes.pdf",
+    "date": "2025-11-03",
+    "kind": "Meeting transcript",
+    "note": "Pages 1–2 record the participants, the solicitor’s account of the SoftBank talks and the vote to skip a final application for Hallock Young. The engineer distinguished that action from giving back money.",
+    "checkedAt": "2026-12-24T18:51:53Z",
+    "sha256": "a0dd5a2530eb4cd74d28367ae36cc56c38dafea7216a3039bc76782bcbe997af"
   },
   {
     "id": "ls-brown-call",
@@ -658,7 +747,7 @@ export const lordstownDocuments = [
     "date": "2026-03-17",
     "kind": "Meeting transcript",
     "note": "Pages 19–22 record Woodward’s account, including a proposed response to overruns. She described the signal work separately.",
-    "checkedAt": "2026-12-22T21:15:49Z",
+    "checkedAt": "2026-12-24T18:51:54Z",
     "sha256": "32e8a334b7df70406b5bc0c8ca3fe5e887a4c0a5fd8b108cad33fd5c1c192ff9"
   },
   {
@@ -669,7 +758,7 @@ export const lordstownDocuments = [
     "date": "2026-04-07",
     "kind": "Meeting transcript",
     "note": "Page 15 describes a conference call and the solicitor’s concern about what would happen if the village had to pay for the work.",
-    "checkedAt": "2026-12-22T21:15:53Z",
+    "checkedAt": "2026-12-24T18:51:54Z",
     "sha256": "c27501b11e5cae19c26d754cf521fc1770a9cec01989debdbe2555596773eecf"
   },
   {

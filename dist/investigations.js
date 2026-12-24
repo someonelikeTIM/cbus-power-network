@@ -10,7 +10,7 @@ export const investigations = [
     publishedOn: '2026-12-22',
     summary: 'The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.',
     records: contractConnections.map(record=>record.id),
-    searchAliases: ['Jackie Woodward', 'Jaclyn Woodward', 'Shane Brown', 'Main Lite Electric', 'Hunt, Guillot & Associates', 'Hallock Young', '38-2025', '2025-7', '2025-9'],
+    searchAliases: ['Jackie Woodward', 'Jaclyn Woodward', 'Shane Brown', 'Main Lite Electric', 'Hunt, Guillot & Associates', 'Hallock Young', 'Appalachian Regional Commission', 'Eastgate', 'water grant', '38-2025', '2025-7', '2025-9'],
     terms: 'Lordstown Ohio Foxconn site plan abstention recusal conflict of interest SoftBank Shimizu Crescent Dune Verdantas eight traffic signals water main connector engineering review bidding agreement contractor'
   },
   {
@@ -18,10 +18,10 @@ export const investigations = [
     title: 'SoftBank ordered a stop in Lordstown. Where did the equipment go?',
     href: './investigations/lordstown.html',
     publishedOn: '2026-12-22',
-    summary: 'We traced 47 containers to two U.S. ports. In Ohio, village records show how a showroom permit came into question and why the mayor’s abstention still matters.',
+    summary: 'We traced 47 containers to two U.S. ports. See the latest gate records, the village’s permit response and the mayor’s role in the project.',
     records: lordstownConnections.map(record => record.id),
     searchAliases: ['Lordstown', 'SkyVault', 'SoftBank', 'Foxconn', 'Crescent Dune', 'Jackie Woodward', 'Jaclyn Woodward', 'Hallock Young',
-      'Chris Kogelnik', 'Phil McAuley', 'Great Way Trading', 'Four Season Logistics', 'Shenzhen Hanki', 'SZQI', 'FSGT', 'Y309', 'ITS Long Beach', 'International Transportation Service', 'GTQU', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
+      'Chris Kogelnik', 'Phil McAuley', 'Great Way Trading', 'Four Season Logistics', 'Shenzhen Hanki', 'SZQI', 'FSGT', 'Y309', 'ITS Long Beach', 'International Transportation Service', 'GTQU', 'gate exits', 'permit update', 'CIMU', 'FOHU', ...lordstownShipments.flatMap(item=>[item.bill, item.masterBill]).filter(Boolean)],
     terms: 'Ohio Trumbull County modular data center pilot shipments 42 MW permit showroom recusal abstention conflict of interest 1260H Chinese military companies China CIMC CSCEC CIMU GTQU FOHU ZIM Coral ONE Friendship Qiangshi Maher Terminal Long Beach Verdantas truck logistics plan arrival notice authorization document unloading Pier G terminal'
   },
   {

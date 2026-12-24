@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./report.css">
   <link rel="stylesheet" href="./contract-records.css">
+  <link rel="stylesheet" href="./figures.css">
+  <script src="./figures.js" defer></script>
+  <link rel="stylesheet" href="../site-navigation.css">
+  <script src="../site-navigation.js" defer></script>
   <!-- discovery -->
   <meta property="og:site_name" content="CBUS Power">
   <meta property="og:url" content="https://cbuspower.org/investigations/lordstown-contracts.html">
@@ -18,19 +22,29 @@
   <meta name="twitter:card" content="summary">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Lordstown’s mayor signed a review order. Eight weeks later, she abstained.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lordstown’s mayor signed a review order. Eight weeks later, she abstained.","description":"The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.","url":"https://cbuspower.org/investigations/lordstown-contracts.html","mainEntityOfPage":"https://cbuspower.org/investigations/lordstown-contracts.html","publisher":{"@type":"Organization","name":"CBUS Power","url":"https://cbuspower.org/"},"inLanguage":"en-US","datePublished":"2026-12-22"}</script>
+  <meta property="article:modified_time" content="2026-12-24">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lordstown’s mayor signed a review order. Eight weeks later, she abstained.","description":"The mayor signed a $65,000 order to review Foxconn’s expansion. Village records show what she discussed before and after citing a conflict, and what remains unknown.","url":"https://cbuspower.org/investigations/lordstown-contracts.html","mainEntityOfPage":"https://cbuspower.org/investigations/lordstown-contracts.html","publisher":{"@type":"Organization","name":"CBUS Power","url":"https://cbuspower.org/"},"inLanguage":"en-US","datePublished":"2026-12-22","dateModified":"2026-12-24"}</script>
   <!-- end discovery -->
 </head>
 <body>
   <a class="skip-link" href="#story">Skip to the investigation</a>
-  <header class="report-masthead">
-    <a class="report-brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">CBUS Power</a>
-    <a href="./lordstown.html">Read the freight investigation</a>
+  <header class="masthead site-header">
+    <a class="brand" href="../" aria-label="CBUS Power home"><img class="brand-mark" src="../favicon.svg?v=spyglass" width="34" height="34" alt=""><span>CBUS <b>Power</b></span></a>
+    <a class="mobile-stories" href="../investigations/" aria-current="page">Investigations</a>
+    <button class="site-toggle" type="button" aria-label="Site menu" aria-controls="site-destinations" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button>
+    <nav class="view-nav" id="site-destinations" aria-label="Main navigation">
+      <a href="../">Home</a>
+      <a href="../investigations/" class="active" aria-current="page">Investigations</a>
+      <a href="../?map=full&amp;distance=all&amp;starts=">Network map</a>
+      <a href="../?view=relations">Links</a>
+      <a href="../?view=directory">Entities</a>
+      <a href="../?view=sources">Sources <span class="nav-count">523</span></a>
+    </nav>
   </header>
   <main class="report contract-records" id="story">
     <article>
       <header>
-        <p class="report-date">Investigation · Lordstown, Ohio · <time datetime="2026-12-22">December 22, 2026</time></p>
+        <div class="story-meta"><p class="report-date">Investigation · Lordstown, Ohio · <time datetime="2026-12-22">December 22, 2026</time> · Updated <time datetime="2026-12-24">December 24, 2026</time></p><a href="./lordstown.html">Read the freight investigation</a></div>
         <h1>Lordstown’s mayor signed a review order. Eight weeks later, she abstained.</h1>
         <p class="report-lede">On page 17 of a village ordinance packet, Mayor Jackie Woodward signed a work order for the engineering review of Foxconn’s expansion. The order set a $65,000 limit. Fifty-six days later, she sat out the vote on the site plan.</p>
         <p>When a commissioner asked why she had abstained, the mayor replied, <q>There would be a conflict of interest.</q> The meeting ended without an explanation of what that interest was.</p>
@@ -43,11 +57,13 @@
             <div><span>September 16, 2025</span><strong>Abstained on the plan</strong>Four commissioners voted for approval. Woodward abstained.<br><a href="https://www.lordstown.com/wp-content/uploads/2025-9-16-Minutes.pdf#page=17">Read the vote · pp. 17–18</a></div>
           </div>
         </figure>
-        <p class="report-cites"><a href="../?map=explore&amp;anchor=jackie-woodward&amp;record=relationship:ls-review-signed">Map the signature</a> <a href="../?map=explore&amp;anchor=jackie-woodward&amp;record=relationship:ls-abstention">Map the abstention</a> <a href="../downloads/2026-12-22-lordstown-contracts/packet-lordstown-contracts.json" download>Download the evidence (JSON)</a></p>
+        <p class="report-cites"><a href="../?map=explore&amp;anchor=jackie-woodward&amp;record=relationship:ls-review-signed">Map the signature</a> <a href="../?map=explore&amp;anchor=jackie-woodward&amp;record=relationship:ls-abstention">Map the abstention</a> <a href="../downloads/2026-12-24-lordstown/packet-lordstown-contracts.json" download>Download the evidence (JSON)</a></p>
       </header>
       <nav class="story-nav" aria-label="In this investigation">
         <strong>In this investigation</strong>
         <a href="#order">The order</a>
+        <a href="#paperwork">Review timeline</a>
+        <a href="#two-meetings">Two meetings</a>
         <a href="#calls">The calls</a>
         <a href="#bidding">The contractor</a>
         <a href="#ledger">The amounts</a>
@@ -62,17 +78,87 @@
         <p>The agent’s signature block identifies a Shimizu North America operations vice president. The client block carries Woodward’s signature and the handwritten date July 22. The signature records a village action. There is no indication in the order that Woodward received any of the money.</p>
         <p class="report-cites"><a href="https://www.lordstown.com/wp-content/uploads/38-2025.pdf#page=16">Scope, fee and signatures · pp. 16–17</a> <a href="../?map=explore&amp;anchor=foxconn-review-order&amp;record=relationship:ls-review-agent">Who signed the order</a> <a href="../?map=explore&amp;anchor=verdantas&amp;record=relationship:ls-review-price">Review the fee limit</a></p>
       </section>
+      <section aria-labelledby="paperwork">
+        <h2 id="paperwork">What let the review go ahead?</h2>
+        <p>On July 21, the village heard that the zoning office needed signatures from all parties before it could proceed. Two weeks later, engineer Chris Kogelnik said the review was on hold over who would pay. At that same meeting, Woodward said Foxconn’s Shane Brown had assured her the project would go forward.</p>
+        <!-- figure steps -->
+        <figure class="wide-figure review-steps">
+          <figcaption>Site review and the search for a signature</figcaption>
+          <ol>
+            <li><time datetime="2025-07-21">Jul 21, 2025</time><b>Signatures requested</b><span>Jessica Blank told council the office needed everyone’s signature before review.</span><a href="https://www.lordstown.com/wp-content/uploads/July-21-2025-1.pdf#page=10">Minutes · p. 10</a></li>
+            <li><time datetime="2025-08-05">Aug 5, 2025</time><b>Review on hold</b><span>Kogelnik said work should wait for the new party responsible for reimbursement to sign.</span><a href="https://www.lordstown.com/wp-content/uploads/August-5-2025-Minutes.pdf#page=15">Minutes · pp. 15–16</a></li>
+            <li><time datetime="2025-08-19">Aug 19, 2025</time><b>Still waiting</b><span>During a water-line update, Kogelnik said he was waiting for the funding agreement to be signed.</span><a href="https://www.lordstown.com/wp-content/uploads/August-19-2025-Minutes.pdf#page=8">Minutes · p. 8</a></li>
+            <li><time datetime="2025-09-02">Sep 2, 2025</time><b>Review nearly done</b><span>Kogelnik said roughly half the review budget had been used. He gave no dollar amount.</span><a href="https://www.lordstown.com/wp-content/uploads/September-02-2025.pdf#page=7">Minutes · p. 7</a></li>
+          </ol>
+        </figure>
+        <!-- end figure steps -->
+        <p>By September 2, Kogelnik said little remained beyond the presentation to commissioners. We could not identify the document that let work resume. The July agreement covered several jobs, including water and traffic work. A signed order for site review could exist alongside negotiations over those other jobs.</p>
+        <p class="report-cites"><a href="https://www.lordstown.com/wp-content/uploads/38-2025.pdf#page=3">How the agreement separates tasks · pp. 3–4</a> <a href="../?map=explore&amp;anchor=chris-kogelnik&amp;record=relationship:ls-review-progress">Map the engineer’s report</a></p>
+        <h3 id="two-meetings">September 16, 2025 · Two meetings in one day</h3>
+        <dl class="same-day">
+          <div>
+            <dt><time datetime="2025-09-16T16:00:00-04:00">4 p.m.</time>Board of Public Affairs</dt>
+            <dd>Trustees weighed a federal grant for the Hallock Young water line. The minutes list Woodward as present and record no comment from her on the grant.<br><a href="https://www.lordstown.com/wp-content/uploads/September-16-2025-Minutes.pdf#page=7">Board minutes · pp. 1, 7–8</a></dd>
+          </div>
+          <div>
+            <dt><time datetime="2025-09-16T18:30:00-04:00">6:30 p.m.</time>Planning Commission</dt>
+            <dd>Brown said Foxconn had agreed to pay for the water main and lights. Woodward abstained when the commission approved the site plan, 4–0.<br><a href="https://www.lordstown.com/wp-content/uploads/2025-9-16-Minutes.pdf#page=14">Commission minutes · pp. 14–18</a></dd>
+          </div>
+        </dl>
+        <p>Three weeks later, on <a href="https://www.lordstown.com/wp-content/uploads/October-7-2025-Minutes.pdf#page=6">October 7</a>, Woodward told trustees that SoftBank’s lawyers were reviewing the funding draft. On <a href="https://www.lordstown.com/wp-content/uploads/October-29-2025-Minutes.pdf#page=11">October 29</a>, solicitor Matthew Ries said negotiations were still at an early stage. Those discussions concerned the water project. Neither account explains her abstention.</p>
+        <details class="report-calculation" id="water-grant">
+          <summary>What became of the possible $230,000 grant?</summary>
+          <p>The village had a chance to seek money from the Appalachian Regional Commission. Kogelnik put the figure at around $200,000 in September and roughly $230,000 in October. He warned that federal requirements could raise costs and delay the job.</p>
+          <p>On November 3, Ries said talks with SoftBank had progressed and he was waiting for the final draft. The board president began a motion to return the grant. Kogelnik corrected him. The trustees then voted to skip the final application. The village had no grant money to return in that vote. The attendance list does not include Woodward.</p>
+          <p class="report-cites"><a href="https://www.lordstown.com/wp-content/uploads/September-15-2025-1.pdf#page=3">Eastgate process · p. 3</a> <a href="https://www.lordstown.com/wp-content/uploads/October-29-2025-Minutes.pdf#page=10">Engineer’s estimate · pp. 10–11</a> <a href="https://www.lordstown.com/wp-content/uploads/November-3-2025-Special-Meeting-Minutes.pdf#page=1">Negotiations and vote · pp. 1–2</a> <a href="../?map=explore&amp;anchor=hallock-grant&amp;record=relationship:ls-grant-decision">Map the grant decision</a></p>
+        </details>
+      </section>
       <section aria-labelledby="calls">
         <h2 id="calls">What the mayor told trustees about her calls</h2>
-        <p>The water project predates the site-plan vote. In January 2025, village engineer Chris Kogelnik said the <a href="https://www.lordstown.com/wp-content/uploads/January-06-2025.pdf#page=4">12-inch connector was already designed</a>. He distinguished it from a separate 24-inch project. By spring, Woodward was helping seek Foxconn’s support.</p>
-        <ol class="calls">
-          <li><time datetime="2025-05-20">May 20, 2025</time><div>When a public affairs trustee asked whom she had contacted for a letter of support, Woodward named Shane Brown. After a call, she told the board Foxconn would send the letter the next day. <a href="https://www.lordstown.com/wp-content/uploads/May-20-2025-Minutes.pdf#page=5">Minutes · pp. 5–7 and 13</a></div></li>
-          <li><time datetime="2025-06-03">June 3, 2025</time><div>Trustees discussed whether Foxconn might contribute to speed up the water line. Woodward said she had raised the idea and the company would consider it. <a href="https://www.lordstown.com/wp-content/uploads/June-3-2025-Minutes.pdf#page=3">Minutes · pp. 3–4</a></div></li>
-          <li><time datetime="2025-08-05">August 5, 2025</time><div>As trustees discussed a change of ownership, Woodward said Brown had assured her the day before that Foxconn remained committed. The solicitor cautioned that a sale could affect who had to sign. <a href="https://www.lordstown.com/wp-content/uploads/August-5-2025-Minutes.pdf#page=15">Minutes · pp. 15–16</a></div></li>
-          <li><time datetime="2025-09-16">September 16, 2025</time><div>At the planning meeting, Brown identified himself as a Foxconn vice president. The engineer described the eight signals. Brown said Foxconn had agreed to pay for the signals and a water main. The vote and Woodward’s abstention followed. <a href="https://www.lordstown.com/wp-content/uploads/2025-9-16-Minutes.pdf#page=14">Transcript · pp. 14–18</a></div></li>
-          <li><time datetime="2026-03-17">March 17, 2026</time><div>Woodward told trustees she had spoken with Brown again. In her account, he proposed that Foxconn cover water costs above a proposed $3 million limit so work would not stall. She said the traffic lights would be handled separately. <a href="https://www.lordstown.com/wp-content/uploads/March-17-2026-1.pdf#page=19">Minutes · pp. 19–22</a></div></li>
+        <p>The water project predates the site-plan vote. In January 2025, Kogelnik said the <a href="https://www.lordstown.com/wp-content/uploads/January-06-2025.pdf#page=4">12-inch connector was already designed</a>. He distinguished it from a separate 24-inch project. By spring, Woodward was helping seek Foxconn’s support.</p>
+        <!-- figure funding -->
+        <figure class="chronology wide-figure" id="funding-history">
+        <figcaption>The mayor’s contacts and decisions</figcaption>
+        <div class="chronology-tools" hidden>
+          <span class="step-count" aria-live="polite"></span>
+          <button type="button" class="previous" aria-label="Previous date">←</button>
+          <button type="button" class="next" aria-label="Next date">→</button>
+        </div>
+        <div class="date-track" aria-label="The mayor’s contacts and decisions" hidden>
+            <button type="button" id="funding-history-date-0" data-index="0"><time datetime="2025-05-20">May 20, 2025</time><span>Support sought</span></button>
+            <button type="button" id="funding-history-date-1" data-index="1"><time datetime="2025-06-03">Jun 3, 2025</time><span>Funding raised</span></button>
+            <button type="button" id="funding-history-date-2" data-index="2"><time datetime="2025-07-22">Jul 22, 2025</time><span>Order signed</span></button>
+            <button type="button" id="funding-history-date-3" data-index="3"><time datetime="2025-08-05">Aug 5, 2025</time><span>Owner changing</span></button>
+            <button type="button" id="funding-history-date-4" data-index="4"><time datetime="2025-09-16">Sep 16, 2025</time><span>Mayor abstains</span></button>
+            <button type="button" id="funding-history-date-5" data-index="5"><time datetime="2026-03-17">Mar 17, 2026</time><span>Overruns discussed</span></button>
+            <button type="button" id="funding-history-date-6" data-index="6"><time datetime="2026-11-05">Nov 5, 2026</time><span>Village signs</span></button>
+        </div>
+        <ol class="milestones">
+          <li class="milestone" id="funding-history-detail-0">
+            <strong>May 20, 2025 · Support sought</strong><p>Woodward identified Shane Brown as her contact for a Foxconn letter supporting the Hallock Young project. After a call she said the letter would come the next day.</p><a href="https://www.lordstown.com/wp-content/uploads/May-20-2025-Minutes.pdf#page=5">Minutes · pp. 5–7 and 13</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-1">
+            <strong>Jun 3, 2025 · Funding raised</strong><p>Asked about a contribution to speed up the water line, the mayor said she had already raised it with Foxconn and the company would consider it.</p><a href="https://www.lordstown.com/wp-content/uploads/June-3-2025-Minutes.pdf#page=3">Minutes · pp. 3–4</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-2">
+            <strong>Jul 22, 2025 · Order signed</strong><p>Woodward signed the client block on order 2025-7. The $65,000 limit covered engineering review. The signature does not tell us when her interest arose.</p><a href="https://www.lordstown.com/wp-content/uploads/38-2025.pdf#page=17">Order 2025-7 · p. 17</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-3">
+            <strong>Aug 5, 2025 · Owner changing</strong><p>Woodward said Brown had assured her the previous day that Foxconn remained committed. The solicitor explained that a sale could change who needed to sign.</p><a href="https://www.lordstown.com/wp-content/uploads/August-5-2025-Minutes.pdf#page=15">Minutes · pp. 15–16</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-4">
+            <strong>Sep 16, 2025 · Mayor abstains</strong><p>Brown told the commission Foxconn had agreed to pay for the lights and water main. Woodward cited a conflict when asked about her abstention.</p><a href="https://www.lordstown.com/wp-content/uploads/2025-9-16-Minutes.pdf#page=14">Transcript · pp. 14–18</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-5">
+            <strong>Mar 17, 2026 · Overruns discussed</strong><p>Woodward reported a call with Brown. In her account, he suggested Foxconn cover water costs above a proposed $3 million limit. She described the lights as separate.</p><a href="https://www.lordstown.com/wp-content/uploads/March-17-2026-1.pdf#page=19">Minutes · pp. 19–22</a>
+          </li>
+          <li class="milestone" id="funding-history-detail-6">
+            <strong>Nov 5, 2026 · Village signs</strong><p>After a 6–0 council vote, the mayor and clerk signed the infrastructure agreement. It reserves the village’s authority over land use.</p><a href="https://www.lordstown.com/wp-content/uploads/57-2026.pdf#page=14">Terms and signatures · pp. 14–15</a>
+          </li>
         </ol>
-        <p>These are accounts given at public meetings. The March proposal was still under discussion in April, when solicitor Matthew Ries described a conference call involving Foxconn, SoftBank and Crescent Dune. His concern was who would pay if the project ran over budget.</p>
+      </figure>
+        <!-- end figure funding -->
+        <p>These are accounts given at public meetings. The March proposal was still under discussion in April, when Ries described a conference call involving Foxconn, SoftBank and Crescent Dune. His concern was who would pay if the project ran over budget.</p>
         <p class="report-cites"><a href="https://www.lordstown.com/wp-content/uploads/April-7-2026-1.pdf#page=15">Discussion of the drafts · p. 15</a> <a href="../?map=explore&amp;anchor=jackie-woodward&amp;record=relationship:ls-march-call">The March call on the map</a> <a href="../?map=explore&amp;anchor=shane-brown-foxconn&amp;record=relationship:ls-lights-promise">Brown’s statement to the commission</a></p>
       </section>
       <section aria-labelledby="bidding">

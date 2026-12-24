@@ -1,20 +1,33 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-23-lordstown-gates",
+    "releaseId": "2026-12-24-lordstown",
     "status": "published",
-    "preparedOn": "2026-12-23",
-    "publishedAt": "2026-12-23T20:34:26-05:00",
-    "dataRevision": 38,
+    "preparedOn": "2026-12-24",
+    "publishedAt": "2026-12-24T19:07:40Z",
+    "dataRevision": 39,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
     "sourceCheckIds": [
       "ls-zim",
       "ls-one10",
       "ls-one12",
-      "ls-one-guide"
+      "ls-soc",
+      "ls-plan",
+      "ls-july-vote",
+      "ls-foxconn-packet",
+      "ls-brown-assurance",
+      "ls-brown-call",
+      "ls-negotiations",
+      "ls-waiting",
+      "ls-september-report",
+      "ls-application",
+      "ls-same-day",
+      "ls-attorneys",
+      "ls-redlines",
+      "ls-grant-vote"
     ]
   },
-  "inputFingerprint": "ac5e985e400aa6c7a82d3785ba9215747aa73d3cf28a684ff4bf11754586b970",
-  "manifest": "downloads/2026-12-23-lordstown-gates/manifest.json"
+  "inputFingerprint": "764b87cb901dc2cdf8f5849609c0c32a95705186cb0ac9c711abebabd0c4540b",
+  "manifest": "downloads/2026-12-24-lordstown/manifest.json"
 }
