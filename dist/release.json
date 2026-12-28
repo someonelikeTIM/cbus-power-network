@@ -1,18 +1,15 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-24-lordstown-shipments",
+    "releaseId": "2026-12-28-county-finance",
     "status": "published",
-    "preparedOn": "2026-12-24",
-    "publishedAt": "2026-12-24T22:43:20Z",
-    "dataRevision": 42,
+    "preparedOn": "2026-12-28",
+    "publishedAt": "2026-12-28T14:09:20.919861+00:00",
+    "dataRevision": 43,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": [
-      "ls-trade",
-      "ls-battery-class"
-    ]
+    "sourceCheckIds": []
   },
-  "inputFingerprint": "470dd8b77646cfaf5a02eeb1d48da08eddbb55bd8f42ad177e8e470583cda1cd",
-  "manifest": "downloads/2026-12-24-lordstown-shipments/manifest.json"
+  "inputFingerprint": "9960797a5f619a1657745c9b77c05e2a2ba98598b9e71599bb39e879cefbce68",
+  "manifest": "downloads/2026-12-28-county-finance/manifest.json"
 }

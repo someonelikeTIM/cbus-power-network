@@ -87,7 +87,7 @@ assert.equal(crawleyPreGeneral.filedAt,'2026-10-22');assert.equal(crawleyPreGene
 assert.deepEqual(crawleyPreGeneral.metrics,{beginningCash:6452016,contributions:4000000,otherReceipts:0,disbursements:7475634,endingCash:2976382,inKind:null});
 assert.equal(sources.get(crawleyPreGeneral.sourceId).checkedAt,'2026-12-01');assert.equal(sources.get(crawleyPreGeneral.sourceId).sha256,'06118236a2dab1bb378cadd524851d517a399bf9987c77cc1056a679df9ed72e');
 const crawleyRows=JSON.parse(gunzipSync(await readFile(root+crawleyPreGeneral.path))).rows;const venueDeposit=crawleyRows.find(row=>row[3]==='Hyde Park Prime Steakhouse');assert.equal(venueDeposit[1],'2026-10-14','Expense date is not event date');assert.ok(venueDeposit[9].includes('2026-10-21'));
-const priorCountySources=catalog.sources.filter(source=>source.id.startsWith('finance-franklin-')&&![stinzianoCounty.sourceId,crawleyPreGeneral.sourceId].includes(source.id));
+const priorCountySources=catalog.sources.filter(source=>source.id.startsWith('finance-franklin-')&&![stinzianoCounty.sourceId,crawleyPreGeneral.sourceId,'finance-franklin-crawley-2026-post-general'].includes(source.id));
 assert.equal(priorCountySources.length,8);
 assert.ok(priorCountySources.every(source=>source.checkedAt==='2026-10-15'),'A county addition must not redate earlier source checks');
 for(const disclosure of catalog.supplementaryDisclosures){assert.ok(/^https:\/\/docquery.fec.gov\//.test(disclosure.url));assert.ok(!reports.has('fec-'+disclosure.file),'Supplementary disclosures were counted as financial reports');}
@@ -107,4 +107,19 @@ assert.equal(levyTermination.rowCount,2);assert.equal(levyTermination.reconcilia
 const levySource=sources.get(levyTermination.sourceId);assert.equal(levySource.sha256,'96c5078249a13084ce376f42da9fdeb5318497db2c4f1eec3fe7f4a55d492b9a');assert.ok(levySource.checkedAt.startsWith('2026-12-21'));
 const levyRows=JSON.parse(gunzipSync(await readFile(root+levyTermination.path))).rows;
 assert.deepEqual(levyRows.map(row=>[row[1],row[2],row[3],row[4]]),[['2026-12-02','spending','Integrated Solutions: Political',57500],['2026-12-04','spending','Henry Gottschlich',191467]]);
-assert.ok(catalog.freshnessNote.includes('does not establish FEC approval'));assert.ok(catalog.freshnessNote.includes('$56.36 summary remainder'));
+assert.ok(catalog.freshnessNote.includes('accepted C00918839 termination'));assert.ok(catalog.freshnessNote.includes('$56.36 unnamed summary remainder'));
+
+// Scanned post-general cash dates, accounting carry-overs and blank fields remain distinct.
+const crawleyPostGeneral=reports.get('franklin-crawley-2026-post-general');assert.ok(crawleyPostGeneral);
+assert.equal(crawleyPostGeneral.filedAt,'2026-12-11');assert.equal(crawleyPostGeneral.rowCount,55);assert.deepEqual(crawleyPostGeneral.period,{start:null,end:null});
+assert.deepEqual(crawleyPostGeneral.metrics,{beginningCash:2976382,contributions:6251000,otherReceipts:0,disbursements:2743867,endingCash:6483515,inKind:null});
+const crawleyPostSource=sources.get(crawleyPostGeneral.sourceId);assert.equal(crawleyPostSource.checkedAt,'2026-12-28');assert.equal(crawleyPostSource.sha256,'b3432d8d03a3b67ad67f90205b37417f086b45579ccf7ac6be608c26e983570d');
+const postRows=JSON.parse(gunzipSync(await readFile(root+crawleyPostGeneral.path))).rows;
+assert.deepEqual(Object.fromEntries(['31A','31E','31B','31F'].map(form=>[form,postRows.filter(row=>row[6]===form).length])),{ '31A':6,'31E':18,'31B':30,'31F':1 });
+const venueFinal=postRows.find(row=>row[3]==='Hyde Park Prime Steakhouse');assert.equal(venueFinal[1],'2026-10-23');assert.equal(venueFinal[4],564409);assert.ok(venueFinal[9].includes('2026-10-21'));
+assert.equal(postRows.filter(row=>row[4]===564409).length,1);assert.ok(!postRows.some(row=>row[4]===4200000||/Transferred from/.test(row[3])));
+const lateEventReceipt=postRows.find(row=>row[3]==='James Merkel RB Founders LLC');assert.equal(lateEventReceipt[1],'2026-11-04');assert.ok(lateEventReceipt[9].includes('2026-10-21'));
+// An administrative approval letter is neither a financial report nor a receipt disclosure.
+assert.deepEqual(catalog.committeeNotices,originalIndex.committeeNotices);assert.equal(catalog.committeeNotices.length,1);
+const approval=catalog.committeeNotices[0];assert.equal(approval.committeeId,'C00918839');assert.equal(approval.form,'F99');assert.equal(approval.date,'2026-12-22');assert.equal(approval.checkedAt,'2026-12-28');assert.equal(approval.sha256,'9ab2259c42e4dcf76fb2409765073be1637d4571da22d872def350bdb02905f2');assert.equal(approval.bytes,139732);assert.equal(approval.reviewer.identity,null);
+assert.ok(!reports.has(approval.id));assert.ok(!catalog.supplementaryDisclosures.some(item=>item.url===approval.url));assert.equal(approval.amount,undefined);assert.ok(approval.note.includes('residual funds'));

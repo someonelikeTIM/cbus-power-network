@@ -1,0 +1,146 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-28-county-finance",
+    "status": "published",
+    "preparedOn": "2026-12-28",
+    "publishedAt": "2026-12-28T14:09:20.919861+00:00",
+    "dataRevision": 43,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": []
+  },
+  "inputFingerprint": "9960797a5f619a1657745c9b77c05e2a2ba98598b9e71599bb39e879cefbce68",
+  "counts": {
+    "entities": 836,
+    "relationships": 1655,
+    "sources": 534,
+    "events": 660,
+    "leads": 20
+  },
+  "sourceChecksReperformed": false,
+  "sourceCheckScope": [],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "dataset.json",
+      "bytes": 5440633,
+      "sha256": "849dc1f2d0594ddedf0b18f78abd6c57b56fd6cc8dbc7b1b1e79b4513630b042"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 539043,
+      "sha256": "8ae8c22f6616e30f7a0baba3ae72fbde39104cdebb4a2d2df791cfc0fbdd2954"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 811844,
+      "sha256": "184ae7f540704027d044b734414e7fc908c91296a5404ea9c08d1b7c8def38ea"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 305499,
+      "sha256": "af83148954ca959151203561250d2055a9020ab7080de3316fb5b61b0dcfebad"
+    },
+    {
+      "path": "events.json",
+      "bytes": 550537,
+      "sha256": "268c33045fa6ad41f22704f09d31681b4bca468856a5c25fd1d453f059719b23"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 16103,
+      "sha256": "edca760f07ea787fe416af90fd4b740bfd51a53a7c971e6a5ce3939ed76e247e"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 22116,
+      "sha256": "ea714e827da787bd1fecfa0a8266c4db444b1712e0574f12bdf32ea31ee18bdf"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-gate-events.csv",
+      "bytes": 3276,
+      "sha256": "e07c054ff321aae37cfc5f9e29961cd96a9a23bcd89d024a609e55a4af7f824e"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 3591,
+      "sha256": "9cde3a688716b29f6e140f20a3de65981455def1807fe6be0a50978ba500cab8"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 20914,
+      "sha256": "8b513da588119675f72555f1d8fdf757d83aa436568533944295bc8159f4aa3a"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14000,
+      "sha256": "5d5868e014029c2737fe2ff58f6cee8b112e4e6b99fcf54b0cac882801cb6378"
+    },
+    {
+      "path": "packet-lordstown-contracts.json",
+      "bytes": 260013,
+      "sha256": "5550d78205d6f95a95d2aa20eae56152ae7479d06ee1fc40082a21b0d00a3e81"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 72474,
+      "sha256": "fe5289687fd056af830f68f3ff80d9053d4870d7431adf888438e7d538971b98"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8473,
+      "sha256": "d3a1e202cfcdfbaf38ec70c6dbd3fb973a908cfa8c4d703de5fa721f8886f530"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2532608,
+      "sha256": "9cd9caaf39d3400737e43391a49dbebb065bc6f8bc77ef36e520872db56f36b8"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3302022,
+      "sha256": "5e3d8253ad38e0e73183625ed92586193a901d0813be353bf4a1d1d141411f93"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 521949,
+      "sha256": "3e412906873f4843f9940949ef3e68c27e72bad82072dcb263631b91922f7eab"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 753099,
+      "sha256": "6e75401f48a83c7d2678c87b228e22d15d49556ff1fac698a1ce7c0bbc77ad0e"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    }
+  ]
+}

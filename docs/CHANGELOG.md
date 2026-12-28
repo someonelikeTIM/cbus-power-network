@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-28 — Crawley post-general report and FEC status correction
+
+Added the non-amended Friends of Erica Crawley post-general report received and signed December 11. All six page images were read and 55 cash rows reconciled: 24 contribution rows total $62,510 and 31 expenditure rows total $27,438.67. Beginning cash of $29,763.82 balances to ending cash of $64,835.15. The explicit zero other-income field and blank in-kind field retain separate meanings.
+
+The $42,000 contribution carry-over from 31-E to 31-A and $5,644.09 expenditure carry-over from 31-F to 31-B are excluded as duplicate accounting entries. Actual cash dates remain separate from the October 21 event date, including later November receipts and the October 23 venue expense. The cover supplies no explicit period boundaries. Reported individual/entity text is retained without resolving identities or ownership; postal/contact fields are omitted.
+
+A separately checked December 22 FEC letter accepts termination of C00918839, correcting the earlier unverified approval status. The letter retains responsibilities for any residual funds, debts and records. It does not establish disposition of the cash balance previously reported for December 5. This is a committee status notice, excluded from financial totals and from the 104 bundling/contribution disclosures. The original Levy financial report and its figures remain unchanged.
+
+Edition `2026-12-28-county-finance`, data revision 43, includes 175 financial reports and 1,913,869 transaction/memo/balance rows across 29 committees. All 174 prior reports, 102 prior financial sources/check dates, three unparsed F3X records, eight candidate gaps and earlier editions are retained. The graph remains 836 entities, 1,655 connections, 534 sources, 660 events and 20 open questions; existing investigations and election snapshots are unchanged. The new county source and status letter have their own December 28 checks; no new graph-source review is claimed.
+
 ## 2026-12-24 — Following a battery shipment to the last recorded location
 
 The [Lordstown investigation](https://cbuspower.org/investigations/lordstown.html) follows one container from the shipping records to two events in the same minute. Five of the eight bills we found matched 47 containers. The other three bills list weights without a verified container count. A new source explains the battery classification. The [companion investigation](https://cbuspower.org/investigations/lordstown-contracts.html) follows the mayor’s signature and abstention. Readers can expand each evidence section or print the full notes.
