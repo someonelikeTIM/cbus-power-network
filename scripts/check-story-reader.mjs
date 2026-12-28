@@ -5,7 +5,7 @@ import {sources,edges} from '../dist/data.js';
 import {lordstownShipments,longBeachGateEvents as exits} from '../dist/lordstown-shipments.js';
 import {investigationRelease} from '../dist/investigation-records.js';
 import {siteHeader,navigationAssets} from './site-navigation.mjs';
-import {refreshFigures,freightCounts} from './investigation-figures.mjs';
+import {refreshFigures,freightCounts,pairFigure} from './investigation-figures.mjs';
 
 const load=path=>readFile('dist/'+path,'utf8');
 const pages=['index.html','records.html'];
@@ -137,15 +137,25 @@ for(const row of exits){
 const listed=exits.reduce((sum,e)=>sum+Number(e.listedKg),0);
 assert.equal(listed,118240);
 assert.ok(article.includes(listed.toLocaleString('en-US')+' kg'));
-for(const html of [article,archive]){
-  const pair=html.split('<figure class="gate-pair')[1].split('</figure>')[0];
+// The index only shows the compact figure when the shipment story leads.
+// Check its data even on days when another story has the latest update.
+const leadCards=[...archive.matchAll(/<a href="([^"]+)" class="index-story lead-story">([\s\S]*?)<\/a>/g)];
+assert.equal(leadCards.length,1,'expected one featured investigation');
+const [,leadHref,leadContent]=leadCards[0];
+const leadsWithShipments=leadHref==='./lordstown.html';
+const compactPair=pairFigure(true);
+assert.equal(leadContent.includes(compactPair),leadsWithShipments);
+assert.equal(archive.split('<figure class="gate-pair').length-1,Number(leadsWithShipments));
+for(const html of [article,compactPair]){
+  const pair=html.match(/<figure class="gate-pair[^"]*">([\s\S]*?)<\/figure>/)?.[1];
+  assert.ok(pair,'missing shipment event figure');
   const example=exits.find(e=>e.container==='CIMU3359710');
   assert.ok(pair.includes(example.container));
   assert.deepEqual([...pair.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]),
     [example.date+'T'+example.gateOutTime,example.date+'T'+example.emptyReturnTime]);
   assert.match(pair,/Gate exit[\s\S]*Empty return/);
 }
-assert.match(archive,/12 of 22/);
+assert.match(compactPair,/12 of 22/);
 assert.match(article,/47 containers on 5 of the 8 bills/);
 assert.ok(article.includes('UN3536')&&article.includes('no evidence that cargo went missing'));
 assert.equal(article.split('id="shipper-owned"').length,2);
