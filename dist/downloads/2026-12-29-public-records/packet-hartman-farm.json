@@ -1,0 +1,3600 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-29-public-records",
+    "status": "published",
+    "preparedOn": "2026-12-29",
+    "publishedAt": "2026-12-29T17:09:26Z",
+    "dataRevision": 44,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "inv-lease-credit",
+      "inv-lease-receipt",
+      "inv-lease-speakers",
+      "inv-water-campus-response",
+      "inv-water-usage-rule",
+      "inv-water-2025",
+      "inv-water-2026",
+      "inv-water-model-response",
+      "ls-woodward-designation",
+      "ls-woodward-pre",
+      "ls-woodward-post",
+      "ls-one10",
+      "ls-one12",
+      "ls-zim",
+      "ls-soc"
+    ]
+  },
+  "meta": {
+    "title": "CBUS Power",
+    "reviewed": "2026-12-29",
+    "version": 44,
+    "scope": "Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.",
+    "limitations": "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "enrichmentState": "complete",
+    "pendingSourceIds": [],
+    "infrastructureState": "complete",
+    "politicalState": "complete",
+    "flowState": "complete",
+    "trailState": "complete",
+    "mediaState": "complete",
+    "civicState": "complete",
+    "donationState": "complete",
+    "election2026Phase": "Two county offices have official November 19 results; eight state/district races retain dated unofficial returns; no new term is inferred",
+    "campaign2026State": "source-checked subset",
+    "campaign2026Coverage": "Official roster for selected statewide and Franklin County races; selected financial filings and campaign statements, with incomplete donor and outside-spending ledgers.",
+    "epsteinState": "complete",
+    "redflexState": "complete",
+    "cmcState": "complete"
+  },
+  "entities": [
+    {
+      "id": "city",
+      "name": "City of Columbus",
+      "category": "institution",
+      "role": "Municipal government",
+      "description": "",
+      "x": 250,
+      "y": 350,
+      "sourceIds": [
+        "mayor",
+        "council",
+        "linkus"
+      ],
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "council",
+      "name": "Columbus City Council",
+      "category": "institution",
+      "role": "City Council",
+      "description": "The city’s elected Council. This starting map includes three members from the official directory.",
+      "x": 180,
+      "y": 170,
+      "sourceIds": [
+        "council"
+      ],
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "hardin",
+      "name": "Shannon Hardin",
+      "category": "politician",
+      "role": "Council president · District 9",
+      "description": "Listed as president of Columbus City Council in the city’s directory.",
+      "x": 60,
+      "y": 70,
+      "sourceIds": [
+        "council",
+        "pa26-columbus-party"
+      ],
+      "historical": false,
+      "party": "Democratic",
+      "partyAffiliation": {
+        "party": "Democratic",
+        "sourceIds": [
+          "pa26-columbus-party"
+        ],
+        "period": "2021 council election",
+        "locator": "Statement identifying continued Democratic leadership",
+        "checkedOn": "2026-11-16",
+        "note": "Dated documented affiliation; does not assign a party to a public office, employer, donor, or connected entity."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "dorans",
+      "name": "Rob Dorans",
+      "category": "politician",
+      "role": "Council president pro tem · District 3",
+      "description": "Listed as president pro tem of Columbus City Council.",
+      "x": 250,
+      "y": 45,
+      "sourceIds": [
+        "council",
+        "pa26-dorans"
+      ],
+      "historical": false,
+      "party": "Democratic",
+      "partyAffiliation": {
+        "party": "Democratic",
+        "sourceIds": [
+          "pa26-dorans"
+        ],
+        "period": "2019 council election",
+        "locator": "Paragraph describing Dorans and fellow Democrat council members",
+        "checkedOn": "2026-11-16",
+        "note": "Dated documented affiliation; does not assign a party to a public office, employer, donor, or connected entity."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "county",
+      "name": "Franklin County",
+      "category": "institution",
+      "role": "Board of Commissioners",
+      "description": "The county’s Board of Commissioners is named as a LinkUS partner.",
+      "x": 110,
+      "y": 650,
+      "sourceIds": [
+        "linkus"
+      ],
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "google",
+      "name": "Google LLC",
+      "category": "corporation",
+      "role": "Montauk parent / registered municipal lobbying client",
+      "sourceIds": [
+        "city-lobbyists-2025",
+        "google-incentive-2018"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "aliases": [
+        "Google"
+      ],
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "city-water-power",
+      "name": "Columbus Water and Power",
+      "category": "institution",
+      "role": "City utility department in 2025 hearing",
+      "sourceIds": [
+        "city-lobbyists-2025"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "large-water-users",
+      "name": "Large commercial water users",
+      "category": "institution",
+      "role": "Customer category discussed at utility hearing",
+      "sourceIds": [
+        "city-lobbyists-2025"
+      ],
+      "description": "Grouped customer category, including data centers and breweries; no individual company account is identified.",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "water-rate-review",
+      "name": "2026–27 water rate proposal",
+      "category": "initiative",
+      "role": "2025 hearing / proposed commercial-rate changes",
+      "sourceIds": [
+        "city-lobbyists-2025"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": true,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "magellan-enterprises",
+      "name": "Magellan Enterprises LLC",
+      "category": "corporation",
+      "role": "Hartman Farm data-center project company",
+      "sourceIds": [
+        "hartman-cra-2021"
+      ],
+      "description": "Columbus named Magellan in the property-tax agreement for the South High Street campus.",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "aliases": [
+        "Hartman Farm data center"
+      ],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-11-23",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked against the original source on November 23, 2026."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": []
+    },
+    {
+      "id": "mitchell-j-brown",
+      "name": "Mitchell J. Brown",
+      "category": "politician",
+      "role": "Named Columbus public-safety director in 2013 attachment",
+      "sourceIds": [
+        "rf26-amendment-2013",
+        "pa26-mitchell-brown"
+      ],
+      "description": "His printed name appears above a blank city signature line; it does not establish his execution of the document.",
+      "x": 1800,
+      "y": 2650,
+      "historical": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-10-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked against the cited material and its qualifications."
+      },
+      "party": "Democratic",
+      "partyAffiliation": {
+        "party": "Democratic",
+        "sourceIds": [
+          "pa26-mitchell-brown"
+        ],
+        "period": "2017 council election",
+        "locator": "Opening results paragraph: all three are Democrats",
+        "checkedOn": "2026-11-16",
+        "note": "Dated documented affiliation; does not assign a party to a public office, employer, donor, or connected entity."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": []
+    },
+    {
+      "id": "columbus-water-peaks",
+      "name": "Columbus water demand peaks",
+      "category": "initiative",
+      "role": "Citywide water production and demand",
+      "description": "The most water Columbus pumped in one day in 2025 was 186.69 million gallons. Through November 22, 2026, the highest daily total was 197.36 million. In both periods the highest flow rate occurred on a different date.",
+      "aliases": [
+        "Water system peak days",
+        "Daily pumpage",
+        "Maximum system demand",
+        "26-1700"
+      ],
+      "sourceIds": [
+        "inv-water-2025",
+        "inv-water-2026"
+      ],
+      "x": 6605,
+      "y": 3075,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the utility’s responses with the requests and the two system reports. Daily volume and maximum rate refer to different measures. No campus share was supplied."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "emmanuel-remy",
+      "name": "Emmanuel Remy",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Remy moved the 2024 Flock lease and the 2026 Axon expansion. He also worked with Axon on body-camera outreach through the National League of Cities.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-after-flock"
+      ],
+      "aliases": [
+        "Emmanuel V. Remy"
+      ],
+      "party": "Not listed",
+      "x": 5315,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "elizabeth-brown",
+      "name": "Elizabeth Brown",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Brown seconded the Hartman Farm abatement and later explained the questions she raised about its cost.",
+      "sourceIds": [
+        "inv-vote-573276",
+        "inv-hartman-roll-call",
+        "inv-hartman"
+      ],
+      "party": "Not listed",
+      "x": 6605,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "shayla-favor",
+      "name": "Shayla Favor",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Favor cast the only vote against the 2021 Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-vote-600012",
+        "inv-vote-616397",
+        "inv-hartman-roll-call",
+        "inv-hartman"
+      ],
+      "party": "Not listed",
+      "x": 6820,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "priscilla-tyson",
+      "name": "Priscilla Tyson",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Tyson was one of six council members to approve the 2021 Hartman Farm agreement.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "inv-hartman"
+      ],
+      "party": "Not listed",
+      "x": 7250,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "hartman-farm",
+      "name": "Hartman Farm data center",
+      "category": "initiative",
+      "role": "Google campus in south Columbus",
+      "description": "Magellan Enterprises owns the site. Council approved a 15-year exemption on qualifying improvements. Franklin County records a paid tax bill for the land and other taxable value.",
+      "sourceIds": [
+        "inv-hartman-incentive",
+        "inv-hartman-tax-bill",
+        "inv-hartman"
+      ],
+      "aliases": [
+        "Hartman Farm",
+        "South High Street data center",
+        "Google Columbus",
+        "Rathmell Road"
+      ],
+      "x": 6605,
+      "y": 2050,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "hamilton-local",
+      "name": "Hamilton Local School District",
+      "category": "institution",
+      "role": "School district serving Hartman Farm",
+      "description": "The board required a compensation agreement as a condition of the tax exemption.",
+      "sourceIds": [
+        "inv-hartman-schools",
+        "inv-hartman-incentive"
+      ],
+      "aliases": [
+        "Hamilton Local Schools"
+      ],
+      "x": 6820,
+      "y": 2050,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "far-south-area",
+      "name": "Far South Area Commission",
+      "category": "institution",
+      "role": "Neighborhood advisory commission",
+      "description": "The commission voted 7–4 against rezoning land that had been planned for housing and shops.",
+      "sourceIds": [
+        "inv-hartman-rezoning",
+        "inv-hartman"
+      ],
+      "x": 7035,
+      "y": 2050,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "columbus-0520-2021",
+      "name": "Hartman Farm tax exemption",
+      "category": "case",
+      "role": "Columbus City Council · 0520-2021",
+      "description": "Council voted 6–1 to approve a 100% exemption on qualifying new improvements for 15 years.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "inv-hartman-incentive"
+      ],
+      "aliases": [
+        "0520-2021",
+        "Ordinance 0520-2021"
+      ],
+      "x": 7250,
+      "y": 2050,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "water-surcharge",
+      "name": "High-demand water surcharge",
+      "category": "initiative",
+      "role": "Columbus proposal for large commercial accounts",
+      "description": "The proposed test uses a rolling 12-month average and the peak month. A qualifying account would owe $1.62 on every billed CCF in the charge period.",
+      "sourceIds": [
+        "inv-water-tariff",
+        "inv-water-hearing"
+      ],
+      "aliases": [
+        "3162-2026",
+        "peak demand",
+        "water surcharge",
+        "high demand water"
+      ],
+      "x": 5100,
+      "y": 2255,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "hartman-farm-abatement",
+      "source": "city",
+      "target": "magellan-enterprises",
+      "type": "influence",
+      "label": "Columbus approved the Hartman Farm property-tax abatement",
+      "evidence": "City Council authorized a 100% exemption for 15 consecutive tax years on qualifying new real-property improvements for Magellan’s data center on South High Street.",
+      "sourceIds": [
+        "hartman-cra-2021"
+      ],
+      "period": "Council approved March 22, 2021",
+      "caseId": "datacenters",
+      "historical": true,
+      "status": "authorized",
+      "directional": true,
+      "ratePercent": 100,
+      "termYears": 15,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-11-23",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked against the original source on November 23, 2026."
+      },
+      "locator": "Ordinance 0520-2021, §2, parcel 510-180711 and March 22 Council action",
+      "context": "The exemption applies to qualifying improvements. The land and other taxable value can still generate a parcel bill.",
+      "evidenceEntries": [
+        {
+          "sourceId": "hartman-cra-2021",
+          "role": "support",
+          "locator": "§2 and Council action history, March 22, 2021",
+          "excerpt": null
+        }
+      ],
+      "timeline": {
+        "lane": "contracts",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Council approval"
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      }
+    },
+    {
+      "id": "hartman-google-magellan",
+      "source": "google",
+      "target": "magellan-enterprises",
+      "type": "affiliation",
+      "label": "Magellan is the project company for Google’s Columbus campus",
+      "evidence": "Ohio’s investment survey identifies Alphabet / Google and Magellan Enterprises LLC in the same company entry for the Columbus data center. It dates the project to 2021.",
+      "sourceIds": [
+        "ohio-investment-survey-2023"
+      ],
+      "period": "2021 project listed in the June 2023 survey",
+      "caseId": "datacenters",
+      "historical": true,
+      "status": "documented",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-11-23",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked against the original source on November 23, 2026."
+      },
+      "locator": "Ohio Private Investment Survey, p. 37, Alphabet / Google entry, Columbus, Franklin County",
+      "evidenceEntries": [
+        {
+          "sourceId": "ohio-investment-survey-2023",
+          "role": "support",
+          "locator": "PDF p. 37, parent/company row for the 2021 Columbus data center",
+          "excerpt": null
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "hartman-water-records",
+      "source": "city-water-power",
+      "target": "hartman-farm",
+      "type": "affiliation",
+      "label": "Denied access to Hartman Farm water bills",
+      "evidence": "Columbus denied the request for billing and payment records for Google’s Hartman Farm campus. The utility released two reports on the water system, then closed the request. Neither report shows what the campus used on the peak days.",
+      "sourceIds": [
+        "inv-water-campus-response",
+        "inv-water-usage-rule",
+        "inv-water-2025",
+        "inv-water-2026"
+      ],
+      "locator": "26-1700, December 28 response and closure",
+      "period": "December 28, 2026",
+      "context": "The city cited the customer-usage exception for item 1. It did not explain how it handled the request for campus meter readings in item 2.",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "hartman-farm",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-28",
+          "end": "2026-12-28",
+          "role": "Utility response and closure",
+          "note": ""
+        }
+      },
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the utility’s responses with the requests and the two system reports. Daily volume and maximum rate refer to different measures. No campus share was supplied."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-campus-response",
+          "locator": "26-1700, December 28 response, items 1 and 2 and closure notice"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-usage-rule",
+          "locator": "Ohio Revised Code 149.43(A)(1)(aa), municipal utility customers"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-2025",
+          "locator": "2025 maximum daily pumpage and system demand rate lines"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-2026",
+          "locator": "Sheet1, cells A20 and A24"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "columbus-peak-records",
+      "source": "city-water-power",
+      "target": "columbus-water-peaks",
+      "type": "affiliation",
+      "label": "Reported the water system’s peak days",
+      "evidence": "Columbus pumped 186.69 million gallons on September 18, 2025 and 197.36 million on July 1, 2026. The highest system demand rates were 222.48 million gallons per day on September 17, 2025 and 236.54 million gallons per day on September 2, 2026.",
+      "sourceIds": [
+        "inv-water-2025",
+        "inv-water-2026"
+      ],
+      "locator": "2025 annual report and November 22, 2026 workbook",
+      "period": "2025 and 2026 through November 22",
+      "context": "The daily total is a volume. The separate rate measures how fast water was flowing. Both cover the whole system.",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "hartman-farm",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-28",
+          "end": "2026-12-28",
+          "role": "Reports released",
+          "note": ""
+        }
+      },
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the utility’s responses with the requests and the two system reports. Daily volume and maximum rate refer to different measures. No campus share was supplied."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-2025",
+          "locator": "Annual production report, maximum daily pumpage and maximum system demand rate"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-2026",
+          "locator": "November 22 workbook, Sheet1, A2, A20 and A24"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "columbus-rate-records",
+      "source": "city-water-power",
+      "target": "water-surcharge",
+      "type": "affiliation",
+      "label": "Reviewing the request for rate calculations",
+      "evidence": "Columbus Water & Power said it was reviewing our request for the rate models and customer-class worksheets behind the October and November hearings. Its December 28 response supplied no worksheets or release date.",
+      "sourceIds": [
+        "inv-water-model-response",
+        "inv-water-hearing"
+      ],
+      "locator": "26-1699, utility response",
+      "period": "December 28, 2026",
+      "context": "The utility has not identified the Hartman Farm campus as a qualifying account in these records.",
+      "caseId": "datacenters",
+      "status": "acknowledged",
+      "historical": false,
+      "reportId": "hartman-farm",
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-28",
+          "end": "2026-12-28",
+          "role": "Utility status update",
+          "note": ""
+        }
+      },
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Compared the utility’s responses with the requests and the two system reports. Daily volume and maximum rate refer to different measures. No campus share was supplied."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-model-response",
+          "locator": "26-1699, December 28 processing notice"
+        },
+        {
+          "role": "qualify",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-hearing",
+          "locator": "November 12, 2026 hearing presentation, slide 17"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "acknowledged",
+        "label": "Acknowledged by participant"
+      }
+    },
+    {
+      "id": "hartman-parcel",
+      "source": "magellan-enterprises",
+      "target": "hartman-farm",
+      "type": "ownership",
+      "label": "Owns the Hartman Farm parcel",
+      "evidence": "Franklin County identifies Magellan Enterprises as the parcel owner. Google’s name also appears on the tax bill.",
+      "sourceIds": [
+        "inv-hartman-tax-bill",
+        "inv-hartman"
+      ],
+      "locator": "Parcel 510-180711-00, current owner and billing name",
+      "period": "Tax year 2025",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-tax-bill",
+          "locator": "Parcel 510-180711-00, current owner and billing name"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman",
+          "locator": "Parcel 510-180711-00, current owner and billing name"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "google-hartman",
+      "source": "google",
+      "target": "hartman-farm",
+      "type": "affiliation",
+      "label": "Columbus data center campus",
+      "evidence": "The state identifies Magellan as Google’s project company. The county tax record links Google to the Columbus parcel.",
+      "sourceIds": [
+        "inv-hartman",
+        "inv-hartman-tax-bill"
+      ],
+      "locator": "State investment report linked in the opening section and county parcel record",
+      "period": "2021–2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman",
+          "locator": "State investment report linked in the opening section and county parcel record"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-tax-bill",
+          "locator": "State investment report linked in the opening section and county parcel record"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "hartman-compensation",
+      "source": "magellan-enterprises",
+      "target": "hamilton-local",
+      "type": "contract",
+      "label": "School compensation condition",
+      "evidence": "The district conditioned its approval on a separate agreement with a $600,000 annual base payment. The condition alone does not count as a paid receipt.",
+      "sourceIds": [
+        "inv-hartman-schools",
+        "inv-hartman-incentive"
+      ],
+      "locator": "School resolution § 2 and city fact sheet p. 4",
+      "period": "2021",
+      "caseId": "datacenters",
+      "status": "commitment",
+      "historical": true,
+      "amount": 600000,
+      "amountLabel": "$600,000",
+      "unit": "USD annual base under the compensation terms",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-schools",
+          "locator": "School resolution § 2 and city fact sheet p. 4"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-incentive",
+          "locator": "School resolution § 2 and city fact sheet p. 4"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "conditional"
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "commitment",
+        "label": "Conditional commitment / plan"
+      }
+    },
+    {
+      "id": "hartman-school-consent",
+      "source": "hamilton-local",
+      "target": "hartman-farm",
+      "type": "control",
+      "label": "School board consent",
+      "evidence": "The school board required a compensation agreement before consenting to the proposed exemption.",
+      "sourceIds": [
+        "inv-hartman-schools"
+      ],
+      "locator": "Board resolution § 2",
+      "period": "2021",
+      "caseId": "datacenters",
+      "status": "authorized",
+      "historical": true,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-schools",
+          "locator": "Board resolution § 2"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      }
+    },
+    {
+      "id": "hartman-neighborhood",
+      "source": "far-south-area",
+      "target": "hartman-farm",
+      "type": "opposition",
+      "label": "Advisory vote against rezoning",
+      "evidence": "The commission voted 7–4 against the rezoning. Council retained the final decision.",
+      "sourceIds": [
+        "inv-hartman-rezoning",
+        "inv-hartman"
+      ],
+      "locator": "Area commission letter, p. 10",
+      "period": "2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-rezoning",
+          "locator": "Area commission letter, p. 10"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman",
+          "locator": "Area commission letter, p. 10"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "hartman-tax-payment",
+      "source": "magellan-enterprises",
+      "target": "county",
+      "type": "money",
+      "label": "$1,452,100.18 paid on the parcel",
+      "evidence": "Franklin County’s bill shows that Magellan paid $1,452,100.18 in 2026 for the 2025 tax year. The exemption covered qualifying improvements.",
+      "sourceIds": [
+        "inv-hartman-tax-bill",
+        "inv-hartman"
+      ],
+      "locator": "Parcel 510-180711-00, tax summary and payment history",
+      "period": "2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "amount": 1452100.18,
+      "amountLabel": "$1,452,100.18",
+      "unit": "USD paid parcel charges",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-tax-bill",
+          "locator": "Parcel 510-180711-00, tax summary and payment history"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman",
+          "locator": "Parcel 510-180711-00, tax summary and payment history"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "paid"
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "hartman-tax-share",
+      "source": "county",
+      "target": "hamilton-local",
+      "type": "money",
+      "label": "About $718,000 allocated to schools",
+      "evidence": "The district’s share of the settled Hartman Farm bill was about $718,000. That share comes from the $1,452,100.18 total and is separate from the compensation agreement.",
+      "sourceIds": [
+        "inv-hartman",
+        "inv-hartman-tax-bill"
+      ],
+      "locator": "Parcel charges, county allocation by taxing body",
+      "period": "2025 tax bill, paid in 2026",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "amount": 718000,
+      "amountLabel": "$718,000",
+      "unit": "USD approximate share of paid charges",
+      "amountIncludedIn": "hartman-tax-payment",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman",
+          "locator": "Parcel charges, county allocation by taxing body"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-tax-bill",
+          "locator": "Parcel charges, county allocation by taxing body"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "allocation"
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "adopt-0520-2021",
+      "source": "council",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Council approval · 6–1",
+      "evidence": "Council approved 0520-2021 by a vote of 6–1. Emmanuel V. Remy made the motion and Elizabeth Brown seconded it.",
+      "sourceIds": [
+        "hartman-cra-2021",
+        "inv-hartman-roll-call"
+      ],
+      "locator": "0520-2021, action history and recorded vote",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, action history and recorded vote"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, action history and recorded vote"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-elizabeth-brown",
+      "source": "elizabeth-brown",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Seconded 0520-2021",
+      "evidence": "Elizabeth Brown seconded the motion and voted yes on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Elizabeth Brown, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Elizabeth Brown, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Elizabeth Brown, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-mitchell-j-brown",
+      "source": "mitchell-j-brown",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Voted yes on 0520-2021",
+      "evidence": "Mitchell J. Brown voted yes on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Mitchell Brown, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Mitchell Brown, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Mitchell Brown, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-dorans",
+      "source": "dorans",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Voted yes on 0520-2021",
+      "evidence": "Rob Dorans voted yes on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Rob Dorans, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Rob Dorans, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Rob Dorans, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-shayla-favor",
+      "source": "shayla-favor",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Voted no on 0520-2021",
+      "evidence": "Shayla Favor voted no on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Shayla Favor, Negative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Shayla Favor, Negative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Shayla Favor, Negative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-emmanuel-remy",
+      "source": "emmanuel-remy",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Moved approval of 0520-2021",
+      "evidence": "Emmanuel Remy moved to approve 0520-2021 and voted yes. the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Emmanuel V. Remy, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Emmanuel V. Remy, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Emmanuel V. Remy, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-priscilla-tyson",
+      "source": "priscilla-tyson",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Voted yes on 0520-2021",
+      "evidence": "Priscilla Tyson voted yes on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Priscilla Tyson, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Priscilla Tyson, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Priscilla Tyson, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-0520-2021-hardin",
+      "source": "hardin",
+      "target": "columbus-0520-2021",
+      "type": "control",
+      "label": "Voted yes on 0520-2021",
+      "evidence": "Shannon Hardin voted yes on the Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "hartman-cra-2021"
+      ],
+      "locator": "0520-2021, Shannon G. Hardin, Affirmative. Recorded vote.",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 0520-2021 by a vote of 6–1.",
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, Shannon G. Hardin, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "hartman-cra-2021",
+          "locator": "0520-2021, Shannon G. Hardin, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "hartman-ordinance-site",
+      "source": "columbus-0520-2021",
+      "target": "hartman-farm",
+      "type": "influence",
+      "label": "Exemption on new construction",
+      "evidence": "The city approved an exemption tied to at least $300 million in investment and 20 new full-time jobs.",
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "inv-hartman-incentive"
+      ],
+      "locator": "0520-2021, title and project terms",
+      "period": "March 22, 2021",
+      "caseId": "datacenters",
+      "status": "authorized",
+      "historical": true,
+      "reportId": "hartman-farm",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-roll-call",
+          "locator": "0520-2021, title and project terms"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-hartman-incentive",
+          "locator": "0520-2021, title and project terms"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2021-03-22",
+          "end": "2021-03-22",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      }
+    },
+    {
+      "id": "surcharge-rules",
+      "source": "water-rate-review",
+      "target": "water-surcharge",
+      "type": "influence",
+      "label": "A two-part test for commercial accounts",
+      "evidence": "The proposal requires a monthly average of at least 100 CCF and a highest month of at least twice the average.",
+      "sourceIds": [
+        "inv-water-tariff"
+      ],
+      "locator": "Chapter 1105 proposal, pp. 2–4",
+      "period": "November 2026 proposal",
+      "caseId": "datacenters",
+      "status": "commitment",
+      "historical": false,
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-tariff",
+          "locator": "Chapter 1105 proposal, pp. 2–4"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "commitment",
+        "label": "Conditional commitment / plan"
+      }
+    },
+    {
+      "id": "surcharge-accounts",
+      "source": "large-water-users",
+      "target": "water-surcharge",
+      "type": "affiliation",
+      "label": "Accounts in the city model",
+      "evidence": "Utility staff modeled about 426 commercial accounts under the thresholds. An account’s billing history determines whether it qualifies.",
+      "sourceIds": [
+        "inv-water-hearing",
+        "inv-water-tariff"
+      ],
+      "locator": "Customer and surcharge estimates, November 12 presentation",
+      "period": "November 2026 model",
+      "caseId": "datacenters",
+      "status": "documented",
+      "historical": false,
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-hearing",
+          "locator": "Customer and surcharge estimates, November 12 presentation"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-water-tariff",
+          "locator": "Customer and surcharge estimates, November 12 presentation"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "mayor",
+      "title": "About Mayor Andrew J. Ginther",
+      "publisher": "City of Columbus",
+      "date": null,
+      "note": "Official biography; also documents his 2007–2015 Council service.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20261009001948",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20261009001948/https://www.columbus.gov/Government/Mayors-Office/About-Mayor-Andrew-J.-Ginther",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "cb3b2e60e2ae8c3149c7700a9d42b301e07da71899be012d386f6bf198da719b",
+        "checks": [
+          "ginther",
+          "third term"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20261009001948"
+    },
+    {
+      "id": "council",
+      "title": "Columbus City Council directory",
+      "publisher": "City of Columbus",
+      "date": null,
+      "note": "Official directory identifying Council members and their roles.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260324015654",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20260324015654/https://www.columbus.gov/Government/City-Council/Directory",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "b7bdf88cc69c5013cc9379d30272df163e10af197eecdb87dcc9d72f92cd5fef",
+        "checks": [
+          "hardin",
+          "rob dorans",
+          "bankston",
+          "district 9"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260324015654"
+    },
+    {
+      "id": "linkus",
+      "title": "LinkUS breaks ground on sidewalks, bikeways and trails",
+      "publisher": "COTA",
+      "date": "2026-06-15",
+      "note": "Names the regional partners, COTA CEO, MORPC director and Commissioner Crawley.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260712180536",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20260712180536/https://www.cota.com/blog/linkus-moves-forward-with-groundbreaking-to-celebrate-new-sidewalks-bikeways-and-trails/",
+      "publicationDate": {
+        "value": "2026-06-15",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "434540b15f1619dd4e928e2a6c8cad1ce4f4573bc52ca3d631d68104de5ec104",
+        "checks": [
+          "monica",
+          "tellez",
+          "murdock",
+          "crawley",
+          "columbus partnership"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260712180536"
+    },
+    {
+      "id": "city-lobbyists-2025",
+      "title": "City lobbyists and utility-rate hearing — November 15, 2025",
+      "publisher": "City of Columbus",
+      "date": "2025-11-15",
+      "note": "Registered city lobbyists and clients; utility hearing pp. 51–53 discusses proposed rates for large water users.",
+      "reviewed": "2026-10-12",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260827204416",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T19:05:00.315Z",
+      "url": "https://web.archive.org/web/20260827204416/https://www.columbus.gov/files/sharedassets/city/v/1/city-council/documents/city-bulletins/2025/bulletin20251115.pdf",
+      "publicationDate": {
+        "value": "2025-11-15",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T19:05:00.315Z",
+        "method": "SHA256-matched archived PDF cache",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "70526b55026e4cc0938f1a37ccea8cea44ecd8732f141c84f51dea879b0ce4b1",
+        "checks": [
+          "november 15, 2025",
+          "george mccue",
+          "pizzuti solutions",
+          "the pizzuti companies",
+          "louis capobianco",
+          "flock safety",
+          "verizon communications",
+          "stanley e. gates ii",
+          "google llc",
+          "jon lee",
+          "data centers",
+          "commercial rates",
+          "2027",
+          "cp hardin"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260827204416"
+    },
+    {
+      "id": "google-incentive-2018",
+      "title": "New Albany R-50-2018: Montauk / Google incentive agreements",
+      "publisher": "City of New Albany",
+      "date": "2018-12-10",
+      "note": "Google subsidiary; 100% / 15-year real-property abatement, fee waiver, minimum city revenue and infrastructure agreements.",
+      "reviewed": "2026-10-13",
+      "kind": "Primary source",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-10-13T00:49:18.472Z",
+      "url": "https://newalbanyohio.org/wp-content/uploads/2016/04/Council-Minutes-12-10-18-Regular-Meeting.pdf",
+      "publicationDate": {
+        "value": "2018-12-10",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-13T00:49:18.472Z",
+        "method": "Original content fetch",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "d9b17c175108eeffd8963646dc6440847c567b34bf65ad0d47f21eae9a0939da",
+        "checks": [
+          "r-50-2018",
+          "montauk innovations",
+          "subsidiary of google",
+          "100%",
+          "15 years",
+          "250,000",
+          "750,000",
+          "six yes votes"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "hartman-cra-2021",
+      "title": "Columbus ordinance 0520-2021 · Hartman Farm property-tax abatement",
+      "publisher": "Columbus City Council",
+      "date": "2021-03-25",
+      "kind": "City ordinance and action history",
+      "note": "Council approved the Magellan Enterprises agreement on March 22, 2021. Section 2 identifies the eligible improvements, parcel 510-180711, exemption percentage and term.",
+      "reviewed": "2026-11-23",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-23T19:39:24.868Z",
+      "url": "https://columbus.legistar.com/LegislationDetail.aspx?ID=4817794&GUID=84B4A58D-7AE5-4841-9BAE-22094DEA802B&FullText=1",
+      "publicationDate": {
+        "value": "2021-03-25",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-23T19:39:24.868Z",
+        "method": "Original content fetch",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "730b31802569f2152f27088bec0541d6ab675a9285194e0e4e98ad9378cd594b",
+        "checks": [
+          "0520-2021",
+          "3/22/2021",
+          "Magellan Enterprises LLC",
+          "5076 South High Street",
+          "510-180711",
+          "one hundred percent (100%)",
+          "fifteen (15) consecutive taxable years"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "ohio-investment-survey-2023",
+      "title": "Ohio Private Investment Survey · Google’s Columbus data center",
+      "publisher": "Ohio Department of Development, Office of Research",
+      "date": "2023-06",
+      "kind": "State investment survey",
+      "note": "Page 37 lists Alphabet / Google and Magellan Enterprises LLC together in the parent/company entry for the 2021 Columbus data-center project.",
+      "reviewed": "2026-11-23",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-23T19:39:31.592Z",
+      "url": "https://dam.assets.ohio.gov/image/upload/development.ohio.gov/research/economy/2023%20Ohio%20Private%20Investment%20Survey.pdf",
+      "publicationDate": {
+        "value": "2023-06",
+        "precision": "month"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-23T19:39:31.592Z",
+        "method": "Original content fetch",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "a792062fc61f580e4bfddfad734533b0de31cd04e5ae738d2222f702330b8d23",
+        "checks": [
+          "Ohio Private Investment Survey",
+          "June 2023",
+          "Alphabet / Google",
+          "Magellan Enterprises LLC",
+          "Columbus",
+          "Data center"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "rf26-amendment-2013",
+      "title": "Redflex third modification attached to ordinance 1440-2013",
+      "publisher": "City of Columbus",
+      "date": null,
+      "kind": "Partially signed contract attachment",
+      "note": "Three scanned pages. Vendor signature present; city, city-attorney and signature-date fields blank. Proposed June 1 effective date differs from the ordinance’s June 4 term start.",
+      "reviewed": "2026-10-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-10-17T05:49:16.831Z",
+      "url": "https://columbus.legistar.com/View.ashx?M=F&ID=2566901&GUID=F0563D37-C072-4A11-8E3B-D65AD501C27A",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-17T05:49:16.831Z",
+        "method": "Original scanned PDF retrieved; all three rendered pages visually reviewed",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "684c16c637f1fbb597c6073331da93f6d6d847ad669aeff7ad3a99007bf8e28b",
+        "checks": [
+          "December 16, 2005",
+          "1st day of June",
+          "3rd day of June 2017",
+          "29.74",
+          "Mitchell J. Brown",
+          "Robert DeVincenzi",
+          "CEO",
+          "38%",
+          "36.10"
+        ],
+        "note": "PDF p.1: original agreement recital, proposed June 1 effective date, June 3, 2017 expiry and $29.74 per paid citation; p.2: vendor signature and blank city, city-attorney and signature-date fields; p.3: prior pricing schedules. Authorization in the ordinance starts June 4, not June 1. Full bilateral execution and payments are unverified."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "pa26-columbus-party",
+      "title": "Ohio Democratic Party statement on Columbus council elections",
+      "publisher": "Ohio Democratic Party",
+      "date": "2021-11-02",
+      "kind": "Party statement",
+      "note": "Names Bankston and Hardin as part of continued Democratic leadership. Used as a dated affiliation record.",
+      "reviewed": "2026-11-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-17T01:53:13.265Z",
+      "url": "https://ohiodems.org/ohio-democratic-party-congratulates-columbus-city-council-candidates-on-their-successful-elections-and-reelections-to-council/",
+      "publicationDate": {
+        "value": "2021-11-02",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-17T01:53:13.265Z",
+        "method": "Original HTML retrieval and text check",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "7f6754fe659011148fa3f64ad7c76900b3a893bdc184e0ecaed59aa81a59b861",
+        "checks": [
+          "continued democratic leadership",
+          "nick bankston",
+          "shannon hardin"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "pa26-dorans",
+      "title": "Dorans appointed to Columbus City Council",
+      "publisher": "Columbus/Central Ohio Building & Construction Trades Council",
+      "date": "2019",
+      "kind": "Participant account",
+      "note": "Describes Dorans and his council slate as Democrats. The union itself does not receive a party affiliation.",
+      "reviewed": "2026-11-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-17T01:55:43.999Z",
+      "url": "https://columbusconstruction.org/dorans-appointed-to-columbus-city-council/",
+      "publicationDate": {
+        "value": "2019",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-17T01:55:43.999Z",
+        "method": "Original source content read with web reader",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "dorans will run",
+          "fellow democrat"
+        ],
+        "note": "Direct programmatic requests returned HTTP 403. Original page content was read with the web reader; no original-byte hash is claimed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "pa26-mitchell-brown",
+      "title": "2017 Columbus council results — candidate affiliations",
+      "publisher": "Patch",
+      "date": "2017-11-07",
+      "kind": "Election reporting",
+      "note": "Identifies Mitchell J. Brown and Shannon Hardin as Democrats. Brown is the Columbus official, not a same-name individual elsewhere.",
+      "reviewed": "2026-11-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-17T01:53:13.086Z",
+      "url": "https://patch.com/ohio/columbus/columbus-election-results-city-council-city-attorney",
+      "publicationDate": {
+        "value": "2017-11-07",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-17T01:53:13.086Z",
+        "method": "Original HTML retrieval and text check",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "1fd55bc62fbeb3b85998ef2ad35a7f02fc67526e49a77a116b69020767d91740",
+        "checks": [
+          "mitchell j. brown",
+          "all three are democrats"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-campus-response",
+      "title": "Hartman Farm · billing denial and partial release",
+      "publisher": "Columbus Water & Power",
+      "date": "2026-12-28",
+      "kind": "Public records response · published summary",
+      "note": "The city denied the billing request and closed the case after releasing two system reports. We found no campus meter readings in either file.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T16:50:19Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-response",
+      "publicationDate": {
+        "value": "2026-12-28",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T16:50:19Z",
+        "method": "Compared the two parts of the November 22 request with the December 28 response, closure notice and both files. The link opens our summary.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The city denied the billing request and closed the case after releasing two system reports. We found no campus meter readings in either file."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-usage-rule",
+      "title": "Ohio public records law · municipal utility customers",
+      "publisher": "Ohio Legislative Service Commission",
+      "date": "2026-09-07",
+      "kind": "Statute · effective date",
+      "note": "Section 149.43(A)(1)(aa) addresses usage information about specific municipal utility customers.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T16:50:19Z",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-149.43/9-7-2026",
+      "publicationDate": {
+        "value": "2026-09-07",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T16:50:19Z",
+        "method": "Read the provision the city cited in its response.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Section 149.43(A)(1)(aa) addresses usage information about specific municipal utility customers."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-2025",
+      "title": "Columbus · 2025 Annual Production Report",
+      "publisher": "Columbus Water & Power",
+      "date": "2026-01",
+      "kind": "Division of Water report · published figures",
+      "note": "The report lists maximum daily pumpage on September 18 and the maximum demand rate on September 17. Both figures describe the system.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T16:50:19Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-2025",
+      "publicationDate": {
+        "value": "2026-01",
+        "precision": "month"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T16:50:19Z",
+        "method": "Checked the two maximum lines in the January 2026 report. The link opens the transcribed figures. The digest identifies the original Word file.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "7f39e091f04896830412f2487a068919ac947d4819acdad8e242d72f6608f960",
+        "checks": [
+          "The report lists maximum daily pumpage on September 18 and the maximum demand rate on September 17. Both figures describe the system."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-2026",
+      "title": "Columbus · November 22, 2026 daily pumpage workbook",
+      "publisher": "Columbus Water & Power",
+      "date": "2026-11-22",
+      "kind": "Distribution Control Center workbook · published figures",
+      "note": "Sheet1 gives year-to-date maxima for the system through November 22. Sheet2 compares November 22 across years.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T16:50:19Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-2026",
+      "publicationDate": {
+        "value": "2026-11-22",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T16:50:19Z",
+        "method": "Checked both sheets and transcribed the dates and values in Sheet1 A20 and A24. The digest identifies the original workbook.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "d228fbc7fb1fa408dd520aa7d5d5078fd8eba8ccd7c073106e6af04aaba0a529",
+        "checks": [
+          "Sheet1 gives year-to-date maxima for the system through November 22. Sheet2 compares November 22 across years."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-model-response",
+      "title": "Water rate models · status of the records request",
+      "publisher": "Columbus Water & Power",
+      "date": "2026-12-28",
+      "kind": "Public records response · published summary",
+      "note": "The utility said staff were reviewing the rate records. Its message included no worksheets or release date.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T16:50:19Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#rate-models",
+      "publicationDate": {
+        "value": "2026-12-28",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T16:50:19Z",
+        "method": "Compared the December 28 response with the request for the October 21 and November 12 hearing models. The link opens our summary.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "The utility said staff were reviewing the rate records. Its message included no worksheets or release date."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-after-flock",
+      "title": "Columbus said no to Flock. What did it say yes to?",
+      "publisher": "CBUS Power",
+      "date": "2026-12-16",
+      "kind": "Reporting with linked records",
+      "note": "Reporting on the vote, campaign filings, public meetings and payment records.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html",
+      "publicationDate": {
+        "value": "2026-12-16",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "890b3214c990400b78fb327949556a397c3d3dadaa2bd449c2c1572d09a35e2a",
+        "checks": [
+          "Reporting on the vote, campaign filings, public meetings and payment records."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman",
+      "title": "How Google got its tax break at Hartman Farm",
+      "publisher": "CBUS Power",
+      "date": "2026-11-23",
+      "kind": "Reporting with linked records",
+      "note": "The city agreement, parcel charges and taxing-district allocation are linked next to each claim.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html",
+      "publicationDate": {
+        "value": "2026-11-23",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "4865c4a9741bdfd669eb3d35bc375300bb3817bec958b70a23e944baed6ccff0",
+        "checks": [
+          "The city agreement, parcel charges and taxing-district allocation are linked next to each claim."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-573276",
+      "title": "Council roll call · 0457-2022",
+      "publisher": "Columbus City Council",
+      "date": "2022-03-28",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/573276/votes",
+      "publicationDate": {
+        "value": "2022-03-28",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "1c81fcd97ced1a8a8722b11d7c0da97f79da442814d6cc7735ba58d7b3e23562",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-600012",
+      "title": "Council roll call · 3173-2023",
+      "publisher": "Columbus City Council",
+      "date": "2023-11-20",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/600012/votes",
+      "publicationDate": {
+        "value": "2023-11-20",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "137f95e38bf92e74c1a525308edbd9016e338e87d3973c08b414a702c500138d",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-616397",
+      "title": "Council roll call · 3181-2024",
+      "publisher": "Columbus City Council",
+      "date": "2024-12-09",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/616397/votes",
+      "publicationDate": {
+        "value": "2024-12-09",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "dd87ea7ec84c676aebf2b3c70f569ed31f1a911afc68f6c9c8b871c79945afe7",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-642759",
+      "title": "Council roll call · 1759-2026",
+      "publisher": "Columbus City Council",
+      "date": "2026-06-22",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/642759/votes",
+      "publicationDate": {
+        "value": "2026-06-22",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "b28124aba089b84189f1e888d353a800ef0e84ded70841eaaeeff03d5b38f7ba",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-649370",
+      "title": "Council roll call · 3360-2026",
+      "publisher": "Columbus City Council",
+      "date": "2026-12-14",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:11:49Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/649370/votes",
+      "publicationDate": {
+        "value": "2026-12-14",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:11:49Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "ec610e423fa402f13af2784ac7c3b0b93de6e46e16ad4b32511b6b62cda60088",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-roll-call",
+      "title": "Hartman Farm · Council vote on 0520-2021",
+      "publisher": "Columbus City Council",
+      "date": "2021-03-22",
+      "kind": "Original document",
+      "note": "Action details identify the mover, seconder and all seven votes.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:09Z",
+      "url": "https://columbus.legistar.com/HistoryDetail.aspx?ID=21835330&GUID=BB0EBFC1-4E69-49C1-807B-04BE1FB9A39E",
+      "publicationDate": {
+        "value": "2021-03-22",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:09Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "3ac3f946e12b8677e5a6f9939ec86f3c9c2d47bee22968324af0d7199cc36bf5",
+        "checks": [
+          "Action details identify the mover, seconder and all seven votes."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-incentive",
+      "title": "Magellan incentive fact sheet",
+      "publisher": "Columbus Department of Development",
+      "date": "2021",
+      "kind": "Original document",
+      "note": "Projected value, jobs, proposed exemption and school compensation, pp. 1–4.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:09Z",
+      "url": "https://columbus.legistar.com/View.ashx?M=F&ID=9225346&GUID=62BF15CC-68E8-4380-8AE2-D6F0588881FE",
+      "publicationDate": {
+        "value": "2021",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:09Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "27b6fe71f93cfca0b1a35fbbb0104cda4804d89175d11b0082c4f36db27dfb57",
+        "checks": [
+          "Projected value, jobs, proposed exemption and school compensation, pp. 1–4."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-schools",
+      "title": "Hamilton Local school board · exemption resolution",
+      "publisher": "Hamilton Local School District",
+      "date": "2021",
+      "kind": "Original document",
+      "note": "Section 2 conditions approval on a compensation agreement.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://columbus.legistar.com/View.ashx?M=F&ID=9225348&GUID=D5D4BE40-CBC2-4818-8B0A-AADDC05426A8",
+      "publicationDate": {
+        "value": "2021",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "095dfc2d4ef18c0ba3b6883e57c85b660dc58603452450566b1a04c1292f5947",
+        "checks": [
+          "Section 2 conditions approval on a compensation agreement."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-rezoning",
+      "title": "Hartman Farm rezoning and neighborhood letter",
+      "publisher": "City of Columbus",
+      "date": "2021",
+      "kind": "Original document",
+      "note": "Page 10 records the area commission’s advisory vote.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:17Z",
+      "url": "https://columbus.legistar.com/View.ashx?M=F&ID=9230297&GUID=AF5213FB-1C6F-49BA-AFAA-26483C9F9D73",
+      "publicationDate": {
+        "value": "2021",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:17Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "cd9bfefe310c93343c584a5c31318afcc7d62dad7839a2b2d7c78a351932dd32",
+        "checks": [
+          "Page 10 records the area commission’s advisory vote."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-tax-bill",
+      "title": "Hartman Farm · 2025 parcel bill",
+      "publisher": "Franklin County Treasurer",
+      "date": "2025",
+      "kind": "Original document",
+      "note": "Parcel 510-180711-00. The payment history shows the settled tax bill.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:09Z",
+      "url": "https://treapropsearch.franklincountyohio.gov/Details.aspx?district=510&parcel=180711&ext=0&tab=1&year=2025",
+      "publicationDate": {
+        "value": "2025",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:09Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "4b38efd8829813b18093b954ff5cf3052eb3e44909ff73512e0b49b7719429fb",
+        "checks": [
+          "Parcel 510-180711-00. The payment history shows the settled tax bill."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-tariff",
+      "title": "Proposed Columbus water rates · Chapter 1105",
+      "publisher": "City of Columbus",
+      "date": null,
+      "kind": "Original document",
+      "note": "The proposal defines the 12-month water demand test and volume charge.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T18:10:08Z",
+      "url": "https://columbus.legistar.com/View.ashx?M=F&ID=16144462&GUID=4D33B48E-25FD-4109-A4FB-67BD71962423",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T18:10:08Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "b6f4c7ae1e71abf9d8508d6db8044d81952fa359e2b64a0113e7e6a538f76c01",
+        "checks": [
+          "The proposal defines the 12-month water demand test and volume charge."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-water-hearing",
+      "title": "Water rate presentation to Council",
+      "publisher": "City of Columbus",
+      "date": null,
+      "kind": "Original document",
+      "note": "The city presented its high-demand usage model and class estimates on November 12, 2026.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T18:10:08Z",
+      "url": "https://www.columbus.gov/files/sharedassets/city/v/1/city-council/documents/cm-documents/wyche/cwppresentationpus111226.pdf",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T18:10:08Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "c81dd74b0b55411506d04042474019e1265097c2f6387c6d03372fdec0a304a4",
+        "checks": [
+          "The city presented its high-demand usage model and class estimates on November 12, 2026."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    }
+  ],
+  "events": [
+    {
+      "id": "event-hartman-farm-abatement",
+      "edgeIds": [
+        "hartman-farm-abatement"
+      ],
+      "primaryEdgeId": "hartman-farm-abatement",
+      "lane": "contracts",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2021-03-22",
+        "end": "2021-03-22",
+        "role": "Council approval"
+      },
+      "title": "Columbus approved the Hartman Farm property-tax abatement",
+      "actorIds": [
+        "city",
+        "magellan-enterprises"
+      ],
+      "sourceIds": [
+        "hartman-cra-2021"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-hartman-water-records",
+      "edgeIds": [
+        "hartman-water-records"
+      ],
+      "primaryEdgeId": "hartman-water-records",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "role": "Utility response and closure",
+        "note": ""
+      },
+      "title": "Denied access to Hartman Farm water bills",
+      "actorIds": [
+        "city-water-power",
+        "hartman-farm"
+      ],
+      "sourceIds": [
+        "inv-water-campus-response",
+        "inv-water-usage-rule",
+        "inv-water-2025",
+        "inv-water-2026"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-columbus-peak-records",
+      "edgeIds": [
+        "columbus-peak-records"
+      ],
+      "primaryEdgeId": "columbus-peak-records",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "role": "Reports released",
+        "note": ""
+      },
+      "title": "Reported the water system’s peak days",
+      "actorIds": [
+        "city-water-power",
+        "columbus-water-peaks"
+      ],
+      "sourceIds": [
+        "inv-water-2025",
+        "inv-water-2026"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-columbus-rate-records",
+      "edgeIds": [
+        "columbus-rate-records"
+      ],
+      "primaryEdgeId": "columbus-rate-records",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "role": "Utility status update",
+        "note": ""
+      },
+      "title": "Reviewing the request for rate calculations",
+      "actorIds": [
+        "city-water-power",
+        "water-surcharge"
+      ],
+      "sourceIds": [
+        "inv-water-model-response",
+        "inv-water-hearing"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-hartman-compensation",
+      "edgeIds": [
+        "hartman-compensation"
+      ],
+      "primaryEdgeId": "hartman-compensation",
+      "moneyKind": "conditional",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "School compensation condition",
+      "actorIds": [
+        "magellan-enterprises",
+        "hamilton-local"
+      ],
+      "sourceIds": [
+        "inv-hartman-schools",
+        "inv-hartman-incentive"
+      ],
+      "amount": 600000,
+      "amountLabel": "$600,000",
+      "unit": "USD annual base under the compensation terms",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-hartman-school-consent",
+      "edgeIds": [
+        "hartman-school-consent"
+      ],
+      "primaryEdgeId": "hartman-school-consent",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "School board consent",
+      "moneyKind": "authorization",
+      "actorIds": [
+        "hamilton-local",
+        "hartman-farm"
+      ],
+      "sourceIds": [
+        "inv-hartman-schools"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-hartman-tax-payment",
+      "edgeIds": [
+        "hartman-tax-payment"
+      ],
+      "primaryEdgeId": "hartman-tax-payment",
+      "moneyKind": "paid",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "$1,452,100.18 paid on the parcel",
+      "actorIds": [
+        "magellan-enterprises",
+        "county"
+      ],
+      "sourceIds": [
+        "inv-hartman-tax-bill",
+        "inv-hartman"
+      ],
+      "amount": 1452100.18,
+      "amountLabel": "$1,452,100.18",
+      "unit": "USD paid parcel charges",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-hartman-tax-share",
+      "edgeIds": [
+        "hartman-tax-share"
+      ],
+      "primaryEdgeId": "hartman-tax-share",
+      "moneyKind": "allocation",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "About $718,000 allocated to schools",
+      "actorIds": [
+        "county",
+        "hamilton-local"
+      ],
+      "sourceIds": [
+        "inv-hartman",
+        "inv-hartman-tax-bill"
+      ],
+      "amount": 718000,
+      "amountLabel": "$718,000",
+      "unit": "USD approximate share of paid charges",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": "hartman-tax-payment"
+    },
+    {
+      "id": "event-hartman-ordinance-site",
+      "edgeIds": [
+        "hartman-ordinance-site"
+      ],
+      "primaryEdgeId": "hartman-ordinance-site",
+      "date": {
+        "precision": "day",
+        "start": "2021-03-22",
+        "end": "2021-03-22",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "Exemption on new construction",
+      "moneyKind": "authorization",
+      "actorIds": [
+        "columbus-0520-2021",
+        "hartman-farm"
+      ],
+      "sourceIds": [
+        "inv-hartman-roll-call",
+        "inv-hartman-incentive"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-surcharge-rules",
+      "edgeIds": [
+        "surcharge-rules"
+      ],
+      "primaryEdgeId": "surcharge-rules",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "A two-part test for commercial accounts",
+      "moneyKind": "commitment",
+      "actorIds": [
+        "water-rate-review",
+        "water-surcharge"
+      ],
+      "sourceIds": [
+        "inv-water-tariff"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    }
+  ],
+  "leads": [],
+  "relatedLeadIds": [
+    "lead-cmc-public-sponsorships",
+    "lead-cmc-city-vouchers"
+  ],
+  "externalRelationshipReferences": [],
+  "corrections": [],
+  "limitations": [
+    "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "Some older records lack the date of a check against the cited material.",
+    "Dates usually describe events or observations; relationship validity is largely unknown.",
+    "Filtered packets include complete lead records only when all their entities are present; relatedLeadIds and externalRelationshipReferences refer to the full release."
+  ],
+  "selection": {
+    "kind": "investigation",
+    "id": "hartman-farm",
+    "related": [
+      "hartman-farm-abatement",
+      "hartman-google-magellan",
+      "surcharge-rules",
+      "surcharge-accounts"
+    ]
+  },
+  "packetType": "evidence",
+  "thirdPartyDocumentsIncluded": false
+}

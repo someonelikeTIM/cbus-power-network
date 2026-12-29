@@ -47,6 +47,7 @@
 .bill-list caption {font-weight:650;text-align:left;margin-bottom:.65rem}
 .bill-list tbody th {font-weight:500}
 .gate-records table {width:100%;border-collapse:collapse;table-layout:fixed;font:500 .94rem/1.35 var(--sans);font-variant-numeric:tabular-nums}
+.gate-records time {display:block;font:500 .86em/1.4 var(--sans);margin-top:.24em;color:var(--muted)}
 .gate-records caption {text-align:left;color:var(--muted);font-size:.9rem;padding:.8rem 0}
 .gate-records :is(th,td) {border-bottom:1px solid var(--line);text-align:center;padding:.5rem .12rem}
 .gate-records th:first-child {text-align:left;width:35%}

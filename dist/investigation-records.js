@@ -33,10 +33,18 @@ const lordstownReview = {
   note: 'Checked the cited records, parties, reported dates and limits of the evidence for the Lordstown investigation.'
 };
 const gateReview = {
-  ...lordstownReview, reviewedAt:'2026-12-24',
-  note:'Compared the five bills and all 47 container IDs. Checked the 12 Long Beach event pairs, release fields and shipper-owned equipment register. No inland receipt verified.'
+  ...lordstownReview, reviewedAt:'2026-12-29',
+  note:'Compared 47 IDs across five bills. Matched the 16 Long Beach event pairs to the daily equipment file and checked the four additional release panels. No Ohio receipt verified.'
 };
-const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits','ls-terminal','ls-gate','ls-shipper-owned']);
+const recheckedFreight=new Set(['one-shipping','long-beach-port','skyvault-freight','ls-discharge','ls-long-beach-exits','ls-dec28-exits','ls-terminal','ls-gate','ls-shipper-owned']);
+const campaignReview = {
+  ...claimReview, reviewedAt:'2026-12-29',
+  note:'Checked the committee designation, both report covers and all nine in-kind entries. No monetary contributions or outstanding loans appear in the reports.'
+};
+const waterReview = {
+  ...claimReview, reviewedAt:'2026-12-29',
+  note:'Compared the utility’s responses with the requests and the two system reports. Daily volume and maximum rate refer to different measures. No campus share was supplied.'
+};
 const fundingReview = {
   ...lordstownReview, reviewedAt:'2026-12-24',
   note:'Checked the dates, speakers, meeting roles and vote against council and board minutes. The grant figures are estimates. The scope of the mayor’s abstention remains unresolved.'
@@ -59,7 +67,19 @@ const responseReview={
   note:'Checked the dated planning vote separately from the mayor’s subsequent explanation. The scope of the interest and its effect on any other decision remain unverified.'
 };
 const checkedResponse=new Set(['jackie-woodward','ls-abstention','ls-funding-question','ls-review-signed','ls-first-signature']);
-const reviewOf = record => checkedResponse.has(record.id) ? responseReview :
+const invoiceReview = {
+  ...claimReview, reviewedAt:'2026-12-29',
+  note:'Matched the second invoice credit to the released order balance. Checked receipts and payments separately against the Auditor’s project records.'
+};
+const participationReview = {
+  ...claimReview, reviewedAt:'2026-12-29',
+  note:'Checked the Clerk’s 11 entries and one written submission. The records do not establish whether anyone missed the signup deadline.'
+};
+const reviewOf = record => record.id==='flock-speaker-record' ? participationReview :
+  ['flock-invoice-credit','flock-grant-receipt'].includes(record.id) ? invoiceReview :
+  record.sourceIds.some(id=>id.startsWith('ls-woodward-')) ? campaignReview :
+  record.sourceIds.some(id=>['inv-water-2025','inv-water-2026','inv-water-model-response','inv-water-campus-response'].includes(id)) ? waterReview :
+  checkedResponse.has(record.id) ? responseReview :
   checkedOwnership.has(record.id) ? ownershipReview :
   checkedFunding.has(record.id) ? fundingReview :
   recheckedFreight.has(record.id) ? gateReview :

@@ -135,7 +135,8 @@ for(const row of exits){
   assert.equal(Number(row.listedKg)*bill.containers,bill.listedKg);
 }
 const listed=exits.reduce((sum,e)=>sum+Number(e.listedKg),0);
-assert.equal(listed,118240);
+assert.equal(listed,156760);
+assert.equal(exits.filter(e=>e.date==='2026-12-23').reduce((n,e)=>n+Number(e.listedKg),0),118240);
 assert.ok(article.includes(listed.toLocaleString('en-US')+' kg'));
 // The index only shows the compact figure when the shipment story leads.
 // Check its data even on days when another story has the latest update.
@@ -155,7 +156,7 @@ for(const html of [article,compactPair]){
     [example.date+'T'+example.gateOutTime,example.date+'T'+example.emptyReturnTime]);
   assert.match(pair,/Gate exit[\s\S]*Empty return/);
 }
-assert.match(compactPair,/12 of 22/);
+assert.match(compactPair,/16 of 22/);
 assert.match(article,/47 containers on 5 of the 8 bills/);
 assert.ok(article.includes('UN3536')&&article.includes('no evidence that cargo went missing'));
 assert.equal(article.split('id="shipper-owned"').length,2);

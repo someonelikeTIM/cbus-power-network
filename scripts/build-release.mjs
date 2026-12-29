@@ -3,6 +3,7 @@ import { datasetFor,validateDataset,evidencePacket,release } from '../dist/contr
 import { nodes,edges } from '../dist/data.js';
 import { investigations } from '../dist/investigations.js';
 import { lordstownShipments, longBeachGateEvents } from '../dist/lordstown-shipments.js';
+import { columbusPeaks, woodwardMaterials } from './records-tables.mjs';
 import { findPaths } from '../dist/reporting.js';
 import { toCSV } from './csv.mjs';
 import { filesUnder,hash,inputFingerprint } from './public-files.mjs';
@@ -29,6 +30,12 @@ for(const [name,definition]of Object.entries(definitions)){
 await save('packet-m63.json',evidencePacket({kind:'edge',id:'m63'}));
 await save('lordstown-shipments.csv',toCSV(lordstownShipments));
 await save('lordstown-gate-events.csv',toCSV(longBeachGateEvents));
+await save('columbus-water-peaks.csv',toCSV(columbusPeaks));
+await save('woodward-in-kind.csv',toCSV(woodwardMaterials));
+await save('packet-hartman-farm.json',evidencePacket({
+  kind:'investigation', id:'hartman-farm',
+  related:['hartman-farm-abatement','hartman-google-magellan','surcharge-rules','surcharge-accounts']
+}));
 await save('packet-lordstown.json',evidencePacket({kind:'node',id:'skyvault-freight'}));
 await save('packet-lordstown-contracts.json',evidencePacket({
   kind:'investigation', id:'lordstown-contracts',
@@ -36,6 +43,10 @@ await save('packet-lordstown-contracts.json',evidencePacket({
     'ls-water-vote','ls-signature','ls-water-cost','ls-water-limit','ls-water-builder','ls-review-april','ls-review-october']
 }));
 await save('packet-flock.json',evidencePacket({kind:'edge',id:'e179'}));
+await save('packet-flock-records.json',evidencePacket({
+  kind:'investigation',id:'flock-emergency',
+  related:['e179','e181','flock-invoice-credit','flock-grant-receipt']
+}));
 const route=findPaths({nodes,edges},'anduril','city',{directed:false,limit:1})[0];
 if(!route)throw Error('Missing example route');
 await save('packet-anduril-city.json',evidencePacket({kind:'path',...route}));

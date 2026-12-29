@@ -107,37 +107,52 @@ assert.equal(sum(matched.filter(b=>b.code==='CIMU'),b=>b.containers),22);
 assert.equal(sum(bills,b=>b.unloadedContainers||0),22);
 assert.equal(sum(bills,b=>b.gateExitsDec23||0),12);
 assert.equal(sum(bills,b=>b.sameMinuteReturnsDec23||0),12);
-assert.equal(sum(bills,b=>b.lastReportedUnloadingOnly||0),10);
+assert.equal(sum(bills,b=>b.gateExitsDec28||0),4);
+assert.equal(sum(bills,b=>b.sameMinuteReturnsDec28||0),4);
+assert.equal(sum(bills,b=>b.lastReportedUnloadingOnly||0),6);
 const entries=parseCSV(await load(directory+'lordstown-gate-events.csv'));
 assert.deepEqual(entries,longBeachGateEvents);
-assert.equal(new Set(entries.map(e=>e.container)).size,12);
-assert.equal(entries.length,12);
+assert.equal(new Set(entries.map(e=>e.container)).size,16);
+assert.equal(entries.length,16);
+const previous=parseCSV(await load('dist/downloads/2026-12-24-lordstown-shipments/lordstown-gate-events.csv'));
+assert.deepEqual(entries.filter(e=>e.date==='2026-12-23'),previous);
+assert.deepEqual(entries.filter(e=>e.date==='2026-12-28').map(e=>[e.container,e.gateOutTime]),[
+  ['CIMU3359460','18:24'],['CIMU3359407','18:53'],['CIMU3359412','19:03'],['CIMU3359304','19:52']
+]);
 for(const b of bills){
   const rows=entries.filter(r=>r.masterBill===b.masterBill);
   if(b.code!=='CIMU'){
     assert.equal(rows.length,0);
     assert.equal(b.gateExitsDec23,null);
+    assert.equal(b.gateExitsDec28,null);
+    assert.equal(b.pairedEvents,null);
     continue;
   }
-  assert.equal(rows.length,b.containers===10?4:8);
-  assert.equal(rows.length,b.gateExitsDec23);
+  assert.equal(rows.filter(r=>r.date==='2026-12-23').length,b.containers===10?4:8);
+  assert.equal(rows.filter(r=>r.date==='2026-12-28').length,2);
+  assert.equal(rows.length,b.pairedEvents);
+  assert.equal(rows.length,b.gateExitsDec23+b.gateExitsDec28);
+  assert.equal(rows.length,b.sameMinuteReturnsDec23+b.sameMinuteReturnsDec28);
   assert.equal(rows.length+b.lastReportedUnloadingOnly,b.unloadedContainers);
   assert.ok(rows.every(r=>b.sourceIds.includes(r.sourceId)));
 }
 for (const item of entries) {
-  assert.equal(item.date,'2026-12-23');
+  assert.ok(['2026-12-23','2026-12-28'].includes(item.date));
   assert.equal(item.gateStatus,'Actual');
   assert.equal(item.returnStatus,'Actual');
   assert.equal(item.emptyReturnTime,item.gateOutTime);
   assert.equal(item.ohioReceipt,'Unverified');
   const snippet=html.split('data-container="'+item.container+'"')[1].split('</tr>')[0];
+  assert.ok(snippet.includes('datetime="'+item.date+'"'));
   assert.ok(snippet.includes('<td>'+item.gateOutTime+'</td><td>'+item.emptyReturnTime+'</td>'));
   assert.ok(snippet.includes('…'+item.masterBill.slice(-4)));
 }
 assert.equal(byEdge.get('ls-long-beach-exits').timeline.date.start,'2026-12-23');
 assert.ok(byEdge.get('ls-long-beach-exits').sourceIds.includes('ls-one-guide'));
 assert.ok(!investigationRelease(new Set([...checked].filter(id=>id!=='ls-one-guide')),[]).edges.some(e=>e.id==='ls-long-beach-exits'));
-assert.ok(html.includes('port shuttle')&&html.includes('lordstown-gate-events.csv')&&html.includes('Map the 12 gate exits'));
+assert.equal(byEdge.get('ls-dec28-exits').timeline.date.start,'2026-12-28');
+assert.ok(html.includes('port shuttle')&&html.includes('lordstown-gate-events.csv')&&html.includes('Map the four new exits'));
+assert.ok(html.includes('41 recorded exits')&&html.includes('16 of the 22')&&html.includes('16 exact matches'));
 assert.ok(bills.filter(b=>b.code==='CIMU').every(b=>b.unloadedContainers===b.containers&&b.unloadedDate==='2026-12-22'&&b.arrival==='2026-12-16'&&b.sourceIds.includes('ls-its')));
 assert.ok(bills.filter(b=>b.code!=='CIMU').every(b=>b.unloadedDate==null&&b.unloadedContainers==null));
 assert.equal(sum(bills,b=>b.fullExitsDec14||0),3);
@@ -157,7 +172,7 @@ for(const [i,b] of bills.entries()){
   assert.equal(Number(saved[i].listedKg),b.listedKg);
   assert.equal(saved[i].unloadedDate,b.unloadedDate||'');
   assert.equal(Number(saved[i].unloadedContainers),b.unloadedContainers||0);
-  for (const key of ['gateExitsDec23','sameMinuteReturnsDec23','lastReportedUnloadingOnly']) assert.equal(Number(saved[i][key]),b[key]||0);
+  for (const key of ['gateExitsDec23','sameMinuteReturnsDec23','gateExitsDec28','sameMinuteReturnsDec28','pairedEvents','lastReportedUnloadingOnly']) assert.equal(Number(saved[i][key]),b[key]||0);
   for(const field of ['houseCarrierCode','carrierDirectoryMatch','serviceType','notifyParty'])assert.equal(saved[i][field],b[field]||'');
   assert.deepEqual(JSON.parse(saved[i].sourceIds),b.sourceIds);
   for(const text of [b.description, b.listedKg.toLocaleString('en-US')+' kg',b.masterBill||'Unverified','Dec '+b.arrival.slice(-2)])assert.ok(articleRows[i][2].includes(text),b.bill+' '+text);
@@ -185,7 +200,10 @@ for(const path of evidencePaths){
 const follow=investigations.find(item=>item.id==='lordstown-contracts');
 const followHTML=await load('dist/'+follow.href.slice(2));
 for (const page of [html,followHTML]){
-  assert.doesNotMatch(page,/mail\.google\.com|@lordstownvillage\.com|LORDSTOWN-0\d|No answer was in hand/);
+  // Reject inbox links, email domains and internal investigation IDs across all offices.
+  assert.doesNotMatch(page,/(?:\b(?:mail|webmail)\.|@)[a-z0-9.-]+\.[a-z]{2,}\b/i);
+  assert.doesNotMatch(page,/\b[A-Z]{3,}-0\d+\b/);
+  assert.doesNotMatch(page,/No answer was in hand/);
 }
 assert.ok(followHTML.includes('no records answering')&&followHTML.includes('clerk’s own records'));
 const workOrders=JSON.parse(await load(directory+'packet-lordstown-contracts.json'));

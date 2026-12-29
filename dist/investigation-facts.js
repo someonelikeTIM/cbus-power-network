@@ -3,6 +3,13 @@ import {lordstownEntities, lordstownConnections} from './lordstown.js';
 import {contractEntities, contractConnections} from './lordstown-contracts.js';
 export const investigationEntities = [
   {
+    id: 'columbus-water-peaks', name: 'Columbus water demand peaks', category: 'initiative',
+    role: 'Citywide water production and demand',
+    description: 'The most water Columbus pumped in one day in 2025 was 186.69 million gallons. Through November 22, 2026, the highest daily total was 197.36 million. In both periods the highest flow rate occurred on a different date.',
+    aliases: ['Water system peak days', 'Daily pumpage', 'Maximum system demand', '26-1700'],
+    sourceIds: ['inv-water-2025', 'inv-water-2026'], x: 6605, y: 3075
+  },
+  {
     "id": "axon",
     "name": "Axon Enterprise",
     "category": "corporation",
@@ -3261,6 +3268,111 @@ export const investigationEntities = [
 ];
 
 export const investigationConnections = [
+    {
+      "id": "flock-invoice-credit",
+      "source": "flock",
+      "target": "columbus-3181-2024",
+      "type": "contract",
+      "label": "$92,063 invoice credit · PO483191",
+      "evidence": "Flock reduced its second $114,000 bill by $92,063. Columbus paid the $21,937 balance and released the same $92,063 from the order. The December 9 revision left $0 committed on PO483191.",
+      "sourceIds": [
+        "inv-lease-credit"
+      ],
+      "locator": "26-1886, INV-105400, p. 1. PO483191 outstanding encumbrance, Sheet1, I2–M2. Finalized order, revision 1, p. 1, line 10.",
+      "period": "September 24, 2026 · order revised December 9",
+      "context": "The credit reduced the bill. No cash changed hands for the credit. The records leave its calculation and the service end date unresolved.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "eventDay": "2026-09-24",
+      "reportId": "columbus-after-flock",
+      "amount": 92063,
+      "amountLabel": "$92,063 credit",
+      "unit": "USD reduction in invoice balance",
+      "moneyKind": "invoice-credit"
+    },
+    {
+      "id": "flock-grant-receipt",
+      "source": "lpr-grant-v391",
+      "target": "city",
+      "type": "money",
+      "label": "$114,000 grant reimbursement · G332410",
+      "evidence": "Columbus recorded a $114,000 reimbursement from Ohio on September 30. The Auditor’s December 18 release shows $135,937 in city payments to Flock. The second $21,937 payment still lacked a matching receipt in that report.",
+      "sourceIds": [
+        "inv-lease-receipt"
+      ],
+      "locator": "26-1886, CashPositionG332410, project balance. September 30 cash receipt ALE195086. Cash disbursements, May 1 and November 23. City revenue ledger row 5678703199.",
+      "period": "September 30, 2026",
+      "context": "The ordinance names Ohio as the grantor. The signed award set a $228,000 ceiling. The city’s cash report leaves open whether Ohio reimbursed the rest later.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "eventDay": "2026-09-30",
+      "reportId": "columbus-after-flock",
+      "amount": 114000,
+      "amountLabel": "$114,000 reimbursed",
+      "unit": "USD grant reimbursement received",
+      "moneyKind": "receipt"
+    },
+    {
+      "id": "flock-speaker-record",
+      "source": "council",
+      "target": "columbus-3181-2024",
+      "type": "affiliation",
+      "label": "No Flock signup among 11 speaker entries",
+      "evidence": "The Clerk’s December 9 register lists eight entries for other ordinances and three for non-agenda topics. The only written testimony in the release supports the Bike Plus Plan. None of these records mentions Flock or SR-37.",
+      "sourceIds": [
+        "inv-lease-speakers"
+      ],
+      "locator": "26-1693, 2024 Speaker Slips, pp. 4 and 8. December 9 written testimony, pp. 1–2.",
+      "period": "December 9, 2024",
+      "context": "The Clerk released the records on December 17, 2026. They leave open when signup began, whether anyone missed the cutoff and what residents sent through other channels.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "timeline": {"lane":"oversight","moneyKind":"none","date":{"precision":"day","start":"2024-12-09","end":"2024-12-09","role":"Council meeting","note":"The Clerk released the records on December 17, 2026."}},
+      "reportId": "flock-emergency"
+    },
+  {
+    id: 'hartman-water-records', source: 'city-water-power', target: 'hartman-farm',
+    type: 'affiliation', label: 'Denied access to Hartman Farm water bills',
+    evidence: 'Columbus denied the request for billing and payment records for Google’s Hartman Farm campus. The utility released two reports on the water system, then closed the request. Neither report shows what the campus used on the peak days.',
+    sourceIds: ['inv-water-campus-response', 'inv-water-usage-rule', 'inv-water-2025', 'inv-water-2026'],
+    citations: [
+      {sourceId:'inv-water-campus-response',locator:'26-1700, December 28 response, items 1 and 2 and closure notice'},
+      {sourceId:'inv-water-usage-rule',role:'qualify',locator:'Ohio Revised Code 149.43(A)(1)(aa), municipal utility customers'},
+      {sourceId:'inv-water-2025',locator:'2025 maximum daily pumpage and system demand rate lines'},
+      {sourceId:'inv-water-2026',locator:'Sheet1, cells A20 and A24'}
+    ],
+    locator: '26-1700, December 28 response and closure', period: 'December 28, 2026',
+    context: 'The city cited the customer-usage exception for item 1. It did not explain how it handled the request for campus meter readings in item 2.',
+    caseId: 'datacenters', status: 'documented', historical: false, reportId: 'hartman-farm',
+    timeline:{lane:'oversight',moneyKind:'none',date:{precision:'day',start:'2026-12-28',end:'2026-12-28',role:'Utility response and closure',note:''}}
+  },
+  {
+    id: 'columbus-peak-records', source: 'city-water-power', target: 'columbus-water-peaks',
+    type: 'affiliation', label: 'Reported the water system’s peak days',
+    evidence: 'Columbus pumped 186.69 million gallons on September 18, 2025 and 197.36 million on July 1, 2026. The highest system demand rates were 222.48 million gallons per day on September 17, 2025 and 236.54 million gallons per day on September 2, 2026.',
+    sourceIds: ['inv-water-2025', 'inv-water-2026'],
+    citations: [{sourceId:'inv-water-2025',locator:'Annual production report, maximum daily pumpage and maximum system demand rate'},
+      {sourceId:'inv-water-2026',locator:'November 22 workbook, Sheet1, A2, A20 and A24'}],
+    locator: '2025 annual report and November 22, 2026 workbook', period: '2025 and 2026 through November 22',
+    context: 'The daily total is a volume. The separate rate measures how fast water was flowing. Both cover the whole system.',
+    caseId: 'datacenters', status: 'documented', historical: false, reportId: 'hartman-farm',
+    timeline:{lane:'oversight',moneyKind:'none',date:{precision:'day',start:'2026-12-28',end:'2026-12-28',role:'Reports released',note:''}}
+  },
+  {
+    id: 'columbus-rate-records', source: 'city-water-power', target: 'water-surcharge',
+    type: 'affiliation', label: 'Reviewing the request for rate calculations',
+    evidence: 'Columbus Water & Power said it was reviewing our request for the rate models and customer-class worksheets behind the October and November hearings. Its December 28 response supplied no worksheets or release date.',
+    sourceIds: ['inv-water-model-response','inv-water-hearing'],
+    citations: [{sourceId:'inv-water-model-response',locator:'26-1699, December 28 processing notice'},
+      {sourceId:'inv-water-hearing',role:'qualify',locator:'November 12, 2026 hearing presentation, slide 17'}],
+    locator:'26-1699, utility response', period:'December 28, 2026',
+    context:'The utility has not identified the Hartman Farm campus as a qualifying account in these records.',
+    caseId:'datacenters', status:'acknowledged', historical:false, reportId:'hartman-farm',
+    timeline:{lane:'oversight',moneyKind:'none',date:{precision:'day',start:'2026-12-28',end:'2026-12-28',role:'Utility status update',note:''}}
+  },
   {
     "id": "seat-emmanuel-remy",
     "source": "emmanuel-remy",
@@ -3893,7 +4005,7 @@ export const investigationConnections = [
     "target": "lpr-grant-v391",
     "type": "money",
     "label": "State grant for Columbus police",
-    "evidence": "Ohio signed the $228,000 grant on September 5. The original award ran from July 1, 2024 through June 30, 2026, with closeout due August 29.",
+    "evidence": "Ohio signed the $228,000 grant on September 5, 2024. The original award ran from July 1, 2024 through June 30, 2026, with closeout due August 29.",
     "sourceIds": [
       "inv-ohio-grant"
     ],

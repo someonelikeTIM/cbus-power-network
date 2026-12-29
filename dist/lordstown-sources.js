@@ -1,5 +1,41 @@
 // Dates on minutes and ordinances are the dates of the records. Live registers have no publication date.
 export const lordstownDocuments = [
+    {
+      "id": "ls-woodward-designation",
+      "title": "Committee to Elect Jackie Woodward · Form 30-D",
+      "publisher": "Trumbull County Board of Elections",
+      "url": "https://cbuspower.org/investigations/lordstown-contracts.html#campaign-designation",
+      "date": "2023-04-21",
+      "kind": "Campaign filing · published figures",
+      "note": "The candidate committee registered for the 2023 Lordstown mayoral election.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": "4c94295fe141d9fef1a0598df3c1271c03ffc04d42f31ffbf7392e1402bc0242",
+      "method": "Checked the committee name, candidate, office and election year on the April 21 designation. The link opens our findings. The digest identifies the original PDF."
+    },
+    {
+      "id": "ls-woodward-pre",
+      "title": "Woodward · 2023 pre-general report and in-kind schedules",
+      "publisher": "Trumbull County Board of Elections",
+      "url": "https://cbuspower.org/investigations/lordstown-contracts.html#campaign-pre",
+      "date": "2023-10-26",
+      "kind": "Campaign filing · published figures",
+      "note": "The committee attributed all nine entries to Woodward. Their $5,610.86 reported value matches line 7.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": "ce2f875e78cb1441cdc1a1ca05ca4b567cafab8fde9ebbfd6dee02b954eb48f7",
+      "method": "Compared Form 30-A with both Form 31-J-1 schedules. Checked the nine items, contributor, dates and page totals. The link opens our findings. The digest identifies the original PDF."
+    },
+    {
+      "id": "ls-woodward-post",
+      "title": "Woodward · 2023 post-general report",
+      "publisher": "Trumbull County Board of Elections",
+      "url": "https://cbuspower.org/investigations/lordstown-contracts.html#campaign-post",
+      "date": "2023-12-15",
+      "kind": "Campaign filing · published figures",
+      "note": "The report lists zero on each financial line. The termination box is blank.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": "9d7056a78206fc1a9600f4558082c23344df6009f4b3524eacc3e40bd6737ca2",
+      "method": "Checked the report type, treasurer, financial lines and termination field on Form 30-A. The link opens our findings. The digest identifies the original PDF."
+    },
   {
     "id": "ls-plan",
     "title": "Foxconn expansion and Planning Commission vote",
@@ -417,10 +453,10 @@ export const lordstownDocuments = [
     "url": "https://www.zim.com/tools/track-a-shipment?consnumbers=ZIMUSNH7230555%3BZIMUSNH7230553%3BZIMUSNH7230554",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "All 25 full exits and dates matched the prior successful comparison. The carrier showed no inland receipt.",
-    "checkedAt": "2026-12-24T18:25:19Z",
+    "note": "ZIM’s inland table still lists Maher Terminal for all 25 full exits. No Ohio receipt appears.",
+    "checkedAt": "2026-12-29T14:20:56.320Z",
     "sha256": null,
-    "method": "Matched all container numbers on the three master bills against the original carrier and inland-status records. The public tracker was available again on December 24."
+    "method": "Compared every container number, last activity, date, time and inland location across the three public bills."
   },
   {
     "id": "ls-one10",
@@ -429,10 +465,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8747700&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "Four gate exits have empty returns recorded in the same minute on December 23. The other six last showed unloading.",
-    "checkedAt": "2026-12-24T19:05:22Z",
+    "note": "Six of ten container histories show a gate exit and an empty return in the same minute. Four pairs date to December 23 and two to December 28.",
+    "checkedAt": "2026-12-29T14:19:10.130Z",
     "sha256": null,
-    "method": "All ten displayed S.O.C and 8,960 kg apiece. Checked four pairs of actual events. All four release panels showed Y309 twice and no onward provider or work order."
+    "method": "Checked all ten at ITS. The new pairs were CIMU3359407 and CIMU3359412. Both showed Y309 at discharge and delivery with no onward provider or work order listed."
   },
   {
     "id": "ls-one12",
@@ -441,10 +477,10 @@ export const lordstownDocuments = [
     "url": "https://www.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam=CANGA8656600&trakNoTpCdParam=B",
     "date": null,
     "kind": "Carrier tracking records",
-    "note": "Eight gate exits have empty returns recorded in the same minute on December 23. The other four last showed unloading.",
-    "checkedAt": "2026-12-24T19:04:41Z",
+    "note": "Ten of twelve histories show paired exits and returns. Eight pairs date to December 23 and two to December 28.",
+    "checkedAt": "2026-12-29T14:19:53.160Z",
     "sha256": null,
-    "method": "Checked both pages. All 12 displayed S.O.C and 10,300 kg apiece. Checked eight actual-event pairs. All eight release panels showed Y309 twice and no onward provider or work order."
+    "method": "Checked both pages of results. The new pairs were CIMU3359304 and CIMU3359460. Both showed Y309 at discharge and delivery with no onward provider or work order listed."
   },
   {
     "id": "ls-soc",
@@ -453,10 +489,10 @@ export const lordstownDocuments = [
     "url": "https://sites.google.com/one-line.com/empty-pickup-return/offhire-shipper-owned-container-search/shipper-owned-container-downloadable",
     "date": null,
     "kind": "Carrier instructions and live register",
-    "note": "The SOC sheet matched all 12 December 23 exits by ID and minute. Each row directs users to the shipper or consignee for instructions and gives no further delivery location. The carrier warns against returning these units to its yards.",
-    "checkedAt": "2026-12-24T19:07:24Z",
-    "sha256": null,
-    "method": "Compared all 22 CIMU numbers with column A in the embedded SOC Daily File 2.0, then checked columns B–D. The public CSV matched the same 12 units and times. Search by container number as the file changes."
+    "note": "The public equipment list matches all 16 paired entries by container ID and minute. It refers readers to the shipper or consignee for delivery instructions.",
+    "checkedAt": "2026-12-29T14:11:30Z",
+    "sha256": "874c05a07f6930eb2b87eea92e4e0213810451b8934e754d8a3ab0bcf40e18f7",
+    "method": "Matched the 22 container numbers against columns A–D of ONE’s daily shipper-owned equipment file. The digest identifies the December 29 CSV snapshot. The file changes daily."
   },
   {
     "id": "ls-battery-class",

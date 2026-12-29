@@ -77,3 +77,25 @@ body {background:var(--white)}
 .after-flock .report-requests dt{line-height:1.4}
 @media(max-width:540px){.after-flock .money-list>div{gap:.42rem .7rem}.after-flock .money-list dt,.after-flock .money-list dd{font-size:.97rem}.after-flock .money-list small{font-size:.83rem}.after-flock .report-requests dt small{margin-left:0;display:block}.after-flock .money-list .total{grid-template-columns:1fr}.after-flock .money-list .total dd{text-align:left;font-size:1.25rem}}
 @media(max-width:370px){.after-flock .money-list>div{grid-template-columns:1fr}.after-flock .money-list dd{text-align:left}}
+
+/* Primary figures transcribed from agency releases. */
+.report .record-table {width:100%;border-collapse:collapse;table-layout:fixed;font:500 1rem/1.42 var(--sans);font-variant-numeric:tabular-nums;margin:1.35rem 0 .9rem}
+.report .record-table caption {color:var(--muted);text-align:left;font-size:.9rem;padding:0 0 .65rem}
+.report .record-table :is(th,td) {padding:.85rem .65rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.report .record-table thead th {background:#f4f5f5;border-top:2px solid var(--scarlet);font-size:.9rem}
+.report .record-table tfoot {font-weight:700}
+.report .record-table :target {background:#fff3f4}
+.report .water-peaks tr[id] {scroll-margin-top:9rem}
+.report .water-peaks tr[id]+tr[id] {scroll-margin-top:17rem}
+.report .water-peaks th:first-child {width:24%}
+.report .water-peaks td b {display:block;color:var(--scarlet-dark);font:600 clamp(1.35rem,3.5vw,1.85rem)/1.1 var(--serif);margin-bottom:.22rem}
+.report .water-peaks time {display:block;color:var(--muted);font-size:.88em;margin-top:.4rem}
+.report .campaign-materials thead th:first-child {width:28%}
+.report .campaign-materials tbody th {font-weight:500}
+.report .campaign-materials tr>:last-child {width:24%;text-align:right}
+.report .report-cites span {font:500 .86rem/1.5 var(--sans);color:var(--muted)}
+@media (max-width:520px) {
+  .report .record-table,.report .record-table thead th {font-size:.86rem}
+  .report .record-table :is(th,td) {padding:.7rem .32rem}
+  .report .campaign-materials tr>:last-child {width:29%;white-space:nowrap}
+}

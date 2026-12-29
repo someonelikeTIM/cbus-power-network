@@ -1,0 +1,3297 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-29-public-records",
+    "status": "published",
+    "preparedOn": "2026-12-29",
+    "publishedAt": "2026-12-29T17:09:26Z",
+    "dataRevision": 44,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "inv-lease-credit",
+      "inv-lease-receipt",
+      "inv-lease-speakers",
+      "inv-water-campus-response",
+      "inv-water-usage-rule",
+      "inv-water-2025",
+      "inv-water-2026",
+      "inv-water-model-response",
+      "ls-woodward-designation",
+      "ls-woodward-pre",
+      "ls-woodward-post",
+      "ls-one10",
+      "ls-one12",
+      "ls-zim",
+      "ls-soc"
+    ]
+  },
+  "meta": {
+    "title": "CBUS Power",
+    "reviewed": "2026-12-29",
+    "version": 44,
+    "scope": "Columbus and Ohio: money, control, public corruption, civic affiliations, and media ownership, governance, funding and information supply.",
+    "limitations": "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "enrichmentState": "complete",
+    "pendingSourceIds": [],
+    "infrastructureState": "complete",
+    "politicalState": "complete",
+    "flowState": "complete",
+    "trailState": "complete",
+    "mediaState": "complete",
+    "civicState": "complete",
+    "donationState": "complete",
+    "election2026Phase": "Two county offices have official November 19 results; eight state/district races retain dated unofficial returns; no new term is inferred",
+    "campaign2026State": "source-checked subset",
+    "campaign2026Coverage": "Official roster for selected statewide and Franklin County races; selected financial filings and campaign statements, with incomplete donor and outside-spending ledgers.",
+    "epsteinState": "complete",
+    "redflexState": "complete",
+    "cmcState": "complete"
+  },
+  "entities": [
+    {
+      "id": "city",
+      "name": "City of Columbus",
+      "category": "institution",
+      "role": "Municipal government",
+      "description": "",
+      "x": 250,
+      "y": 350,
+      "sourceIds": [
+        "mayor",
+        "council",
+        "linkus"
+      ],
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "council",
+      "name": "Columbus City Council",
+      "category": "institution",
+      "role": "City Council",
+      "description": "The city’s elected Council. This starting map includes three members from the official directory.",
+      "x": 180,
+      "y": 170,
+      "sourceIds": [
+        "council"
+      ],
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "hardin",
+      "name": "Shannon Hardin",
+      "category": "politician",
+      "role": "Council president · District 9",
+      "description": "Listed as president of Columbus City Council in the city’s directory.",
+      "x": 60,
+      "y": 70,
+      "sourceIds": [
+        "council",
+        "pa26-columbus-party"
+      ],
+      "historical": false,
+      "party": "Democratic",
+      "partyAffiliation": {
+        "party": "Democratic",
+        "sourceIds": [
+          "pa26-columbus-party"
+        ],
+        "period": "2021 council election",
+        "locator": "Statement identifying continued Democratic leadership",
+        "checkedOn": "2026-11-16",
+        "note": "Dated documented affiliation; does not assign a party to a public office, employer, donor, or connected entity."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "dorans",
+      "name": "Rob Dorans",
+      "category": "politician",
+      "role": "Council president pro tem · District 3",
+      "description": "Listed as president pro tem of Columbus City Council.",
+      "x": 250,
+      "y": 45,
+      "sourceIds": [
+        "council",
+        "pa26-dorans"
+      ],
+      "historical": false,
+      "party": "Democratic",
+      "partyAffiliation": {
+        "party": "Democratic",
+        "sourceIds": [
+          "pa26-dorans"
+        ],
+        "period": "2019 council election",
+        "locator": "Paragraph describing Dorans and fellow Democrat council members",
+        "checkedOn": "2026-11-16",
+        "note": "Dated documented affiliation; does not assign a party to a public office, employer, donor, or connected entity."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "flock",
+      "name": "Flock Safety",
+      "category": "corporation",
+      "role": "ALPR vendor / registered municipal lobbying client",
+      "sourceIds": [
+        "city-lobbyists-2025",
+        "flock-contract-2024"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "aliases": [
+        "Flock Group, Inc.",
+        "Flock Group Inc"
+      ],
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "columbus-police",
+      "name": "Columbus Division of Police",
+      "category": "institution",
+      "role": "Municipal police agency",
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "ocjs",
+      "name": "Ohio Office of Criminal Justice Services",
+      "category": "institution",
+      "role": "Grantor identified for LPR project",
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "description": "",
+      "x": 3000,
+      "y": 2000,
+      "historical": false,
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      }
+    },
+    {
+      "id": "lpr-grant-v391",
+      "name": "Columbus LPR Violence Reduction Project",
+      "category": "initiative",
+      "role": "State grant for police plate readers",
+      "description": "Ohio signed a $228,000 award on September 5, 2024. Columbus budgeted the rent and wiring under other costs. The records released so far leave the ordering deadline unresolved.",
+      "sourceIds": [
+        "inv-ohio-grant",
+        "inv-emergency"
+      ],
+      "aliases": [
+        "2024-ST-VCR-V391",
+        "G332410",
+        "V391",
+        "Flock grant"
+      ],
+      "x": 5530,
+      "y": -205,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "julie-williams",
+      "name": "Julie Williams",
+      "category": "person",
+      "role": "Columbus police lieutenant",
+      "description": "Williams handled the state grant application and explained delays in choosing camera sites to state grant officials.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "x": 7895,
+      "y": -205,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "ryan-gies",
+      "name": "Ryan Gies",
+      "category": "person",
+      "role": "Ohio criminal justice grant official",
+      "description": "Gies told police which budget category to use for rented cameras and which to use for purchases.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "x": 5100,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "emmanuel-remy",
+      "name": "Emmanuel Remy",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Remy moved the 2024 Flock lease and the 2026 Axon expansion. He also worked with Axon on body-camera outreach through the National League of Cities.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-after-flock"
+      ],
+      "aliases": [
+        "Emmanuel V. Remy"
+      ],
+      "party": "Not listed",
+      "x": 5315,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "christopher-wyche",
+      "name": "Christopher Wyche",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Wyche seconded the five-year Axon package and moved approval of the lead service line management contract.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-vote-647097"
+      ],
+      "party": "Not listed",
+      "x": 5530,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "nancy-day-achauer",
+      "name": "Nancy Day-Achauer",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Day-Achauer voted on the Axon package and seconded the lead service line management award.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-vote-647097"
+      ],
+      "party": "Not listed",
+      "x": 5745,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "lourdes-barroso-de-padilla",
+      "name": "Lourdes Barroso de Padilla",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "During the Axon debate, Barroso de Padilla asked where camera information would be stored and who could see it.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-after-flock"
+      ],
+      "aliases": [
+        "Lourdes Barroso De Padilla"
+      ],
+      "party": "Not listed",
+      "x": 5960,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "melissa-green",
+      "name": "Melissa Green",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Green questioned Public Safety officials about sharing police information beyond the city system.",
+      "sourceIds": [
+        "inv-vote-642759",
+        "inv-vote-649370",
+        "inv-after-flock"
+      ],
+      "party": "Not listed",
+      "x": 6175,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "shayla-favor",
+      "name": "Shayla Favor",
+      "category": "politician",
+      "role": "Columbus council member at the recorded vote",
+      "description": "Favor cast the only vote against the 2021 Hartman Farm tax exemption.",
+      "sourceIds": [
+        "inv-vote-600012",
+        "inv-vote-616397",
+        "inv-hartman-roll-call",
+        "inv-hartman"
+      ],
+      "party": "Not listed",
+      "x": 6820,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    },
+    {
+      "id": "columbus-3181-2024",
+      "name": "Flock’s 38-reader lease",
+      "category": "case",
+      "role": "Columbus City Council · 3181-2024",
+      "description": "Direct lease and bidding waiver. Council voted on December 9, 2024. The roll call identifies the members who took part.",
+      "sourceIds": [
+        "flock-contract-2024",
+        "inv-vote-616397"
+      ],
+      "aliases": [
+        "3181-2024",
+        "Ordinance 3181-2024"
+      ],
+      "x": 7895,
+      "y": 0,
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "issues": [],
+      "issueRelationshipIds": [],
+      "issueSourceIds": [],
+      "externalIdentifiers": [],
+      "publicationState": "accepted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "e179",
+      "source": "city",
+      "target": "flock",
+      "type": "contract",
+      "label": "$228,000 camera lease; bidding waived",
+      "evidence": "Council authorized 38 fixed readers for a two-year term.",
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "period": "Approved December 9, 2024",
+      "caseId": "alpr",
+      "historical": true,
+      "status": "authorized",
+      "directional": true,
+      "amount": 228000,
+      "amountIsUpperBound": true,
+      "amountLabel": "Up to $228k",
+      "unit": "USD two-year contract authorization ceiling",
+      "readerCount": 38,
+      "existingReaderCount": 32,
+      "termYears": 2,
+      "locator": "3181-2024, Background and §§1–5",
+      "context": "City cited compatibility with 32 existing Flock cameras. Term starts when the purchase order is certified; actual spending is not shown.",
+      "issues": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      },
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      },
+      "evidenceEntries": [
+        {
+          "sourceId": "flock-contract-2024",
+          "role": "support",
+          "locator": "3181-2024, Background and §§1–5",
+          "excerpt": null,
+          "note": "Inherited source reference; see qualification text."
+        }
+      ]
+    },
+    {
+      "id": "e181",
+      "source": "ocjs",
+      "target": "city",
+      "type": "money",
+      "label": "LPR grant source",
+      "evidence": "City identifies OCJS as grantor.",
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "period": "FY24 Columbus LPR Project",
+      "caseId": "alpr",
+      "historical": true,
+      "status": "documented",
+      "directional": true,
+      "context": "Grant total not stated. The $228,000 contract ceiling is not a separate grant payment.",
+      "issues": [],
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "legacy-unrecorded",
+        "reviewedAt": null,
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "The date of the check against the cited material is unknown."
+      },
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      },
+      "evidenceEntries": [
+        {
+          "sourceId": "flock-contract-2024",
+          "role": "support",
+          "locator": null,
+          "excerpt": null,
+          "note": "Precise locator not recorded; follow-up needed."
+        }
+      ]
+    },
+    {
+      "id": "flock-invoice-credit",
+      "source": "flock",
+      "target": "columbus-3181-2024",
+      "type": "contract",
+      "label": "$92,063 invoice credit · PO483191",
+      "evidence": "Flock reduced its second $114,000 bill by $92,063. Columbus paid the $21,937 balance and released the same $92,063 from the order. The December 9 revision left $0 committed on PO483191.",
+      "sourceIds": [
+        "inv-lease-credit"
+      ],
+      "locator": "26-1886, INV-105400, p. 1. PO483191 outstanding encumbrance, Sheet1, I2–M2. Finalized order, revision 1, p. 1, line 10.",
+      "period": "September 24, 2026 · order revised December 9",
+      "context": "The credit reduced the bill. No cash changed hands for the credit. The records leave its calculation and the service end date unresolved.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "columbus-after-flock",
+      "amount": 92063,
+      "amountLabel": "$92,063 credit",
+      "unit": "USD reduction in invoice balance",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Matched the second invoice credit to the released order balance. Checked receipts and payments separately against the Auditor’s project records."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-lease-credit",
+          "locator": "26-1886, INV-105400, p. 1. PO483191 outstanding encumbrance, Sheet1, I2–M2. Finalized order, revision 1, p. 1, line 10."
+        }
+      ],
+      "timeline": {
+        "moneyKind": "invoice-credit",
+        "date": {
+          "precision": "day",
+          "start": "2026-09-24",
+          "end": "2026-09-24",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "flock-grant-receipt",
+      "source": "lpr-grant-v391",
+      "target": "city",
+      "type": "money",
+      "label": "$114,000 grant reimbursement · G332410",
+      "evidence": "Columbus recorded a $114,000 reimbursement from Ohio on September 30. The Auditor’s December 18 release shows $135,937 in city payments to Flock. The second $21,937 payment still lacked a matching receipt in that report.",
+      "sourceIds": [
+        "inv-lease-receipt"
+      ],
+      "locator": "26-1886, CashPositionG332410, project balance. September 30 cash receipt ALE195086. Cash disbursements, May 1 and November 23. City revenue ledger row 5678703199.",
+      "period": "September 30, 2026",
+      "context": "The ordinance names Ohio as the grantor. The signed award set a $228,000 ceiling. The city’s cash report leaves open whether Ohio reimbursed the rest later.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "columbus-after-flock",
+      "amount": 114000,
+      "amountLabel": "$114,000 reimbursed",
+      "unit": "USD grant reimbursement received",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Matched the second invoice credit to the released order balance. Checked receipts and payments separately against the Auditor’s project records."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-lease-receipt",
+          "locator": "26-1886, CashPositionG332410, project balance. September 30 cash receipt ALE195086. Cash disbursements, May 1 and November 23. City revenue ledger row 5678703199."
+        }
+      ],
+      "timeline": {
+        "moneyKind": "receipt",
+        "date": {
+          "precision": "day",
+          "start": "2026-09-30",
+          "end": "2026-09-30",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "flock-speaker-record",
+      "source": "council",
+      "target": "columbus-3181-2024",
+      "type": "affiliation",
+      "label": "No Flock signup among 11 speaker entries",
+      "evidence": "The Clerk’s December 9 register lists eight entries for other ordinances and three for non-agenda topics. The only written testimony in the release supports the Bike Plus Plan. None of these records mentions Flock or SR-37.",
+      "sourceIds": [
+        "inv-lease-speakers"
+      ],
+      "locator": "26-1693, 2024 Speaker Slips, pp. 4 and 8. December 9 written testimony, pp. 1–2.",
+      "period": "December 9, 2024",
+      "context": "The Clerk released the records on December 17, 2026. They leave open when signup began, whether anyone missed the cutoff and what residents sent through other channels.",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "timeline": {
+        "lane": "oversight",
+        "moneyKind": "none",
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Council meeting",
+          "note": "The Clerk released the records on December 17, 2026."
+        }
+      },
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-29",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the Clerk’s 11 entries and one written submission. The records do not establish whether anyone missed the signup deadline."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-lease-speakers",
+          "locator": "26-1693, 2024 Speaker Slips, pp. 4 and 8. December 9 written testimony, pp. 1–2."
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "grant-v391-award",
+      "source": "ocjs",
+      "target": "lpr-grant-v391",
+      "type": "money",
+      "label": "State grant for Columbus police",
+      "evidence": "Ohio signed the $228,000 grant on September 5, 2024. The original award ran from July 1, 2024 through June 30, 2026, with closeout due August 29.",
+      "sourceIds": [
+        "inv-ohio-grant"
+      ],
+      "locator": "2024-ST-VCR-V391, p. 1",
+      "period": "September 5, 2024",
+      "caseId": "alpr",
+      "status": "authorized",
+      "historical": true,
+      "amount": 228000,
+      "amountLabel": "$228,000",
+      "unit": "USD grant award",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ohio-grant",
+          "locator": "2024-ST-VCR-V391, p. 1"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "grant-support",
+        "date": {
+          "precision": "day",
+          "start": "2024-09-05",
+          "end": "2024-09-05",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      }
+    },
+    {
+      "id": "grant-v391-lease",
+      "source": "lpr-grant-v391",
+      "target": "flock",
+      "type": "contract",
+      "label": "Funds for the 38-reader lease",
+      "evidence": "Columbus authorized the Flock lease against the state grant. The application proposed 32 readers, while Council’s December ordinance authorized 38.",
+      "sourceIds": [
+        "inv-ohio-grant",
+        "flock-contract-2024",
+        "inv-emergency"
+      ],
+      "locator": "3181-2024, §§ 1–5. Grant application, pp. 3, 11 and 13.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "authorized",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ohio-grant",
+          "locator": "3181-2024, §§ 1–5. Grant application, pp. 3, 11 and 13."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, §§ 1–5. Grant application, pp. 3, 11 and 13."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-emergency",
+          "locator": "3181-2024, §§ 1–5. Grant application, pp. 3, 11 and 13."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "authorized",
+        "label": "Public authorization"
+      }
+    },
+    {
+      "id": "police-v391",
+      "source": "columbus-police",
+      "target": "lpr-grant-v391",
+      "type": "leadership",
+      "label": "Grant implementation",
+      "evidence": "The award names the Division of Police as the implementing agency for the City of Columbus.",
+      "sourceIds": [
+        "inv-ohio-grant"
+      ],
+      "locator": "Award, p. 1, implementing agency",
+      "period": "September 5, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ohio-grant",
+          "locator": "Award, p. 1, implementing agency"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-09-05",
+          "end": "2024-09-05",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "williams-v391",
+      "source": "julie-williams",
+      "target": "lpr-grant-v391",
+      "type": "leadership",
+      "label": "Police grant contact",
+      "evidence": "Williams described the planned installations and later told the state that final site selection was still underway in June 2025.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "locator": "Approval history, June 30, 2025 email at 9:51 a.m., p. 1",
+      "period": "June 30, 2025",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-emergency",
+          "locator": "Approval history, June 30, 2025 email at 9:51 a.m., p. 1"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2025-06-30",
+          "end": "2025-06-30",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "gies-v391",
+      "source": "ryan-gies",
+      "target": "lpr-grant-v391",
+      "type": "control",
+      "label": "Instructions for the lease budget",
+      "evidence": "Gies told police to enter a lease under Other Costs and a purchase under Equipment. The application allocated $165,000 to rent and $63,000 to wiring.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "locator": "June 5, 2024 message, pp. 3–4. Application, pp. 11, 13 and 15.",
+      "period": "June 5, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-emergency",
+          "locator": "June 5, 2024 message, pp. 3–4. Application, pp. 11, 13 and 15."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-06-05",
+          "end": "2024-06-05",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "williams-cpd",
+      "source": "julie-williams",
+      "target": "columbus-police",
+      "type": "leadership",
+      "label": "Police lieutenant on the grant",
+      "evidence": "Williams exchanged grant instructions and project updates with Ohio on behalf of Columbus police.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "locator": "June 11, 2024 and June 30, 2025 correspondence",
+      "period": "2024–2025",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-emergency",
+          "locator": "June 11, 2024 and June 30, 2025 correspondence"
+        }
+      ],
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "gies-ocjs",
+      "source": "ryan-gies",
+      "target": "ocjs",
+      "type": "leadership",
+      "label": "State grant official",
+      "evidence": "Gies sent Ohio’s project-specific instructions to Columbus police for the reader grant.",
+      "sourceIds": [
+        "inv-emergency"
+      ],
+      "locator": "June 5 grant instructions",
+      "period": "June 5, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-emergency",
+          "locator": "June 5 grant instructions"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-06-05",
+          "end": "2024-06-05",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "adopt-3181-2024",
+      "source": "council",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Council approval · 8–0",
+      "evidence": "Council approved 3181-2024 by a vote of 8–0. Emmanuel V. Remy made the motion and Lourdes Barroso De Padilla seconded it.",
+      "sourceIds": [
+        "flock-contract-2024",
+        "inv-vote-616397",
+        "inv-history-3181-2024"
+      ],
+      "locator": "3181-2024, action history and recorded vote",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, action history and recorded vote"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, action history and recorded vote"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, action history and recorded vote"
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-lourdes-barroso-de-padilla",
+      "source": "lourdes-barroso-de-padilla",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Seconded 3181-2024",
+      "evidence": "Lourdes Barroso de Padilla seconded the motion and voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Lourdes Barroso De Padilla, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Lourdes Barroso De Padilla, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Lourdes Barroso De Padilla, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Lourdes Barroso De Padilla, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-nancy-day-achauer",
+      "source": "nancy-day-achauer",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Nancy Day-Achauer voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Nancy Day-Achauer, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Nancy Day-Achauer, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Nancy Day-Achauer, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Nancy Day-Achauer, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-dorans",
+      "source": "dorans",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Rob Dorans voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Rob Dorans, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Rob Dorans, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Rob Dorans, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Rob Dorans, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-shayla-favor",
+      "source": "shayla-favor",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Shayla Favor voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Shayla Favor, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Shayla Favor, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Shayla Favor, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Shayla Favor, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-melissa-green",
+      "source": "melissa-green",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Melissa Green voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Melissa Green, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Melissa Green, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Melissa Green, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Melissa Green, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-emmanuel-remy",
+      "source": "emmanuel-remy",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Moved approval of 3181-2024",
+      "evidence": "Emmanuel Remy moved to approve 3181-2024 and voted yes. Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Emmanuel V. Remy, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Emmanuel V. Remy, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Emmanuel V. Remy, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Emmanuel V. Remy, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-christopher-wyche",
+      "source": "christopher-wyche",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Christopher Wyche voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Christopher Wyche, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Christopher Wyche, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Christopher Wyche, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Christopher Wyche, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "roll-3181-2024-hardin",
+      "source": "hardin",
+      "target": "columbus-3181-2024",
+      "type": "control",
+      "label": "Voted yes on 3181-2024",
+      "evidence": "Shannon Hardin voted yes on Flock’s 38-reader lease.",
+      "sourceIds": [
+        "inv-vote-616397",
+        "inv-history-3181-2024",
+        "flock-contract-2024"
+      ],
+      "locator": "3181-2024, Shannon G. Hardin, Affirmative. Recorded vote.",
+      "period": "December 9, 2024",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "context": "Council approved 3181-2024 by a vote of 8–0.",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-vote-616397",
+          "locator": "3181-2024, Shannon G. Hardin, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-history-3181-2024",
+          "locator": "3181-2024, Shannon G. Hardin, Affirmative. Recorded vote."
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "flock-contract-2024",
+          "locator": "3181-2024, Shannon G. Hardin, Affirmative. Recorded vote."
+        }
+      ],
+      "timeline": {
+        "date": {
+          "precision": "day",
+          "start": "2024-12-09",
+          "end": "2024-12-09",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "city-appy141972452",
+      "source": "city",
+      "target": "flock",
+      "type": "money",
+      "label": "$114,000 cleared · PO483191",
+      "evidence": "Columbus issued $114,000 to Flock Safety on May 1, 2026. The payment cleared May 8, 2026. This is one of two cleared payments against the $228,000 lease authorization. Together they total $135,937.",
+      "sourceIds": [
+        "inv-ledger-vendortransactions-2026",
+        "inv-ledger-bankcheques-2026",
+        "inv-ledger-vendorinvoicejournals-2026"
+      ],
+      "locator": "PO483191 · INV-88264 · voucher APPY141972452 · register row 5638228532",
+      "period": "May 8, 2026",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "amount": 114000,
+      "amountLabel": "$114,000",
+      "unit": "USD cleared vendor payment",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-vendortransactions-2026",
+          "locator": "PO483191 · INV-88264 · voucher APPY141972452 · register row 5638228532"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-bankcheques-2026",
+          "locator": "PO483191 · INV-88264 · voucher APPY141972452 · register row 5638228532"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-vendorinvoicejournals-2026",
+          "locator": "PO483191 · INV-88264 · voucher APPY141972452 · register row 5638228532"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "paid",
+        "date": {
+          "precision": "day",
+          "start": "2026-05-08",
+          "end": "2026-05-08",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    },
+    {
+      "id": "city-appy142077686",
+      "source": "city",
+      "target": "flock",
+      "type": "money",
+      "label": "$21,937 cleared · PO483191",
+      "evidence": "Columbus issued $21,937 to Flock Safety on November 25, 2026. The payment cleared December 2, 2026. This is one of two cleared payments against the $228,000 lease authorization. Together they total $135,937.",
+      "sourceIds": [
+        "inv-ledger-vendortransactions-2026",
+        "inv-ledger-bankcheques-2026",
+        "inv-ledger-vendorinvoicejournals-2026"
+      ],
+      "locator": "PO483191 · INV105400 · voucher APPY142077686 · register row 5638282499",
+      "period": "December 2, 2026",
+      "caseId": "alpr",
+      "status": "documented",
+      "historical": true,
+      "amount": 21937,
+      "amountLabel": "$21,937",
+      "unit": "USD cleared vendor payment",
+      "reportId": "flock-emergency",
+      "directional": true,
+      "publicationState": "accepted",
+      "claimReview": {
+        "status": "reviewed",
+        "reviewedAt": "2026-12-17",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "note": "Checked the public record, transaction stage and named parties against the cited sources."
+      },
+      "evidenceEntries": [
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-vendortransactions-2026",
+          "locator": "PO483191 · INV105400 · voucher APPY142077686 · register row 5638282499"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-bankcheques-2026",
+          "locator": "PO483191 · INV105400 · voucher APPY142077686 · register row 5638282499"
+        },
+        {
+          "role": "support",
+          "excerpt": null,
+          "note": null,
+          "sourceId": "inv-ledger-vendorinvoicejournals-2026",
+          "locator": "PO483191 · INV105400 · voucher APPY142077686 · register row 5638282499"
+        }
+      ],
+      "timeline": {
+        "moneyKind": "paid",
+        "date": {
+          "precision": "day",
+          "start": "2026-12-02",
+          "end": "2026-12-02",
+          "role": "Record date",
+          "note": ""
+        }
+      },
+      "issues": [],
+      "validity": {
+        "start": null,
+        "end": null,
+        "startPrecision": "unknown",
+        "endPrecision": "unknown",
+        "certainty": "unknown",
+        "note": "Relationship validity not established. Event, source and observation dates do not establish a term."
+      },
+      "evidenceStatus": {
+        "code": "documented",
+        "label": "Documented record"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "mayor",
+      "title": "About Mayor Andrew J. Ginther",
+      "publisher": "City of Columbus",
+      "date": null,
+      "note": "Official biography; also documents his 2007–2015 Council service.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20261009001948",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20261009001948/https://www.columbus.gov/Government/Mayors-Office/About-Mayor-Andrew-J.-Ginther",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "cb3b2e60e2ae8c3149c7700a9d42b301e07da71899be012d386f6bf198da719b",
+        "checks": [
+          "ginther",
+          "third term"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20261009001948"
+    },
+    {
+      "id": "council",
+      "title": "Columbus City Council directory",
+      "publisher": "City of Columbus",
+      "date": null,
+      "note": "Official directory identifying Council members and their roles.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260324015654",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20260324015654/https://www.columbus.gov/Government/City-Council/Directory",
+      "publicationDate": {
+        "value": null,
+        "precision": "unknown"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "b7bdf88cc69c5013cc9379d30272df163e10af197eecdb87dcc9d72f92cd5fef",
+        "checks": [
+          "hardin",
+          "rob dorans",
+          "bankston",
+          "district 9"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260324015654"
+    },
+    {
+      "id": "linkus",
+      "title": "LinkUS breaks ground on sidewalks, bikeways and trails",
+      "publisher": "COTA",
+      "date": "2026-06-15",
+      "note": "Names the regional partners, COTA CEO, MORPC director and Commissioner Crawley.",
+      "reviewed": "2026-10-11",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260712180536",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T05:56:23.453Z",
+      "url": "https://web.archive.org/web/20260712180536/https://www.cota.com/blog/linkus-moves-forward-with-groundbreaking-to-celebrate-new-sidewalks-bikeways-and-trails/",
+      "publicationDate": {
+        "value": "2026-06-15",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T05:56:23.453Z",
+        "method": "Archived content retrieval with source-specific checks",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "434540b15f1619dd4e928e2a6c8cad1ce4f4573bc52ca3d631d68104de5ec104",
+        "checks": [
+          "monica",
+          "tellez",
+          "murdock",
+          "crawley",
+          "columbus partnership"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260712180536"
+    },
+    {
+      "id": "city-lobbyists-2025",
+      "title": "City lobbyists and utility-rate hearing — November 15, 2025",
+      "publisher": "City of Columbus",
+      "date": "2025-11-15",
+      "note": "Registered city lobbyists and clients; utility hearing pp. 51–53 discusses proposed rates for large water users.",
+      "reviewed": "2026-10-12",
+      "kind": "Primary source",
+      "archiveTimestamp": "20260827204416",
+      "archiveStatus": "pinned",
+      "liveVerified": false,
+      "sourceFormat": "archive",
+      "contentCheckedAt": "2026-10-12T19:05:00.315Z",
+      "url": "https://web.archive.org/web/20260827204416/https://www.columbus.gov/files/sharedassets/city/v/1/city-council/documents/city-bulletins/2025/bulletin20251115.pdf",
+      "publicationDate": {
+        "value": "2025-11-15",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-12T19:05:00.315Z",
+        "method": "SHA256-matched archived PDF cache",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "70526b55026e4cc0938f1a37ccea8cea44ecd8732f141c84f51dea879b0ce4b1",
+        "checks": [
+          "november 15, 2025",
+          "george mccue",
+          "pizzuti solutions",
+          "the pizzuti companies",
+          "louis capobianco",
+          "flock safety",
+          "verizon communications",
+          "stanley e. gates ii",
+          "google llc",
+          "jon lee",
+          "data centers",
+          "commercial rates",
+          "2027",
+          "cp hardin"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": "20260827204416"
+    },
+    {
+      "id": "flock-contract-2024",
+      "title": "3181-2024: Flock camera lease and bid waiver",
+      "publisher": "City of Columbus",
+      "date": "2024-12-11",
+      "note": "38 fixed readers; two-year $228,000 authorization; compatibility with 32 existing cameras cited for bidding waiver.",
+      "reviewed": "2026-10-13",
+      "kind": "Primary source",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-10-13T00:49:17.350Z",
+      "url": "https://columbus.legistar.com/LegislationDetail.aspx?From=RSS&FullText=1&GUID=76B3DB80-9EF4-4657-A21F-24773FB0E5DD&ID=7043675",
+      "publicationDate": {
+        "value": "2024-12-11",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-10-13T00:49:17.350Z",
+        "method": "Original content fetch",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "7cb0766a65e2606aaac85ad7925aa6c27326828193a3c4d3d2e505bf527a9178",
+        "checks": [
+          "3181-2024",
+          "passed",
+          "38 fixed",
+          "32 flock",
+          "228,000",
+          "two years",
+          "competitive bidding",
+          "office of criminal justice services"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "pa26-columbus-party",
+      "title": "Ohio Democratic Party statement on Columbus council elections",
+      "publisher": "Ohio Democratic Party",
+      "date": "2021-11-02",
+      "kind": "Party statement",
+      "note": "Names Bankston and Hardin as part of continued Democratic leadership. Used as a dated affiliation record.",
+      "reviewed": "2026-11-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-17T01:53:13.265Z",
+      "url": "https://ohiodems.org/ohio-democratic-party-congratulates-columbus-city-council-candidates-on-their-successful-elections-and-reelections-to-council/",
+      "publicationDate": {
+        "value": "2021-11-02",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-17T01:53:13.265Z",
+        "method": "Original HTML retrieval and text check",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "7f6754fe659011148fa3f64ad7c76900b3a893bdc184e0ecaed59aa81a59b861",
+        "checks": [
+          "continued democratic leadership",
+          "nick bankston",
+          "shannon hardin"
+        ],
+        "note": "This check records what source content was retrieved or observed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "pa26-dorans",
+      "title": "Dorans appointed to Columbus City Council",
+      "publisher": "Columbus/Central Ohio Building & Construction Trades Council",
+      "date": "2019",
+      "kind": "Participant account",
+      "note": "Describes Dorans and his council slate as Democrats. The union itself does not receive a party affiliation.",
+      "reviewed": "2026-11-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-11-17T01:55:43.999Z",
+      "url": "https://columbusconstruction.org/dorans-appointed-to-columbus-city-council/",
+      "publicationDate": {
+        "value": "2019",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-11-17T01:55:43.999Z",
+        "method": "Original source content read with web reader",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "dorans will run",
+          "fellow democrat"
+        ],
+        "note": "Direct programmatic requests returned HTTP 403. Original page content was read with the web reader; no original-byte hash is claimed."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-lease-credit",
+      "title": "Flock’s second invoice and the final purchase order",
+      "publisher": "Columbus City Auditor",
+      "date": "2026-12-18",
+      "kind": "Public records release · invoice and order summary",
+      "note": "Case 26-1886. The second bill and the city’s order history show the same $92,063 reduction. The link opens our account of both documents.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T17:09:26Z",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html#flock-credit",
+      "publicationDate": {
+        "value": "2026-12-18",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T17:09:26Z",
+        "method": "Checked the archived invoices, outstanding encumbrance workbook and revised order against the December 18 release. Compared the credit with the canceled balance.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Case 26-1886. The second bill and the city’s order history show the same $92,063 reduction. The link opens our account of both documents."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-lease-receipt",
+      "title": "Ohio grant reimbursement for Columbus project G332410",
+      "publisher": "Columbus City Auditor",
+      "date": "2026-12-18",
+      "kind": "Public records release · grant ledger summary",
+      "note": "Case 26-1886. Columbus recorded a $114,000 receipt against $135,937 in payments. Our summary links to the city’s revenue ledger.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T17:09:26Z",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html#grant-reimbursement",
+      "publicationDate": {
+        "value": "2026-12-18",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T17:09:26Z",
+        "method": "Matched the September 30 receipt in ledger entry ALE195086 to the cash position and disbursements for G332410. The release supplies no separate capture time.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Case 26-1886. Columbus recorded a $114,000 receipt against $135,937 in payments. Our summary links to the city’s revenue ledger."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-lease-speakers",
+      "title": "December 9 Council speaker register and written testimony",
+      "publisher": "Columbus City Clerk",
+      "date": "2026-12-17",
+      "kind": "Public records release · participation summary",
+      "note": "Case 26-1693. The link opens our review of the redacted register and written testimony. The register does not include submission times.",
+      "reviewed": "2026-12-29",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-29T17:09:26Z",
+      "url": "https://cbuspower.org/investigations/flock-emergency.html#unanswered",
+      "publicationDate": {
+        "value": "2026-12-17",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-29T17:09:26Z",
+        "method": "Matched dates on page 4 to topics on page 8 by row position and checked the written testimony separately. Reviewed all 11 entries dated December 9, 2024.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": null,
+        "checks": [
+          "Case 26-1693. The link opens our review of the redacted register and written testimony. The register does not include submission times."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-after-flock",
+      "title": "Columbus said no to Flock. What did it say yes to?",
+      "publisher": "CBUS Power",
+      "date": "2026-12-16",
+      "kind": "Reporting with linked records",
+      "note": "Reporting on the vote, campaign filings, public meetings and payment records.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html",
+      "publicationDate": {
+        "value": "2026-12-16",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "890b3214c990400b78fb327949556a397c3d3dadaa2bd449c2c1572d09a35e2a",
+        "checks": [
+          "Reporting on the vote, campaign filings, public meetings and payment records."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-emergency",
+      "title": "Why did Columbus declare an emergency to lease Flock cameras?",
+      "publisher": "CBUS Power",
+      "date": "2026-11-20",
+      "kind": "Reporting with linked records",
+      "note": "The reporting cites the signed agreement, purchase workflow, grant application and council record.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://cbuspower.org/investigations/flock-emergency.html",
+      "publicationDate": {
+        "value": "2026-11-20",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "d703c10560642b46411721469ac458146e63a5caf2c877d569b5c6b2e1761215",
+        "checks": [
+          "The reporting cites the signed agreement, purchase workflow, grant application and council record."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman",
+      "title": "How Google got its tax break at Hartman Farm",
+      "publisher": "CBUS Power",
+      "date": "2026-11-23",
+      "kind": "Reporting with linked records",
+      "note": "The city agreement, parcel charges and taxing-district allocation are linked next to each claim.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html",
+      "publicationDate": {
+        "value": "2026-11-23",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "4865c4a9741bdfd669eb3d35bc375300bb3817bec958b70a23e944baed6ccff0",
+        "checks": [
+          "The city agreement, parcel charges and taxing-district allocation are linked next to each claim."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-ohio-grant",
+      "title": "Columbus LPR Violence Reduction Project · state award",
+      "publisher": "Ohio Office of Criminal Justice Services",
+      "date": "2024-09-05",
+      "kind": "Original document",
+      "note": "Award 2024-ST-VCR-V391, p. 1. The award specifies the original project and closeout periods.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:10Z",
+      "url": "https://legistar3.granicus.com/Columbus/attachments/bbefe38e-9eda-486b-931f-450ddb6442d6.pdf",
+      "publicationDate": {
+        "value": "2024-09-05",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "5f70bdf2874c3576ae139ba1cccc6118b29dd7ebb8dc7adb9aa677a6e4963d9f",
+        "checks": [
+          "Award 2024-ST-VCR-V391, p. 1. The award specifies the original project and closeout periods."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-600012",
+      "title": "Council roll call · 3173-2023",
+      "publisher": "Columbus City Council",
+      "date": "2023-11-20",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/600012/votes",
+      "publicationDate": {
+        "value": "2023-11-20",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "137f95e38bf92e74c1a525308edbd9016e338e87d3973c08b414a702c500138d",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-616397",
+      "title": "Council roll call · 3181-2024",
+      "publisher": "Columbus City Council",
+      "date": "2024-12-09",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/616397/votes",
+      "publicationDate": {
+        "value": "2024-12-09",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "dd87ea7ec84c676aebf2b3c70f569ed31f1a911afc68f6c9c8b871c79945afe7",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-history-3181-2024",
+      "title": "Council history · 3181-2024",
+      "publisher": "Columbus City Council",
+      "date": "2024-12-09",
+      "kind": "Legislation and supporting records",
+      "note": "Legistar records the date and motion or identifies the consent agenda.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:39Z",
+      "url": "https://webapi.legistar.com/v1/columbus/matters/131942/histories",
+      "publicationDate": {
+        "value": "2024-12-09",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:39Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "65d9bc820587ebf4f97217e1a991f18f5d8e7d22beb76bf688719cd785952986",
+        "checks": [
+          "Legistar records the date and motion or identifies the consent agenda."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-642759",
+      "title": "Council roll call · 1759-2026",
+      "publisher": "Columbus City Council",
+      "date": "2026-06-22",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:22:50Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/642759/votes",
+      "publicationDate": {
+        "value": "2026-06-22",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:22:50Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "b28124aba089b84189f1e888d353a800ef0e84ded70841eaaeeff03d5b38f7ba",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-649370",
+      "title": "Council roll call · 3360-2026",
+      "publisher": "Columbus City Council",
+      "date": "2026-12-14",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:11:49Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/649370/votes",
+      "publicationDate": {
+        "value": "2026-12-14",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:11:49Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "ec610e423fa402f13af2784ac7c3b0b93de6e46e16ad4b32511b6b62cda60088",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-hartman-roll-call",
+      "title": "Hartman Farm · Council vote on 0520-2021",
+      "publisher": "Columbus City Council",
+      "date": "2021-03-22",
+      "kind": "Original document",
+      "note": "Action details identify the mover, seconder and all seven votes.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T17:35:09Z",
+      "url": "https://columbus.legistar.com/HistoryDetail.aspx?ID=21835330&GUID=BB0EBFC1-4E69-49C1-807B-04BE1FB9A39E",
+      "publicationDate": {
+        "value": "2021-03-22",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T17:35:09Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "3ac3f946e12b8677e5a6f9939ec86f3c9c2d47bee22968324af0d7199cc36bf5",
+        "checks": [
+          "Action details identify the mover, seconder and all seven votes."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-vote-647097",
+      "title": "Council roll call · 2586-2026",
+      "publisher": "Columbus City Council",
+      "date": "2026-10-26",
+      "kind": "Legistar roll call",
+      "note": "Member-by-member vote for this action. A consent vote covers the whole agenda package.",
+      "reviewed": "2026-12-17",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-17T01:16:06Z",
+      "url": "https://webapi.legistar.com/v1/columbus/eventitems/647097/votes",
+      "publicationDate": {
+        "value": "2026-10-26",
+        "precision": "day"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-17T01:16:06Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "1581398969116184a77e81c8262fab04400bffb61f33c130972fb2fd18fff87a",
+        "checks": [
+          "Member-by-member vote for this action. A consent vote covers the whole agenda package."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-ledger-vendortransactions-2026",
+      "title": "City vendor payments · 2026",
+      "publisher": "Columbus City Auditor",
+      "date": "2026",
+      "kind": "Original CSV ledger",
+      "note": "Use the cited voucher, invoice or order identifier to locate the entry in this annual export.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:06:13Z",
+      "url": "https://dlstpprodeastus001.blob.core.windows.net/exceldatasets-synapse/TransactionData/VendorTransactions/CityOfColumbus_DataSet_VendorTransactions__2026-01-01-2026-12-31.csv",
+      "publicationDate": {
+        "value": "2026",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:06:13Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "1815ecaf2598ae294f4c0b10f1eacf7e5db3dd2d86dd117ba30b8d9fe74a0599",
+        "checks": [
+          "Use the cited voucher, invoice or order identifier to locate the entry in this annual export."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-ledger-bankcheques-2026",
+      "title": "Cleared city warrants · 2026",
+      "publisher": "Columbus City Auditor",
+      "date": "2026",
+      "kind": "Original CSV ledger",
+      "note": "Use the cited voucher, invoice or order identifier to locate the entry in this annual export.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:06:10Z",
+      "url": "https://dlstpprodeastus001.blob.core.windows.net/exceldatasets-synapse/TransactionData/BankCheques/CityOfColumbus_DataSet_BankCheques__2026-01-01-2026-12-31.csv",
+      "publicationDate": {
+        "value": "2026",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:06:10Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "06e35f41d113d1dbc6f16665f70e3ed7bc7015e4128890002590b4ff3acf6077",
+        "checks": [
+          "Use the cited voucher, invoice or order identifier to locate the entry in this annual export."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    },
+    {
+      "id": "inv-ledger-vendorinvoicejournals-2026",
+      "title": "Vendor invoice journal · 2026",
+      "publisher": "Columbus City Auditor",
+      "date": "2026",
+      "kind": "Original CSV ledger",
+      "note": "Use the cited voucher, invoice or order identifier to locate the entry in this annual export.",
+      "reviewed": "2026-12-16",
+      "archiveTimestamp": null,
+      "archiveStatus": "pending",
+      "liveVerified": true,
+      "sourceFormat": "original",
+      "contentCheckedAt": "2026-12-16T15:06:07Z",
+      "url": "https://dlstpprodeastus001.blob.core.windows.net/exceldatasets-synapse/TransactionData/VendorInvoiceJournals/CityOfColumbus_DataSet_VendorInvoiceJournals__2026-01-01-2026-12-31.csv",
+      "publicationDate": {
+        "value": "2026",
+        "precision": "year"
+      },
+      "contentCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-16T15:06:07Z",
+        "method": "Checked the cited document and matched the retrieved bytes to its SHA-256 digest.",
+        "reviewer": {
+          "type": "unknown",
+          "identity": null
+        },
+        "sha256": "8a2a88e94bc880468e539de94abbe588b88ba53094c97b4fa2f77dabc4495ca5",
+        "checks": [
+          "Use the cited voucher, invoice or order identifier to locate the entry in this annual export."
+        ],
+        "note": "See each connection for the page, schedule, vote, invoice or other record locator."
+      },
+      "archiveCapture": null
+    }
+  ],
+  "events": [
+    {
+      "id": "flock-city-authorization",
+      "edgeIds": [
+        "e179"
+      ],
+      "primaryEdgeId": "e179",
+      "title": "Columbus Flock lease authorized",
+      "date": {
+        "precision": "day",
+        "start": "2024-12-09",
+        "end": "2024-12-09",
+        "role": "Lease spending authorized",
+        "note": ""
+      },
+      "moneyKind": "authorization",
+      "lane": "contracts",
+      "actorIds": [
+        "city",
+        "flock"
+      ],
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "amount": 228000,
+      "amountLabel": "Up to $228k",
+      "unit": "USD two-year contract authorization ceiling",
+      "metric": null,
+      "amountIsUpperBound": true,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-e181",
+      "edgeIds": [
+        "e181"
+      ],
+      "primaryEdgeId": "e181",
+      "lane": "contracts",
+      "date": {
+        "precision": "unknown",
+        "start": null,
+        "end": null,
+        "role": "Event date",
+        "note": "Date not established",
+        "observedOn": null,
+        "observationRole": "Record checked"
+      },
+      "title": "LPR grant source",
+      "moneyKind": "none",
+      "actorIds": [
+        "ocjs",
+        "city"
+      ],
+      "sourceIds": [
+        "flock-contract-2024"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-flock-invoice-credit",
+      "edgeIds": [
+        "flock-invoice-credit"
+      ],
+      "primaryEdgeId": "flock-invoice-credit",
+      "moneyKind": "invoice-credit",
+      "date": {
+        "precision": "day",
+        "start": "2026-09-24",
+        "end": "2026-09-24",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "$92,063 invoice credit · PO483191",
+      "actorIds": [
+        "flock",
+        "columbus-3181-2024"
+      ],
+      "sourceIds": [
+        "inv-lease-credit"
+      ],
+      "amount": 92063,
+      "amountLabel": "$92,063 credit",
+      "unit": "USD reduction in invoice balance",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-flock-grant-receipt",
+      "edgeIds": [
+        "flock-grant-receipt"
+      ],
+      "primaryEdgeId": "flock-grant-receipt",
+      "moneyKind": "receipt",
+      "date": {
+        "precision": "day",
+        "start": "2026-09-30",
+        "end": "2026-09-30",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "$114,000 grant reimbursement · G332410",
+      "actorIds": [
+        "lpr-grant-v391",
+        "city"
+      ],
+      "sourceIds": [
+        "inv-lease-receipt"
+      ],
+      "amount": 114000,
+      "amountLabel": "$114,000 reimbursed",
+      "unit": "USD grant reimbursement received",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-flock-speaker-record",
+      "edgeIds": [
+        "flock-speaker-record"
+      ],
+      "primaryEdgeId": "flock-speaker-record",
+      "lane": "oversight",
+      "moneyKind": "none",
+      "date": {
+        "precision": "day",
+        "start": "2024-12-09",
+        "end": "2024-12-09",
+        "role": "Council meeting",
+        "note": "The Clerk released the records on December 17, 2026."
+      },
+      "title": "No Flock signup among 11 speaker entries",
+      "actorIds": [
+        "council",
+        "columbus-3181-2024"
+      ],
+      "sourceIds": [
+        "inv-lease-speakers"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-grant-v391-award",
+      "edgeIds": [
+        "grant-v391-award"
+      ],
+      "primaryEdgeId": "grant-v391-award",
+      "moneyKind": "grant-support",
+      "date": {
+        "precision": "day",
+        "start": "2024-09-05",
+        "end": "2024-09-05",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "State grant for Columbus police",
+      "actorIds": [
+        "ocjs",
+        "lpr-grant-v391"
+      ],
+      "sourceIds": [
+        "inv-ohio-grant"
+      ],
+      "amount": 228000,
+      "amountLabel": "$228,000",
+      "unit": "USD grant award",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-grant-v391-lease",
+      "edgeIds": [
+        "grant-v391-lease"
+      ],
+      "primaryEdgeId": "grant-v391-lease",
+      "date": {
+        "precision": "day",
+        "start": "2024-12-09",
+        "end": "2024-12-09",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "Funds for the 38-reader lease",
+      "moneyKind": "authorization",
+      "actorIds": [
+        "lpr-grant-v391",
+        "flock"
+      ],
+      "sourceIds": [
+        "inv-ohio-grant",
+        "flock-contract-2024",
+        "inv-emergency"
+      ],
+      "amount": null,
+      "amountLabel": "",
+      "unit": "",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-city-appy141972452",
+      "edgeIds": [
+        "city-appy141972452"
+      ],
+      "primaryEdgeId": "city-appy141972452",
+      "moneyKind": "paid",
+      "date": {
+        "precision": "day",
+        "start": "2026-05-08",
+        "end": "2026-05-08",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "$114,000 cleared · PO483191",
+      "actorIds": [
+        "city",
+        "flock"
+      ],
+      "sourceIds": [
+        "inv-ledger-vendortransactions-2026",
+        "inv-ledger-bankcheques-2026",
+        "inv-ledger-vendorinvoicejournals-2026"
+      ],
+      "amount": 114000,
+      "amountLabel": "$114,000",
+      "unit": "USD cleared vendor payment",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    },
+    {
+      "id": "event-city-appy142077686",
+      "edgeIds": [
+        "city-appy142077686"
+      ],
+      "primaryEdgeId": "city-appy142077686",
+      "moneyKind": "paid",
+      "date": {
+        "precision": "day",
+        "start": "2026-12-02",
+        "end": "2026-12-02",
+        "role": "Record date",
+        "note": ""
+      },
+      "lane": "contracts",
+      "title": "$21,937 cleared · PO483191",
+      "actorIds": [
+        "city",
+        "flock"
+      ],
+      "sourceIds": [
+        "inv-ledger-vendortransactions-2026",
+        "inv-ledger-bankcheques-2026",
+        "inv-ledger-vendorinvoicejournals-2026"
+      ],
+      "amount": 21937,
+      "amountLabel": "$21,937",
+      "unit": "USD cleared vendor payment",
+      "metric": null,
+      "amountIsUpperBound": false,
+      "amountIsLowerBound": false,
+      "amountIncludedIn": null
+    }
+  ],
+  "leads": [],
+  "relatedLeadIds": [
+    "lead-media-06",
+    "lead-cmc-public-sponsorships",
+    "lead-cmc-city-vouchers"
+  ],
+  "externalRelationshipReferences": [],
+  "corrections": [],
+  "limitations": [
+    "Selected records, not complete coverage. Evidence status, source date, and direction are attached to each case relationship. Assets, cash transfers, and penalties are identified separately.",
+    "Some older records lack the date of a check against the cited material.",
+    "Dates usually describe events or observations; relationship validity is largely unknown.",
+    "Filtered packets include complete lead records only when all their entities are present; relatedLeadIds and externalRelationshipReferences refer to the full release."
+  ],
+  "selection": {
+    "kind": "investigation",
+    "id": "flock-emergency",
+    "related": [
+      "e179",
+      "e181",
+      "flock-invoice-credit",
+      "flock-grant-receipt"
+    ]
+  },
+  "packetType": "evidence",
+  "thirdPartyDocumentsIncluded": false
+}

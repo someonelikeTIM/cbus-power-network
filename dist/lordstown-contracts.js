@@ -8,6 +8,8 @@ const limits='The record does not establish when the mayor’s interest arose or
 const unknownCost='The record does not establish the final charge, payment or reimbursement.';
 
 export const contractEntities=[
+  entity('woodward-committee','Committee to Elect Jackie Woodward','institution','2023 Lordstown mayoral campaign',
+    'Woodward ran for mayor and served as campaign treasurer. The committee listed her as the sole contributor of nine in-kind items, including signs, postage and flyers.', 'woodward-designation woodward-pre woodward-post',8710,30,['Jackie Woodward campaign','Lordstown mayoral campaign','Woodward committee','Woodward campaign finance']),
   entity('hallock-connector','Hallock Young 12-inch water connector','initiative','Proposed connector along Hallock Young Road',
     'The village considered grant support and private funding for this water line. The project is distinct from a 24-inch line and from the site-plan vote.', 'pre-water foxconn-packet same-day grant-vote',8300,2560,['Hallock Young connector','Hallock Young 12-inch water line']),
   entity('hallock-grant','Hallock Young water grant application','initiative','Federal funding option for the 12-inch connector',
@@ -27,6 +29,15 @@ export const contractEntities=[
 ];
 
 export const contractConnections=[
+  link('woodward-campaign','jackie-woodward','woodward-committee','candidacy','Ran for mayor and served as treasurer',
+    'The April 21 designation identifies Woodward as the candidate in the 2023 Lordstown mayoral race. The October and December reports name her as treasurer.',
+    {'woodward-designation':'Form 30-D, committee and office sought','woodward-pre':'Form 30-A, p. 1, treasurer and election date','woodward-post':'Form 30-A, treasurer and election date'},
+    '2023 mayoral election',{day:'2023-04-21',role:'Committee designation',lane:'campaign',context:'The two reports differ on the termination checkbox. The effective date of any termination remains unverified.'}),
+  link('woodward-in-kind','jackie-woodward','woodward-committee','money','Provided $5,610.86 in campaign materials',
+    'The campaign attributed all nine in-kind entries to Woodward. The two schedules total $3,903.99 and $1,706.87. Both reports show zero monetary contributions and zero outstanding loans.',
+    {'woodward-pre':'Form 30-A, lines 2, 7 and 9, and Form 31-J-1, PDF pp. 2–3','woodward-post':'Form 30-A, lines 2, 7 and 9'},
+    'August 23–October 2, 2023',{amount:5610.86,amountLabel:'$5,610.86 in kind',unit:'USD reported value of campaign materials',context:'The value of nine items, counted once. These reports cover the election campaign and do not address household income.',
+      timeline:{lane:'campaign',moneyKind:'in-kind',date:{precision:'period',start:'2023-08-23',end:'2023-10-02',label:'August 23–October 2, 2023',role:'Dates on in-kind schedules',note:'First and last of nine contributions.'}}}),
   link('earlier-connector','chris-kogelnik','lordstown','affiliation','Described a 12-inch connector before the site vote',
     'Kogelnik distinguished the Hallock Young connector, which could serve Foxconn, from a separate 24-inch project. He said the connector design was complete.',{'pre-water':'Engineer’s report, p. 4',agreement:'~Recital C, 12-inch connector, PDF p. 4'},'January 6, 2025',{day:'2025-01-06',role:'Engineer’s report'}),
   link('foxconn-speaker','shane-brown-foxconn','foxconn-ohio','affiliation','Represented Foxconn before the commission',

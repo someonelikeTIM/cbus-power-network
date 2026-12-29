@@ -1,6 +1,102 @@
 // Source snapshots for the December 2026 investigation records. Hashes refer to the retrieved document bytes.
 import {lordstownDocuments} from './lordstown-sources.js';
 export const investigationDocuments = [
+    {
+      "id": "inv-lease-credit",
+      "title": "Flock’s second invoice and the final purchase order",
+      "publisher": "Columbus City Auditor",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html#flock-credit",
+      "date": "2026-12-18",
+      "kind": "Public records release · invoice and order summary",
+      "note": "Case 26-1886. The second bill and the city’s order history show the same $92,063 reduction. The link opens our account of both documents.",
+      "checkedAt": "2026-12-29T17:09:26Z",
+      "sha256": null,
+      "method": "Checked the archived invoices, outstanding encumbrance workbook and revised order against the December 18 release. Compared the credit with the canceled balance."
+    },
+    {
+      "id": "inv-lease-receipt",
+      "title": "Ohio grant reimbursement for Columbus project G332410",
+      "publisher": "Columbus City Auditor",
+      "url": "https://cbuspower.org/investigations/columbus-after-flock.html#grant-reimbursement",
+      "date": "2026-12-18",
+      "kind": "Public records release · grant ledger summary",
+      "note": "Case 26-1886. Columbus recorded a $114,000 receipt against $135,937 in payments. Our summary links to the city’s revenue ledger.",
+      "checkedAt": "2026-12-29T17:09:26Z",
+      "sha256": null,
+      "method": "Matched the September 30 receipt in ledger entry ALE195086 to the cash position and disbursements for G332410. The release supplies no separate capture time."
+    },
+    {
+      "id": "inv-lease-speakers",
+      "title": "December 9 Council speaker register and written testimony",
+      "publisher": "Columbus City Clerk",
+      "url": "https://cbuspower.org/investigations/flock-emergency.html#unanswered",
+      "date": "2026-12-17",
+      "kind": "Public records release · participation summary",
+      "note": "Case 26-1693. The link opens our review of the redacted register and written testimony. The register does not include submission times.",
+      "checkedAt": "2026-12-29T17:09:26Z",
+      "sha256": null,
+      "method": "Matched dates on page 4 to topics on page 8 by row position and checked the written testimony separately. Reviewed all 11 entries dated December 9, 2024."
+    },
+    {
+      "id": "inv-water-campus-response",
+      "title": "Hartman Farm · billing denial and partial release",
+      "publisher": "Columbus Water & Power",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-response",
+      "date": "2026-12-28",
+      "kind": "Public records response · published summary",
+      "note": "The city denied the billing request and closed the case after releasing two system reports. We found no campus meter readings in either file.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": null,
+      "method": "Compared the two parts of the November 22 request with the December 28 response, closure notice and both files. The link opens our summary."
+    },
+    {
+      "id": "inv-water-usage-rule",
+      "title": "Ohio public records law · municipal utility customers",
+      "publisher": "Ohio Legislative Service Commission",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-149.43/9-7-2026",
+      "date": "2026-09-07",
+      "kind": "Statute · effective date",
+      "note": "Section 149.43(A)(1)(aa) addresses usage information about specific municipal utility customers.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": null,
+      "method": "Read the provision the city cited in its response."
+    },
+    {
+      "id": "inv-water-2025",
+      "title": "Columbus · 2025 Annual Production Report",
+      "publisher": "Columbus Water & Power",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-2025",
+      "date": "2026-01",
+      "kind": "Division of Water report · published figures",
+      "note": "The report lists maximum daily pumpage on September 18 and the maximum demand rate on September 17. Both figures describe the system.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": "7f39e091f04896830412f2487a068919ac947d4819acdad8e242d72f6608f960",
+      "method": "Checked the two maximum lines in the January 2026 report. The link opens the transcribed figures. The digest identifies the original Word file."
+    },
+    {
+      "id": "inv-water-2026",
+      "title": "Columbus · November 22, 2026 daily pumpage workbook",
+      "publisher": "Columbus Water & Power",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#water-2026",
+      "date": "2026-11-22",
+      "kind": "Distribution Control Center workbook · published figures",
+      "note": "Sheet1 gives year-to-date maxima for the system through November 22. Sheet2 compares November 22 across years.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": "d228fbc7fb1fa408dd520aa7d5d5078fd8eba8ccd7c073106e6af04aaba0a529",
+      "method": "Checked both sheets and transcribed the dates and values in Sheet1 A20 and A24. The digest identifies the original workbook."
+    },
+    {
+      "id": "inv-water-model-response",
+      "title": "Water rate models · status of the records request",
+      "publisher": "Columbus Water & Power",
+      "url": "https://cbuspower.org/investigations/hartman-farm.html#rate-models",
+      "date": "2026-12-28",
+      "kind": "Public records response · published summary",
+      "note": "The utility said staff were reviewing the rate records. Its message included no worksheets or release date.",
+      "checkedAt": "2026-12-29T16:50:19Z",
+      "sha256": null,
+      "method": "Compared the December 28 response with the request for the October 21 and November 12 hearing models. The link opens our summary."
+    },
   {
     "id": "inv-after-flock",
     "title": "Columbus said no to Flock. What did it say yes to?",

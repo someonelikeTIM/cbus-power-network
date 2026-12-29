@@ -1,5 +1,15 @@
 # Data dictionary
 
+## Water peaks, campaign materials and shipment events
+
+The [Flock lease packet](https://cbuspower.org/downloads/2026-12-29-public-records/packet-flock-records.json) separates the spending ceiling, cleared payments, grant receipt and invoice credit. The credit reduces what the city owed. The timeline excludes it from cash transfers. The Clerk’s register covers the December 9, 2024 meeting and gives no signup times.
+
+The [water table](https://cbuspower.org/downloads/2026-12-29-public-records/columbus-water-peaks.csv) reports volumes in millions of gallons and rates in millions of gallons per day. Each measure has its own date and a common coverage period for that row. No field assigns usage to a customer.
+
+The [campaign item table](https://cbuspower.org/downloads/2026-12-29-public-records/woodward-in-kind.csv) uses fair market values from Form 31-J-1. The nine rows support one in-kind relationship. Adding the relationship to the items would count them twice. The in-kind event is outside the cash group.
+
+The [shipment table](https://cbuspower.org/downloads/2026-12-29-public-records/lordstown-shipments.csv) separates December 23 and December 28 events. The paired total counts each container once. The [gate table](https://cbuspower.org/downloads/2026-12-29-public-records/lordstown-gate-events.csv) gives each pair’s date, local times as displayed, equipment-file match and terminal codes. Blank onward fields or a gate event alone cannot establish a destination.
+
 ## Campaign filing ledgers
 
 `dist/finance/2026/index.json` lists candidate coverage, committees, reports, source files, checksums and reconciliation figures. Each on-demand `.json.gz` transaction file contains `columns` and `rows`. Amounts use integer US cents. Records retain reported dates, names, accounting categories, memo flags, form codes, public employer/occupation, references and source locators. Postal addresses and contact fields are excluded.

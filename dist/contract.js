@@ -15,7 +15,7 @@ import {issueDefinitions} from './record-issues.js';
 import {investigationSources} from './investigation-records.js';
 import {lordstownLeads} from './lordstown.js';
 
-export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-28-county-finance',status:'published',preparedOn:'2026-12-28',publishedAt:'2026-12-28T14:09:20.919861+00:00',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:[] };
+export const release = { schemaVersion:'1.0.0',releaseId:'2026-12-29-public-records',status:'published',preparedOn:'2026-12-29',publishedAt:'2026-12-29T17:09:26Z',dataRevision:meta.version,codeLicense:'MIT',dataLicense:'CC-BY-4.0',sourceCheckIds:["inv-lease-credit","inv-lease-receipt","inv-lease-speakers","inv-water-campus-response","inv-water-usage-rule","inv-water-2025","inv-water-2026","inv-water-model-response","ls-woodward-designation","ls-woodward-pre","ls-woodward-post","ls-one10","ls-one12","ls-zim","ls-soc"] };
 export const reviewFor = record => record.claimReview || { status:'legacy-unrecorded',reviewedAt:null,reviewer:{type:'unknown',identity:null},note:'The date of the check against the cited material is unknown.' };
 export function publicSource(source) {
   const {url,archiveUrl,archiveBrowseUrl,...record}=source;

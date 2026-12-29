@@ -1,15 +1,31 @@
 {
   "release": {
     "schemaVersion": "1.0.0",
-    "releaseId": "2026-12-28-county-finance",
+    "releaseId": "2026-12-29-public-records",
     "status": "published",
-    "preparedOn": "2026-12-28",
-    "publishedAt": "2026-12-28T14:09:20.919861+00:00",
-    "dataRevision": 43,
+    "preparedOn": "2026-12-29",
+    "publishedAt": "2026-12-29T17:09:26Z",
+    "dataRevision": 44,
     "codeLicense": "MIT",
     "dataLicense": "CC-BY-4.0",
-    "sourceCheckIds": []
+    "sourceCheckIds": [
+      "inv-lease-credit",
+      "inv-lease-receipt",
+      "inv-lease-speakers",
+      "inv-water-campus-response",
+      "inv-water-usage-rule",
+      "inv-water-2025",
+      "inv-water-2026",
+      "inv-water-model-response",
+      "ls-woodward-designation",
+      "ls-woodward-pre",
+      "ls-woodward-post",
+      "ls-one10",
+      "ls-one12",
+      "ls-zim",
+      "ls-soc"
+    ]
   },
-  "inputFingerprint": "9960797a5f619a1657745c9b77c05e2a2ba98598b9e71599bb39e879cefbce68",
-  "manifest": "downloads/2026-12-28-county-finance/manifest.json"
+  "inputFingerprint": "329bb3f9c94f8147cd8977a56539fd274592d714649fb2d57b0b7db1909341d8",
+  "manifest": "downloads/2026-12-29-public-records/manifest.json"
 }

@@ -1,0 +1,198 @@
+{
+  "release": {
+    "schemaVersion": "1.0.0",
+    "releaseId": "2026-12-29-public-records",
+    "status": "published",
+    "preparedOn": "2026-12-29",
+    "publishedAt": "2026-12-29T17:09:26Z",
+    "dataRevision": 44,
+    "codeLicense": "MIT",
+    "dataLicense": "CC-BY-4.0",
+    "sourceCheckIds": [
+      "inv-lease-credit",
+      "inv-lease-receipt",
+      "inv-lease-speakers",
+      "inv-water-campus-response",
+      "inv-water-usage-rule",
+      "inv-water-2025",
+      "inv-water-2026",
+      "inv-water-model-response",
+      "ls-woodward-designation",
+      "ls-woodward-pre",
+      "ls-woodward-post",
+      "ls-one10",
+      "ls-one12",
+      "ls-zim",
+      "ls-soc"
+    ]
+  },
+  "inputFingerprint": "329bb3f9c94f8147cd8977a56539fd274592d714649fb2d57b0b7db1909341d8",
+  "counts": {
+    "entities": 838,
+    "relationships": 1664,
+    "sources": 545,
+    "events": 669,
+    "leads": 20
+  },
+  "sourceChecksReperformed": true,
+  "sourceCheckScope": [
+    "inv-lease-credit",
+    "inv-lease-receipt",
+    "inv-lease-speakers",
+    "inv-water-campus-response",
+    "inv-water-usage-rule",
+    "inv-water-2025",
+    "inv-water-2026",
+    "inv-water-model-response",
+    "ls-woodward-designation",
+    "ls-woodward-pre",
+    "ls-woodward-post",
+    "ls-one10",
+    "ls-one12",
+    "ls-zim",
+    "ls-soc"
+  ],
+  "thirdPartyDocumentsIncluded": false,
+  "files": [
+    {
+      "path": "columbus-water-peaks.csv",
+      "bytes": 464,
+      "sha256": "1012bc6388ace20fb0cf28acee156e6a64d960c6b9c3d8d5ca5182cb0548c8af"
+    },
+    {
+      "path": "dataset.json",
+      "bytes": 5491095,
+      "sha256": "7ed81cde79bb646ede6d1f966cdd2584a3768482e3bde41bff464543419ab050"
+    },
+    {
+      "path": "entities.csv",
+      "bytes": 540899,
+      "sha256": "cd4e1a55584a6ccef187f913ba10264bd47f9d7ed8a05aa43440c30a9026af6d"
+    },
+    {
+      "path": "entities.json",
+      "bytes": 814755,
+      "sha256": "07ed2f7fd2884d55fcab1e26021013e3d4b7609334fd73d23726c2284b8e0753"
+    },
+    {
+      "path": "entities.schema.json",
+      "bytes": 11987,
+      "sha256": "7b4dec96f203ccbef50a68843a9bf4b11b870549fdf2fa4b26e82326ef36968b"
+    },
+    {
+      "path": "events.csv",
+      "bytes": 309676,
+      "sha256": "794b3899adc3d2deffd336d4e5ce4a9d2ab41c1e10806186e62dc93c6b14fbac"
+    },
+    {
+      "path": "events.json",
+      "bytes": 558442,
+      "sha256": "3812e2e75fd9230c74f73ec03ce34787ef4dc5818364816a5b69956db695d7ca"
+    },
+    {
+      "path": "events.schema.json",
+      "bytes": 11982,
+      "sha256": "7a474461075a038112bb89a8fc621d61b3902d6b3319acc744040cf3fb2168bb"
+    },
+    {
+      "path": "leads.csv",
+      "bytes": 16103,
+      "sha256": "ecef8e709c1d37e03e075f8cbfa9d5cb92d147408fd79e4431beae9ec6b59b41"
+    },
+    {
+      "path": "leads.json",
+      "bytes": 22488,
+      "sha256": "7e6155ed99c45a38bfc49558328335ba6772b52a4cf326f4c7685881a6bf22bc"
+    },
+    {
+      "path": "leads.schema.json",
+      "bytes": 11979,
+      "sha256": "89425bcb08e6b47559895a69d1bb88bde7f3f8d2e2ab6c436eaf1c51f6040263"
+    },
+    {
+      "path": "lordstown-gate-events.csv",
+      "bytes": 4274,
+      "sha256": "521ac39915dd6d89b493555483533bebeafe53cd8f1397295cb8de4e429d4062"
+    },
+    {
+      "path": "lordstown-shipments.csv",
+      "bytes": 3768,
+      "sha256": "cd6c6c7feaebf695758caa62d32739f168597e70ba833d7e44921726b34dd9dc"
+    },
+    {
+      "path": "packet-anduril-city.json",
+      "bytes": 21286,
+      "sha256": "7c4cbf860f8a773f41d399db02d87a3c1b57c7acc19960c97cb13d0db12f60e2"
+    },
+    {
+      "path": "packet-flock-records.json",
+      "bytes": 110290,
+      "sha256": "4bd961f5fec8ea8bf9bbb84e185c04025dba69f84814054fef25bbb3de4b8780"
+    },
+    {
+      "path": "packet-flock.json",
+      "bytes": 14372,
+      "sha256": "681da402a261ab77c571df5bd182853cbba0aafb8d060fc21871be1486c8a0fd"
+    },
+    {
+      "path": "packet-hartman-farm.json",
+      "bytes": 121590,
+      "sha256": "5c61d20f7289316bd935dbe63b0933b78920fe0f5c4392b12a052c41e7062b77"
+    },
+    {
+      "path": "packet-lordstown-contracts.json",
+      "bytes": 273112,
+      "sha256": "f10503847637e13c695150ebb434b5124a2a5cff6d90a82185d1d780ac3fe081"
+    },
+    {
+      "path": "packet-lordstown.json",
+      "bytes": 76774,
+      "sha256": "eb9c4d840f5a34c4119b2a9812269cf09b94912b485c9475cdaf9d8259ef2b67"
+    },
+    {
+      "path": "packet-m63.json",
+      "bytes": 8845,
+      "sha256": "a15dbee7c7d9249106efb224093f80f98778bdb859c2814fcd70d938bad1681a"
+    },
+    {
+      "path": "relationships.csv",
+      "bytes": 2551300,
+      "sha256": "896cfdb1dfac29404d51a1a9eba1fe99148c31b72116217cd020c23a4fa04e0b"
+    },
+    {
+      "path": "relationships.json",
+      "bytes": 3326371,
+      "sha256": "3a05e760f5f48c08d673b24f87b26e3b8d5785f4b60d97dd66c4215d1be4d1c3"
+    },
+    {
+      "path": "relationships.schema.json",
+      "bytes": 12003,
+      "sha256": "5e1c71ac1d8bc8198994e28f46460aa9cda554e1f7ff4d07d2af5c3b4f65fa24"
+    },
+    {
+      "path": "schema.json",
+      "bytes": 12553,
+      "sha256": "c04473a06f76d2f20b985d59e5a6fae151da12636d2c654d9ad150718075dd39"
+    },
+    {
+      "path": "sources.csv",
+      "bytes": 533393,
+      "sha256": "5b0abf55e64c5ed8c226d685026802d066ca34b6a85e8b13f50e2dc2842a6cc1"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 769512,
+      "sha256": "df2869d289a6a2d2c0f098fff9f206f1924347ea0ea7c98f1d53aacdd16278b6"
+    },
+    {
+      "path": "sources.schema.json",
+      "bytes": 11985,
+      "sha256": "903485288095caf0a38d3c1193b1d7dcdf6ca34b9c92a15c157381d0e91d4996"
+    },
+    {
+      "path": "woodward-in-kind.csv",
+      "bytes": 1233,
+      "sha256": "1795494b9c7398056969afceac05b8095606c2b33af14adbd275abf299690af8"
+    }
+  ]
+}

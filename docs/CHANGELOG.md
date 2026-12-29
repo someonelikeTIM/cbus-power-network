@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29 — Flock, Columbus water records and Lordstown campaign and freight updates
+
+The Flock map now links the Clerk’s speaker register to the vote and traces the $92,063 invoice credit and Ohio’s $114,000 reimbursement separately. The new lease packet includes the two cleared payments. The credit reduced the bill and counts once.
+
+Columbus Water & Power denied access to the Hartman Farm billing records. Two system reports identify peak days and demand rates for 2025 and 2026 through November 22. Neither supplies campus readings. A separate response says the utility is reviewing the request for rate models.
+
+The Committee to Elect Jackie Woodward attributed all nine reported in-kind items to Woodward. Their $5,610.86 value is recorded once and excluded from cash totals. The public item table omits personal contact details and signatures.
+
+ONE recorded matching gate and empty-return times for four more battery containers on December 28. The two Long Beach bills now show 16 paired events and six histories ending at unloading. The same five bills account for 47 containers. The records still do not establish delivery to Ohio.
+
+Edition `2026-12-29-public-records`, data revision 44, contains 838 entities, 1,664 relationships, 545 sources, 669 events and 20 open questions. The download set includes a Hartman Farm evidence packet, water peak and campaign item tables, and updated freight files. Earlier editions remain available.
+
 ## 2026-12-28 — Crawley post-general report and FEC status correction
 
 Added the non-amended Friends of Erica Crawley post-general report received and signed December 11. All six page images were read and 55 cash rows reconciled: 24 contribution rows total $62,510 and 31 expenditure rows total $27,438.67. Beginning cash of $29,763.82 balances to ending cash of $64,835.15. The explicit zero other-income field and blank in-kind field retain separate meanings.

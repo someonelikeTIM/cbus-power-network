@@ -1,6 +1,7 @@
 import {lordstownShipments as bills, longBeachGateEvents as exits} from '../dist/lordstown-shipments.js';
 import {lordstownDocuments} from '../dist/lordstown-sources.js';
 import {lordstownConnections} from '../dist/lordstown.js';
+import {columbusPeaks,woodwardMaterials} from './records-tables.mjs';
 
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sum=(list,field)=>list.reduce((n,item)=>n+(item[field]||0),0);
@@ -102,7 +103,7 @@ function cargo(){
         <p class="figure-subtitle">Each box is one container. The other ${unlinked.length} bills have no verified container count.</p>
         ${unitGrid()}
         <div class="cargo-note"><b>${east+paired} recorded exits.</b> The other ${unloading} histories end at unloading. None of these records tells us where a truck went next.</div>
-        <small class="check-date">Carrier records checked December 24, 2026</small>
+        <small class="check-date">Carrier records checked December 29, 2026</small>
       </figure>`;
 }
 
@@ -194,8 +195,14 @@ export function refreshFigures(html,story){
   const pieces=story==='lordstown'?{
     cargo:cargo(),pair:pairFigure(),equipment:equipment(),ownership:ownership(),weights:weights(),rates:feeComparison(),
     permit:chronology('permit-history','How the permit question developed',permit),
-    events:exits.map(e=>`<tr data-container="${e.container}"><th scope="row"><code>${e.container}</code></th><td>${e.gateOutTime}</td><td>${e.emptyReturnTime}</td><td>…${e.masterBill.slice(-4)}</td></tr>`).join('\n              ')
-  }:story==='lordstown-contracts'?{steps:reviewSteps(),funding:chronology('funding-history','The mayor’s contacts and decisions',funding)}:null;
+    events:exits.map(e=>`<tr data-container="${e.container}"><th scope="row"><code>${e.container}</code><time datetime="${e.date}">${dateLabel(e.date)}</time></th><td>${e.gateOutTime}</td><td>${e.emptyReturnTime}</td><td>…${e.masterBill.slice(-4)}</td></tr>`).join('\n              ')
+  }:story==='lordstown-contracts'?{
+    steps:reviewSteps(),
+    funding:chronology('funding-history','The mayor’s contacts and decisions',funding),
+    materials:woodwardMaterials.map(r=>`<tr><td><time datetime="${r.date}">${dateLabel(r.date)}</time></td><th scope="row">${esc(r.item)}</th><td>$${Number(r.inKindValueUSD).toLocaleString('en-US',{minimumFractionDigits:2})}</td></tr>`).join('\n              ')
+  }:story==='hartman-farm'?{
+    water:columbusPeaks.map(r=>`<tr id="water-${r.through.slice(0,4)}"><th scope="row">${r.through.endsWith('-12-31')?r.through.slice(0,4):'Through '+dateLabel(r.through)}</th><td><b>${r.maximumDailyMillionGallons}</b> million gallons<time datetime="${r.maximumDailyPumpageDate}">${dateLabel(r.maximumDailyPumpageDate)}</time></td><td><b>${r.maximumSystemRateMillionGallonsPerDay}</b> million gallons per day<time datetime="${r.maximumSystemRateDate}">${dateLabel(r.maximumSystemRateDate)}</time></td></tr>`).join('\n              ')
+  }:null;
   if(!pieces)return html;
   for(const [name,markup] of Object.entries(pieces)){
     const begin='<!-- figure '+name+' -->',end='<!-- end figure '+name+' -->';

@@ -12,6 +12,8 @@ export const timelineLanes = {
 export const moneyKinds = {
   paid:{label:'Payment acknowledged',group:'cash'}, receipt:{label:'Reported receipt',group:'cash'},
   contribution:{label:'Campaign contribution',group:'cash'}, internal:{label:'Internal transfer',group:'cash'},
+  'invoice-credit':{label:'Invoice reduction',group:'other'},
+  'in-kind':{label:'In-kind campaign contribution',group:'other'},
   borrowed:{label:'Borrowed',group:'cash'}, repaid:{label:'Repaid',group:'cash'},
   authorization:{label:'Authorization ceiling',group:'commitments'}, commitment:{label:'Commitment / plan',group:'commitments'},
   conditional:{label:'Conditional agreement',group:'commitments'}, 'grant-support':{label:'Grant support reported',group:'commitments'},
